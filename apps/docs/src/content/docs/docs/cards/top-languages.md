@@ -60,6 +60,19 @@ Two languages can rank differently depending on what you mean by "most".
 | `size_weight=0&count_weight=1` | How many repositories use the language |
 | `size_weight=1&count_weight=1` | Both, multiplied together              |
 
+## The range
+
+`pushed_from` and `pushed_to` keep only the repositories last pushed to between them, and both ends
+are inclusive. Either can be left out, and each is written as a year, a month or a day, in UTC:
+
+```text
+?username=octocat&pushed_from=2024&title=Languages%20since%202024
+```
+
+GitHub says only when a repository was last pushed to. One you worked on for years counts in the
+range its latest push falls in, with the languages it holds today. The range narrows the 1000
+repositories the card reads, so an old one can miss repositories on an account with more.
+
 ## Jupyter notebooks
 
 GitHub counts a whole `.ipynb` file as Jupyter Notebook, saved outputs included, so one notebook
@@ -85,18 +98,19 @@ notebook GitHub leaves out of its count, such as one under `docs/` or marked ven
 
 ## Options
 
-| Option          | Values                                            | What it does                              |
-| --------------- | ------------------------------------------------- | ----------------------------------------- |
-| `layout`        | `normal` `compact` `donut` `donut-vertical` `pie` | The shape of the card                     |
-| `langs_count`   | a number                                          | How many languages to name before Other   |
-| `hide_langs`    | language names                                    | Languages to leave out                    |
-| `exclude_repo`  | `owner/name` or `name`                            | Repositories to leave out                 |
-| `size_weight`   | a number                                          | Weight given to a language's size         |
-| `count_weight`  | a number                                          | Weight given to its repository count      |
-| `value_format`  | `percent` `bytes`                                 | What the value beside each language reads |
-| `hide_progress` | `true` `false`                                    | Drop the bars and keep the names          |
-| `hide_values`   | `true` `false`                                    | Drop the numbers                          |
-| `affiliation`   | `OWNER` `COLLABORATOR` `ORGANIZATION_MEMBER`      | Which repositories count                  |
-| `notebooks`     | `github` `code`                                   | How notebooks count                       |
+| Option                      | Values                                            | What it does                                  |
+| --------------------------- | ------------------------------------------------- | --------------------------------------------- |
+| `layout`                    | `normal` `compact` `donut` `donut-vertical` `pie` | The shape of the card                         |
+| `langs_count`               | a number                                          | How many languages to name before Other       |
+| `hide_langs`                | language names                                    | Languages to leave out                        |
+| `exclude_repo`              | `owner/name` or `name`                            | Repositories to leave out                     |
+| `size_weight`               | a number                                          | Weight given to a language's size             |
+| `count_weight`              | a number                                          | Weight given to its repository count          |
+| `value_format`              | `percent` `bytes`                                 | What the value beside each language reads     |
+| `hide_progress`             | `true` `false`                                    | Drop the bars and keep the names              |
+| `hide_values`               | `true` `false`                                    | Drop the numbers                              |
+| `affiliation`               | `OWNER` `COLLABORATOR` `ORGANIZATION_MEMBER`      | Which repositories count                      |
+| `notebooks`                 | `github` `code`                                   | How notebooks count                           |
+| `pushed_from` / `pushed_to` | `2024`, `2024-03`, `2024-03-15`                   | The range repositories were last pushed to in |
 
 Plus the [common options](../../customization/common-options/).

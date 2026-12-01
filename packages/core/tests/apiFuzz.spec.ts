@@ -129,6 +129,8 @@ const NEAR_MISSES = [
 const FORMATTED: Record<string, fc.Arbitrary<string>> = {
   from: fc.integer({ min: 2015, max: 2025 }).map(String),
   to: fc.integer({ min: 2015, max: 2025 }).map(String),
+  pushed_from: fc.integer({ min: 2015, max: 2025 }).map(String),
+  pushed_to: fc.integer({ min: 2015, max: 2025 }).map(String),
   scope: fc.constantFrom('anuraghazra/convoychat', 'anuraghazra/*'),
   wakatime_host: fc.constantFrom('wakatime.com', 'waka.example.com'),
   weeks: fc.integer({ min: 1, max: ORG_CALENDAR_MAX_WEEKS }).map(String),

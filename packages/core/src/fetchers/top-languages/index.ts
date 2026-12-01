@@ -18,6 +18,28 @@ const fetcher = createGraphQLFetcher(TopLanguagesDocument);
 /** Pages of 100, GitHub's most per request: the card counts the 1000 most recently pushed. */
 const MAX_PAGES = 10;
 
+/** @returns Whether a repository was last pushed to before `from`; one never pushed to was not. */
+const isPushedBefore = (pushedAt: string | null | undefined, from: Date | undefined): boolean => {
+  if (!pushedAt || from === undefined) {
+    return false;
+  }
+  return new Date(pushedAt) < from;
+};
+
+/** @returns Whether a repository's last push is in the range, both ends inclusive. */
+const isPushedWithin =
+  (from: Date | undefined, to: Date | undefined) =>
+  (pushedAt: string | null): boolean => {
+    if (from === undefined && to === undefined) {
+      return true;
+    }
+    // never pushed to, so in no range
+    if (pushedAt === null) {
+      return false;
+    }
+    return !isPushedBefore(pushedAt, from) && (to === undefined || new Date(pushedAt) <= to);
+  };
+
 /**
  * Fetch top languages for a given username.
  *
@@ -31,6 +53,8 @@ const fetchTopLanguages = async (
     count_weight = 0,
     ownerAffiliations = [],
     notebooks,
+    pushed_from,
+    pushed_to,
   }: {
     username: string | undefined;
     exclude_repo?: Array<string>;
@@ -40,6 +64,10 @@ const fetchTopLanguages = async (
     ownerAffiliations?: Array<RepositoryAffiliation>;
     /** `code` recounts each repository's notebooks by the language of their code cells. */
     notebooks?: (typeof NOTEBOOK_COUNTS)[number] | undefined;
+    /** Only repositories last pushed to at this instant or later. */
+    pushed_from?: Date | undefined;
+    /** Only repositories last pushed to at this instant or earlier. */
+    pushed_to?: Date | undefined;
   },
   config: CardConfig,
 ): Promise<TopLangData> => {
@@ -49,6 +77,7 @@ const fetchTopLanguages = async (
   const affiliations = affiliationsOrOwner(ownerAffiliations);
 
   const isExcluded = excludes([...exclude_repo, ...config.excludeRepositories]);
+  const isInRange = isPushedWithin(pushed_from, pushed_to);
   const repoEdges: Array<RepositoryLanguages> = [];
   let after: string | null = null;
   for (let page = 0; page < MAX_PAGES; page += 1) {
@@ -63,15 +92,18 @@ const fetchTopLanguages = async (
     }
 
     const repositories = res.data.data.user?.repositories;
-    for (const node of repositories?.nodes ?? []) {
-      if (node && !isExcluded(node.nameWithOwner)) {
+    const nodes = repositories?.nodes ?? [];
+    for (const node of nodes) {
+      if (node && isInRange(node.pushedAt) && !isExcluded(node.nameWithOwner)) {
         repoEdges.push({
           nameWithOwner: node.nameWithOwner,
           edges: (node.languages?.edges ?? []).filter((edge) => edge !== null),
         });
       }
     }
-    if (!repositories?.pageInfo.hasNextPage) {
+    // the most recently pushed come first, so every later page is older still
+    const isPastRange = nodes.some((node) => isPushedBefore(node?.pushedAt, pushed_from));
+    if (!repositories?.pageInfo.hasNextPage || isPastRange) {
       break;
     }
     after = repositories.pageInfo.endCursor;

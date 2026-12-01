@@ -17,26 +17,30 @@ import { fetchTopLanguages } from '../fetchers/top-languages/index.ts';
 import { NOTEBOOK_COUNTS } from '../fetchers/top-languages/jupyter.ts';
 
 import { cardHandler } from './handler.ts';
-import { usernameParam } from './params.ts';
+import { fromParam, ORDERED_PUSHED_RANGE, toParam, usernameParam } from './params.ts';
 
 /** What the top-languages endpoint accepts, on top of the shared color params. */
-const topLangsQuery = z.object({
-  username: usernameParam,
-  ...commonParams,
-  ...titleParams,
-  hide_langs: listParam,
-  card_width: intParam({ px: true }),
-  layout: enumParam(renderTopLanguages.OPTIONS.layout),
-  langs_count: intParam(),
-  exclude_repo: safeListParam,
-  size_weight: numberParam(),
-  count_weight: numberParam(),
-  affiliation: enumListParam(OWNER_AFFILIATIONS),
-  notebooks: enumParam(NOTEBOOK_COUNTS),
-  hide_progress: booleanParam,
-  hide_values: booleanParam,
-  value_format: enumParam(renderTopLanguages.OPTIONS.value_format),
-});
+const topLangsQuery = z
+  .object({
+    username: usernameParam,
+    ...commonParams,
+    ...titleParams,
+    hide_langs: listParam,
+    card_width: intParam({ px: true }),
+    layout: enumParam(renderTopLanguages.OPTIONS.layout),
+    langs_count: intParam(),
+    exclude_repo: safeListParam,
+    size_weight: numberParam(),
+    count_weight: numberParam(),
+    affiliation: enumListParam(OWNER_AFFILIATIONS),
+    notebooks: enumParam(NOTEBOOK_COUNTS),
+    pushed_from: fromParam,
+    pushed_to: toParam,
+    hide_progress: booleanParam,
+    hide_values: booleanParam,
+    value_format: enumParam(renderTopLanguages.OPTIONS.value_format),
+  })
+  .check(ORDERED_PUSHED_RANGE);
 
 /**
  * Render the top languages card for a set of query params.
@@ -47,7 +51,16 @@ const renderTopLangs = cardHandler(
   topLangsQuery,
   { username: 'username' },
   async (params, theme, config) => {
-    const { username, exclude_repo, size_weight, count_weight, affiliation, notebooks } = params;
+    const {
+      username,
+      exclude_repo,
+      size_weight,
+      count_weight,
+      affiliation,
+      notebooks,
+      pushed_from,
+      pushed_to,
+    } = params;
     const topLangs = await fetchTopLanguages(
       {
         username,
@@ -56,6 +69,8 @@ const renderTopLangs = cardHandler(
         count_weight,
         ownerAffiliations: affiliation,
         notebooks,
+        pushed_from,
+        pushed_to,
       },
       config,
     );

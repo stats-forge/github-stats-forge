@@ -9,6 +9,7 @@ fragment TopLanguage on LanguageEdge {
 fragment TopLanguagesRepository on Repository {
   name
   nameWithOwner
+  pushedAt
   languages(first: 10, orderBy: { field: SIZE, direction: DESC }) {
     edges {
       ...TopLanguage

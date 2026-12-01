@@ -37,6 +37,16 @@ const githubUsernameEndpoints: Array<[string, (username: string) => Promise<ApiR
 /** Both ends of the range, on each card that counts within one. */
 const rangeParams: Array<[string, string, (value: string) => Promise<ApiResult>]> = [
   [
+    'top-langs',
+    'pushed_from',
+    async (pushed_from): Promise<ApiResult> => topLangs({ username: 'user', pushed_from }, config),
+  ],
+  [
+    'top-langs',
+    'pushed_to',
+    async (pushed_to): Promise<ApiResult> => topLangs({ username: 'user', pushed_to }, config),
+  ],
+  [
     'contributed-to',
     'from',
     async (from): Promise<ApiResult> => contributedTo({ username: 'user', from }, config),
@@ -147,6 +157,20 @@ describe('API input validation', () => {
       error: { code: 'invalid_param', param: 'from' },
     });
     expect(result.content).toContain('Range &#34;from&#34; is after &#34;to&#34;');
+  });
+
+  it('top-langs: rejects a pushed_from after its pushed_to', async () => {
+    const result = await topLangs(
+      { username: 'user', pushed_from: '2024', pushed_to: '2022' },
+      config,
+    );
+
+    expect(result).toMatchObject({
+      status: 'error',
+      retryable: false,
+      error: { code: 'invalid_param', param: 'pushed_from' },
+    });
+    expect(result.content).toContain('Range &#34;pushed_from&#34; is after &#34;pushed_to&#34;');
   });
 
   it.each([

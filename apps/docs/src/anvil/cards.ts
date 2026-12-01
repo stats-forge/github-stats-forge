@@ -63,7 +63,7 @@ const EXTRAS: Readonly<Record<string, AnvilExtras>> = {
     docs: 'top-languages',
     category: 'user',
     identity: { username: SAMPLE.username },
-    maximal: { notebooks: 'code' },
+    maximal: { notebooks: 'code', pushed_from: '2016' },
   },
   pin: {
     docs: 'repo-pin',
