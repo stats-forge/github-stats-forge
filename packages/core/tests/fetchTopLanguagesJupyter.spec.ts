@@ -73,6 +73,7 @@ const notebookRepo = (
 ): TopLanguagesRepositoryFragment => ({
   name,
   nameWithOwner: `anuraghazra/${name}`,
+  pushedAt: '2026-01-01T00:00:00Z',
   languages: {
     edges: [
       { size: jupyterBytes, node: { color: JUPYTER_COLOR, name: 'Jupyter Notebook' } },

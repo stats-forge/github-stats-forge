@@ -37,7 +37,8 @@ const REJECTION_MESSAGES: Record<
 > = {
   date: (param) => `Invalid date input for parameter "${param}"`,
   out_of_range: (param) => `Out of range date for parameter "${param}"`,
-  inverted_range: () => 'Range "from" is after "to"',
+  // the two ends share whatever precedes `from` and `to`
+  inverted_range: (param) => `Range "${param}" is after "${param.replace(/from$/, 'to')}"`,
   range_conflict: (param) => `Parameter "${param}" cannot be combined with "from" or "to"`,
   scope: (param) =>
     `Parameter "${param}" takes up to ${MAX_SCOPES} entries, each owner/name or owner/*`,
@@ -69,10 +70,10 @@ const rangeParam = (end: 'from' | 'to'): z.ZodMiniType<Date | undefined, string 
   );
 };
 
-/** The start of a card's range; see {@link rangeParam}. */
+/** The start of a range; see {@link rangeParam}. */
 const fromParam = rangeParam('from');
 
-/** The end of a card's range; see {@link rangeParam}. */
+/** The end of a range; see {@link rangeParam}. */
 const toParam = rangeParam('to');
 
 /**
@@ -83,6 +84,15 @@ const ORDERED_RANGE = z.refine<{ from?: Date | undefined; to?: Date | undefined 
   ({ from, to }) => from === undefined || to === undefined || from <= to,
   { error: REJECTION_MESSAGES.inverted_range('from'), path: ['from'] },
 );
+
+/** {@link ORDERED_RANGE}, for the range a repository's last push falls in. */
+const ORDERED_PUSHED_RANGE = z.refine<{
+  pushed_from?: Date | undefined;
+  pushed_to?: Date | undefined;
+}>(({ pushed_from: from, pushed_to: to }) => from === undefined || to === undefined || from <= to, {
+  error: REJECTION_MESSAGES.inverted_range('pushed_from'),
+  path: ['pushed_from'],
+});
 
 /** `days` is a shorthand for a range, so a query naming both says two different things. */
 const DAYS_OR_RANGE = z.refine<{
@@ -143,6 +153,7 @@ export {
   DAYS_OR_RANGE,
   fromParam,
   hostnameParam,
+  ORDERED_PUSHED_RANGE,
   ORDERED_RANGE,
   scopeNeedsSearch,
   scopeParam,

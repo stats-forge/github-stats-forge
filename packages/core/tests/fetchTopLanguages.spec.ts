@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 
+import { topLangs } from '../src/api/top-langs.ts';
 import { fetchTopLanguages } from '../src/fetchers/top-languages/index.ts';
 import type { TopLanguagesQuery } from '../src/graphql/generated/top-languages.ts';
 
@@ -25,6 +26,7 @@ const data_langs: GraphQLBody<TopLanguagesQuery> = {
           {
             name: 'test-repo-1',
             nameWithOwner: 'anuraghazra/test-repo-1',
+            pushedAt: '2026-01-01T00:00:00Z',
             languages: {
               edges: [{ size: 100, node: { color: '#0f0', name: 'HTML' } }],
             },
@@ -32,6 +34,7 @@ const data_langs: GraphQLBody<TopLanguagesQuery> = {
           {
             name: 'test-repo-2',
             nameWithOwner: 'anuraghazra/test-repo-2',
+            pushedAt: '2026-01-01T00:00:00Z',
             languages: {
               edges: [{ size: 100, node: { color: '#0ff', name: 'javascript' } }],
             },
@@ -39,6 +42,7 @@ const data_langs: GraphQLBody<TopLanguagesQuery> = {
           {
             name: 'test-repo-3',
             nameWithOwner: 'anuraghazra/test-repo-3',
+            pushedAt: '2026-01-01T00:00:00Z',
             languages: {
               edges: [{ size: 100, node: { color: '#0f0', name: 'HTML' } }],
             },
@@ -46,6 +50,7 @@ const data_langs: GraphQLBody<TopLanguagesQuery> = {
           {
             name: 'test-repo-4',
             nameWithOwner: 'anuraghazra/test-repo-4',
+            pushedAt: '2026-01-01T00:00:00Z',
             languages: {
               edges: [{ size: 100, node: { color: '#0ff', name: 'javascript' } }],
             },
@@ -67,7 +72,11 @@ const error: GraphQLErrorBody = {
 };
 
 /** One page of one repository written in `lang`, the last when `endCursor` is `null`. */
-const repoPage = (lang: string, endCursor: string | null): GraphQLBody<TopLanguagesQuery> => ({
+const repoPage = (
+  lang: string,
+  endCursor: string | null,
+  pushedAt: string | null = '2026-01-01T00:00:00Z',
+): GraphQLBody<TopLanguagesQuery> => ({
   data: {
     user: {
       repositories: {
@@ -76,6 +85,7 @@ const repoPage = (lang: string, endCursor: string | null): GraphQLBody<TopLangua
           {
             name: lang,
             nameWithOwner: `anuraghazra/${lang}`,
+            pushedAt,
             languages: { edges: [{ size: 100, node: { color: '#000', name: lang } }] },
           },
         ],
@@ -83,6 +93,13 @@ const repoPage = (lang: string, endCursor: string | null): GraphQLBody<TopLangua
     },
   },
 });
+
+/** Three pages, the most recently pushed first. */
+const replyInThreePages = (): void => {
+  mock.onPost(GRAPHQL).replyOnce(200, repoPage('Rust', 'c1', '2025-06-01T00:00:00Z'));
+  mock.onPost(GRAPHQL).replyOnce(200, repoPage('Go', 'c2', '2024-12-31T23:59:59Z'));
+  mock.onPost(GRAPHQL).replyOnce(200, repoPage('PHP', null, '2015-01-01T00:00:00Z'));
+};
 
 describe('FetchTopLanguages', () => {
   it('follows the cursor to count every page of repositories', async () => {
@@ -113,6 +130,76 @@ describe('FetchTopLanguages', () => {
     expect(graphqlBody(mock.history.post[0]).query).toMatch(
       /repositories\([^)]*orderBy: \{ field: PUSHED_AT, direction: DESC \}/,
     );
+  });
+
+  describe('given a range of last pushes', () => {
+    const start = new Date('2024-12-31T23:59:59Z');
+
+    it.each([
+      [{ pushed_from: start }, ['Go', 'Rust']],
+      [{ pushed_to: start }, ['Go', 'PHP']],
+      [{ pushed_from: start, pushed_to: start }, ['Go']],
+    ])('counts only the repositories in %j, both ends included', async (range, expected) => {
+      replyInThreePages();
+
+      const langs = await fetchTopLanguages({ username: 'anuraghazra', ...range }, config);
+
+      expect(Object.keys(langs).toSorted()).toStrictEqual(expected);
+    });
+
+    it('is asked for through the api, a year covering the whole of it', async () => {
+      replyInThreePages();
+
+      const { content } = await topLangs(
+        { username: 'anuraghazra', pushed_from: '2024', pushed_to: '2024' },
+        config,
+      );
+
+      expect(content).toContain('>Go<');
+      expect(content).not.toContain('>Rust<');
+      expect(content).not.toContain('>PHP<');
+    });
+
+    it('asks for no page past the range', async () => {
+      mock.onPost(GRAPHQL).replyOnce(200, repoPage('Rust', 'c1', '2025-06-01T00:00:00Z'));
+      mock.onPost(GRAPHQL).reply(200, repoPage('PHP', 'more', '2015-01-01T00:00:00Z'));
+
+      await fetchTopLanguages({ username: 'anuraghazra', pushed_from: start }, config);
+
+      expect(mock.history.post).toHaveLength(2);
+    });
+
+    it('keeps paging past an excluded repository and one never pushed to', async () => {
+      mock.onPost(GRAPHQL).replyOnce(200, repoPage('Never', 'c1', null));
+      mock.onPost(GRAPHQL).replyOnce(200, repoPage('Hidden', 'c2', '2025-06-01T00:00:00Z'));
+      mock.onPost(GRAPHQL).replyOnce(200, repoPage('Go', null, '2025-05-01T00:00:00Z'));
+
+      const langs = await fetchTopLanguages(
+        { username: 'anuraghazra', pushed_from: start, exclude_repo: ['Hidden'] },
+        config,
+      );
+
+      expect(Object.keys(langs)).toStrictEqual(['Go']);
+    });
+
+    it('asks for no page past an excluded repository older than the range', async () => {
+      mock.onPost(GRAPHQL).reply(200, repoPage('Old', 'more', '2015-01-01T00:00:00Z'));
+
+      await fetchTopLanguages(
+        { username: 'anuraghazra', pushed_from: start, exclude_repo: ['Old'] },
+        config,
+      );
+
+      expect(mock.history.post).toHaveLength(1);
+    });
+  });
+
+  it('counts a repository never pushed to when given no range', async () => {
+    mock.onPost(GRAPHQL).reply(200, repoPage('Rust', null, null));
+
+    const langs = await fetchTopLanguages({ username: 'anuraghazra' }, config);
+
+    expect(Object.keys(langs)).toStrictEqual(['Rust']);
   });
 
   it('should fetch correct language data while using the new calculation', async () => {

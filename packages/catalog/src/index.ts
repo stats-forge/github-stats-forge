@@ -120,11 +120,11 @@ const COMMON_OPTIONS: ReadonlyArray<OptionSpec> = [
  *
  * @returns The pair, naming what it counts.
  */
-const rangeOptions = (counted: string): ReadonlyArray<OptionSpec> => {
+const rangeOptions = (counted: string, prefix: '' | 'pushed_' = ''): ReadonlyArray<OptionSpec> => {
   const hint = 'A year, a month or a day: 2024, 2024-03, 2024-03-15';
   return [
-    { name: 'from', label: `Count ${counted} from`, group: 'data', hint },
-    { name: 'to', label: `Count ${counted} up to`, group: 'data', hint },
+    { name: `${prefix}from`, label: `Count ${counted} from`, group: 'data', hint },
+    { name: `${prefix}to`, label: `Count ${counted} up to`, group: 'data', hint },
   ];
 };
 
@@ -194,6 +194,7 @@ const CARDS: ReadonlyArray<CardSpec> = [
       { name: 'hide_values', label: 'Hide the values', group: 'display' },
       { name: 'affiliation', label: 'Owner affiliations to include', group: 'data' },
       { name: 'notebooks', label: 'Count Jupyter notebooks by', group: 'data' },
+      ...rangeOptions('repositories last pushed', 'pushed_'),
       { name: 'title', label: 'Card title', group: 'text' },
       { name: 'hide_title', label: 'Hide the title', group: 'text' },
       { name: 'card_width', label: 'Card width', group: 'text' },

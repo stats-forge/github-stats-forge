@@ -374,9 +374,11 @@ const topLanguages = (): Body<TopLanguagesQuery> => ({
     user: {
       repositories: {
         pageInfo: { hasNextPage: false, endCursor: null },
-        nodes: USER_REPOS.map(({ name, languages }) => ({
+        nodes: USER_REPOS.map(({ name, languages }, index) => ({
           name,
           nameWithOwner: `${SAMPLE.username}/${name}`,
+          // a year apart, the most recently pushed first, as GitHub orders them
+          pushedAt: `${String(2025 - index)}-06-15T12:00:00Z`,
           languages: {
             edges: Object.entries(languages).map(([lang, size]) => ({
               size,
