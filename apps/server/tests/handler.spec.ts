@@ -91,7 +91,7 @@ describe('the status document', () => {
     const response = await get(`http://localhost${STATUS_PATH}`, options);
     const body = await response.text();
 
-    expect(JSON.parse(body)).toMatchObject({ tokens: [{ name: 'PAT_1', remaining: null }] });
+    expect(JSON.parse(body)).toMatchObject({ tokens: [{ name: 'PAT_1', budgets: {} }] });
     expect(body).not.toContain('secret');
   });
 });

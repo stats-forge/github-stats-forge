@@ -164,8 +164,9 @@ Store CSI Driver.
 ## How it is doing
 
 `/statusz` answers JSON: how many cards are held, how many answers were a `hit`, a `miss` or
-`stale` since it started, and each token's rate limit as GitHub last reported it, by variable name
-alone. A token stays `null` until a card has used it.
+`stale` since it started, and each token's budgets as GitHub last reported them, by variable name
+alone. GitHub counts GraphQL, REST and search apart, so a token lists one budget for each it has
+used, and none until a card has used it.
 
 Its log is JSON on stdout, one line per request (`LOG_REQUESTS=false` turns those off) and one per
 diagnostic, such as a token that hit its rate limit, marked `"event": "core"`.

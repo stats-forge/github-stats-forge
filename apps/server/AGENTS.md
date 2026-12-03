@@ -32,8 +32,9 @@ from [#79]. **It owns routing, HTTP status and headers, caching and the process,
 - **A failure answers `200` with the drawn error card**, since GitHub's image proxy shows only a
   `200`, and puts the truth in `Card-Status`, `Card-Error-Code`, `Card-Error-Param` and `Card-Cache`.
   `STRICT_HTTP_STATUS=true` sends the real codes.
-- **`/statusz` reports the cache and each token's budget, by name**, read off the `x-ratelimit-*`
-  headers of answers already passing through `RateLimits.observing`, below `holdingUpstream` so a
+- **`/statusz` reports the cache and each token's budgets, by name and by `x-ratelimit-resource`**
+  (search runs out long before GraphQL, and REST sends `token` where GraphQL sends `bearer`), read
+  off the `x-ratelimit-*` headers of answers already passing through `RateLimits.observing`, below `holdingUpstream` so a
   held answer is never read twice. It never sends a request of its own.
 - **An empty env var is an unset one**: `docker compose` writes `""` for `${VAR:-}`, and an empty
   `CACHE_SECONDS` read as `0` would turn caching off. `fromEnv` guards it and drops an empty `PAT_2`;
