@@ -47,6 +47,7 @@ vi.mock(import('../src/fetchers/stats/index.ts'), () => ({
     name: SCRIPT,
     totalStars: 100,
     commitsRange: undefined,
+    contributionsRange: undefined,
     totalCommits: 200,
     totalIssues: 300,
     totalPRs: 400,

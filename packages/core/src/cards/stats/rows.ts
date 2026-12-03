@@ -103,6 +103,7 @@ const statRows = (
     totalStars,
     totalCommits,
     commitsRange,
+    contributionsRange,
     totalIssues,
     totalPRs,
     totalPRsMerged,
@@ -154,7 +155,9 @@ const statRows = (
   if (shows('contributions')) {
     STATS['contributions'] = {
       icon: icons.contributions,
-      label: t.contributions(),
+      label: contributionsRange
+        ? `${t.contributions()} (${formatRange(contributionsRange)})`
+        : t.contributions(),
       value: totalContributions,
       id: 'contributions',
     };
