@@ -95,7 +95,6 @@ describe('Test fetchRepo', () => {
 
   it.each([
     ['repo', { username: 'anuraghazra', reponame: undefined }],
-    ['repo', { username: 'anuraghazra', reponame: 'anuraghazra/' }],
     ['username', { username: undefined, reponame: 'convoychat' }],
   ])('should report a missing %s as a missing param (%o)', async (param, options) => {
     await expect(fetchRepo(options, config)).rejects.toMatchObject({
@@ -104,6 +103,16 @@ describe('Test fetchRepo', () => {
     });
     expect(mock.history.post).toHaveLength(0);
   });
+
+  it.each(['someone-else/convoychat', 'a/b/c', '..'])(
+    'should refuse %s as a name before any request, an owner in it being unchecked',
+    async (reponame) => {
+      await expect(fetchRepo({ username: 'anuraghazra', reponame }, config)).rejects.toMatchObject({
+        reason: 'repo_not_found',
+      });
+      expect(mock.history.post).toHaveLength(0);
+    },
+  );
 
   it.each([
     ['the user has no such repository', { user: { repository: null }, organization: null }],

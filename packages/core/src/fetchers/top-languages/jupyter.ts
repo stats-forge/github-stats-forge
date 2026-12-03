@@ -7,7 +7,7 @@ import { httpRequest } from '@stats-forge/card-kit';
 import type { Logger } from '@stats-forge/card-kit';
 
 import type { CardConfig } from '../../common/config.ts';
-import { GITHUB_USERNAME_PATTERN } from '../../common/constants.ts';
+import { GITHUB_USERNAME_PATTERN, REPOSITORY_NAME_PATTERN } from '../../common/constants.ts';
 import { CardError } from '../../common/error.ts';
 import type { FetcherContext } from '../../common/http.ts';
 import { linguistLanguage } from '../../common/languageAliases.ts';
@@ -32,9 +32,6 @@ const MAX_TREES_PER_CARD = 10;
 const MAX_NOTEBOOK_BYTES = 2 * 1024 * 1024;
 
 const REQUEST_CONCURRENCY = 5;
-
-/** A repository name as GitHub spells it, never `.` or `..`, so it stays one path segment. */
-const REPOSITORY_NAME_PATTERN = /^(?!\.+$)[\w.-]+$/;
 
 const SHA_PATTERN = /^[\da-f]{40,64}$/;
 

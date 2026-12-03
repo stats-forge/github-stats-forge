@@ -9,6 +9,9 @@ const GITHUB_EPOCH_YEAR = 2008;
  */
 const GITHUB_USERNAME_PATTERN = /^[a-z\d-]{1,39}$/i;
 
+/** A repository name as GitHub spells it, never `.` or `..`, so it stays one path segment. */
+const REPOSITORY_NAME_PATTERN = /^(?!\.+$)[\w.-]+$/;
+
 /**
  * A host and an optional port from 1 to 65535, with nothing that could carry a path, a query or
  * credentials. A port past the range would pass and then fail inside `fetch` as a retryable error.
@@ -65,6 +68,7 @@ export {
   ORG_CALENDAR_COUNTS,
   ORG_CALENDAR_MAX_WEEKS,
   OWNER_AFFILIATIONS,
+  REPOSITORY_NAME_PATTERN,
   WAKATIME_RANGES,
   WAKATIME_USERNAME_PATTERN,
 };

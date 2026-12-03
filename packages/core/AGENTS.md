@@ -24,6 +24,8 @@ every default to the renderer (a card's default width, which only the card knows
     `CardConfig.isAllowed` enforced nothing until [#79].
   - **`ALLOWLIST` holds every GitHub login, users' and organizations', matched case-insensitively**,
     so it guards `org` too.
+  - **No other param may carry an identity**: the pin card's `repo` once took `owner/name`, which
+    drew any repository past the list, so it is a name alone.
   - **WakaTime is deliberately unguarded**, its `username` being a WakaTime profile: it declares `{}`,
     with the reason at the call site and a test on the empty map.
 - **A fetcher's shape check is not validation** ([#31]). `usernameParam` rejects a bad login before

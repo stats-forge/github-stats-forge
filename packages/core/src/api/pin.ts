@@ -3,7 +3,6 @@ import {
   commonParams,
   enumListParam,
   intParam,
-  safeParam,
   statRowParams,
 } from '@stats-forge/card-kit';
 import * as z from 'zod/mini';
@@ -13,14 +12,14 @@ import { fetchRepo } from '../fetchers/repo/index.ts';
 import { REPO_USER_SEARCHES } from '../fetchers/stats/index.ts';
 
 import { cardHandler } from './handler.ts';
-import { usernameParam } from './params.ts';
+import { repositoryNameParam, usernameParam } from './params.ts';
 
 /** What the pin endpoint accepts, on top of the shared color params. */
 const pinQuery = z.object({
   username: usernameParam,
   ...commonParams,
   ...statRowParams,
-  repo: safeParam,
+  repo: repositoryNameParam,
   card_width: intParam({ px: true }),
   show_owner: booleanParam,
   show: enumListParam(renderRepoCard.OPTIONS.show),

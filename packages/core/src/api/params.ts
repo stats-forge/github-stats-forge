@@ -10,6 +10,7 @@ import * as z from 'zod/mini';
 import {
   GITHUB_USERNAME_PATTERN,
   HOSTNAME_PATTERN,
+  REPOSITORY_NAME_PATTERN,
   WAKATIME_USERNAME_PATTERN,
 } from '../common/constants.ts';
 import { getWidestRange, parseRangeDate } from '../common/date.ts';
@@ -32,6 +33,7 @@ const REJECTION_MESSAGES: Record<
   | 'scope'
   | 'scope_unused'
   | 'username'
+  | 'repository'
   | 'hostname',
   RejectionWording
 > = {
@@ -44,6 +46,7 @@ const REJECTION_MESSAGES: Record<
     `Parameter "${param}" takes up to ${MAX_SCOPES} entries, each owner/name or owner/*`,
   scope_unused: (param) => `Parameter "${param}" applies only to stats counted by search`,
   username: (param) => `Invalid username input for parameter "${param}"`,
+  repository: (param) => `Invalid repository name input for parameter "${param}"`,
   hostname: (param) => `Invalid hostname input for parameter "${param}"`,
 };
 
@@ -110,6 +113,11 @@ const DAYS_OR_RANGE = z.refine<{
  */
 const usernameParam = patternParam(REJECTION_MESSAGES.username, GITHUB_USERNAME_PATTERN);
 
+/**
+ * A repository's name alone: an `owner/name` would draw a repository the allowlist never checked.
+ */
+const repositoryNameParam = patternParam(REJECTION_MESSAGES.repository, REPOSITORY_NAME_PATTERN);
+
 /** A WakaTime profile, which the fetcher puts in a URL path as one segment. */
 const wakatimeUsernameParam = patternParam(REJECTION_MESSAGES.username, WAKATIME_USERNAME_PATTERN);
 
@@ -155,6 +163,7 @@ export {
   hostnameParam,
   ORDERED_PUSHED_RANGE,
   ORDERED_RANGE,
+  repositoryNameParam,
   scopeNeedsSearch,
   scopeParam,
   toParam,
