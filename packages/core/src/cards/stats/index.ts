@@ -141,12 +141,16 @@ const renderCard = (stats: StatsData, options: CardOptions<StatCardOptions> = {}
   const cardTitle = title ?? defaultTitle;
 
   // The rank ring sets the floor: 150 beside the stats, 180 when it is the whole card.
+  let rankFloor = 0;
+  if (!hide_rank) {
+    rankFloor = visibleStats.length > 0 ? 150 : 180;
+  }
   const height = Math.max(
     CARD_STYLE.padding.bodyOffsetY +
       Math.max(rowsPerColumn - 1, 0) * LINE_HEIGHT +
       CARD_STYLE.statRowInk +
       CARD_STYLE.padding.bottom,
-    hide_rank ? 0 : visibleStats.length > 0 ? 150 : 180,
+    rankFloor,
   );
 
   // the lower the user's percentile the better
@@ -199,7 +203,8 @@ const renderCard = (stats: StatsData, options: CardOptions<StatCardOptions> = {}
           ) + iconWidth,
         )
       : defaultCardWidth;
-  const width = card_width ? (Number.isNaN(card_width) ? fittedWidth : card_width) : fittedWidth;
+  // 0 and NaN are no width, though only a library caller can pass either
+  const width = card_width && !Number.isNaN(card_width) ? card_width : fittedWidth;
 
   // A value ends at the card's inner edge, clear of the rank ring — or right after
   // the longest label, on a card too narrow for that. Two columns split that room.

@@ -347,6 +347,17 @@ const renderCard = (
   languages = recalculatePercentages(languages.slice(0, langs_count));
 
   const t = localize(wakatimeCardLocales, locale);
+
+  /** @returns Why the card lists no language. */
+  const emptyText = (): string => {
+    if (!stats.is_coding_activity_visible) {
+      return t.notPublic();
+    }
+    if (!stats.is_other_usage_visible) {
+      return t.noCodeDetails();
+    }
+    return t.noCodingActivity();
+  };
   const commonT = localize(commonLocales, locale);
   const formatValue = langValueFormatter(value_format, locale);
 
@@ -436,13 +447,7 @@ const renderCard = (
             formatValue,
             rightX: columns.rightX,
           })
-        : noCodingActivityNode({
-            text: stats.is_coding_activity_visible
-              ? stats.is_other_usage_visible
-                ? t.noCodingActivity()
-                : t.noCodeDetails()
-              : t.notPublic(),
-          }),
+        : noCodingActivityNode({ text: emptyText() }),
     ];
   } else {
     finalLayout = flexLayout({
@@ -459,15 +464,7 @@ const renderCard = (
                 progressBarWidth: width - TOTAL_TEXT_WIDTH,
               }),
             )
-          : [
-              noCodingActivityNode({
-                text: stats.is_coding_activity_visible
-                  ? stats.is_other_usage_visible
-                    ? t.noCodingActivity()
-                    : t.noCodeDetails()
-                  : t.notPublic(),
-              }),
-            ],
+          : [noCodingActivityNode({ text: emptyText() })],
       gap: LINE_HEIGHT,
       direction: 'column',
     });

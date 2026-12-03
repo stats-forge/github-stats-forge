@@ -82,9 +82,6 @@ export default defineConfig({
     // The layout and escaping loops read better skipping an item than nesting the rest.
     'no-continue': 'off',
 
-    // The card layout picks a width or a label by chaining conditions; an if-chain hides that shape.
-    'no-nested-ternary': 'off',
-
     // `Number()` is not the coercion these call sites perform: `parseFloat` is what keeps
     // `?border_radius=10px` rendering `rx="10"`.
     'unicorn/prefer-number-coercion': 'off',

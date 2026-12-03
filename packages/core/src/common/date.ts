@@ -91,12 +91,13 @@ const parseRangeDate = (value: string, end: 'from' | 'to'): Date | undefined => 
     return start;
   }
 
-  const nextUnit =
-    dayText === undefined
-      ? monthText === undefined
-        ? Date.UTC(year + 1, 0, 1)
-        : Date.UTC(year, month, 1)
-      : Date.UTC(year, month - 1, day + 1);
+  // the last second of what the text names: its day, its month or its year
+  let nextUnit = Date.UTC(year + 1, 0, 1);
+  if (dayText !== undefined) {
+    nextUnit = Date.UTC(year, month - 1, day + 1);
+  } else if (monthText !== undefined) {
+    nextUnit = Date.UTC(year, month, 1);
+  }
   return new Date(nextUnit - 1000);
 };
 
