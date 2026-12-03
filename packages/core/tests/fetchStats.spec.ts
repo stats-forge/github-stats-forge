@@ -236,6 +236,7 @@ const expectedStats = (
   name: 'Anurag Hazra',
   totalCommits: 100,
   commitsRange: undefined,
+  contributionsRange: undefined,
   totalIssues: 200,
   totalPRs: 300,
   totalPRsMerged: 0,
@@ -538,6 +539,26 @@ describe('Test fetchStats', () => {
     const stats = await fetchStatsWith({ include_contributions: true });
 
     expect(stats.totalContributions).toBe(350);
+  });
+
+  it('should count the contributions of the range named, off the request that counts its commits', async () => {
+    const range = {
+      from: new Date(Date.UTC(2022, 0, 1)),
+      to: new Date(Date.UTC(2023, 11, 31, 23, 59, 59)),
+    };
+
+    const stats = await fetchStatsWith({ ...range, include_contributions: true });
+
+    expect(stats).toMatchObject({
+      totalCommits: 150,
+      totalContributions: 350,
+      contributionsRange: range,
+    });
+    const ranged = mock.history.post
+      .map((request) => graphqlBody(request).query)
+      .filter((query) => query.includes('userContributions'));
+    expect(ranged).toHaveLength(1);
+    expect(ranged[0]?.match(/from: "\d{4}/g)).toStrictEqual(['from: "2022', 'from: "2023']);
   });
 
   it('should throw when the contributions query returns an error', async () => {

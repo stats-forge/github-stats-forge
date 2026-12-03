@@ -287,22 +287,20 @@ const fetchRepoUserStats = async (
 };
 
 /**
- * Sum one figure over a set of ranges, fetched as aliased fields of a single query.
+ * What a set of ranges holds, fetched as aliased fields of a single query.
  *
  * Whether private contributions are included depends on the user's profile settings:
  * https://docs.github.com/en/account-and-profile/how-tos/contribution-settings/manage-visibility-settings-for-private-contributions-and-achievements#changing-the-visibility-of-your-private-contributions
  *
- * @returns The total over every range, and 0 when there are none.
+ * @returns One block per range, and none when there are no ranges or no such user.
  */
-const sumOverRanges = async (
+const fetchRangeBlocks = async (
   username: string,
   ranges: Array<GitHubDateRange>,
-  /** What one range contributes to the total. */
-  pick: (block: RangeContributionsFragment) => number,
   config: CardConfig,
-): Promise<number> => {
+): Promise<Array<RangeContributionsFragment>> => {
   if (ranges.length === 0) {
-    return 0;
+    return [];
   }
 
   const contributionsFetcher = createGraphQLFetcher(buildContributionsDocument(ranges));
@@ -318,17 +316,15 @@ const sumOverRanges = async (
     );
   }
 
-  const { user } = contribRes.data.data;
-  if (!user) {
-    return 0;
-  }
-
-  let total = 0;
-  for (const block of Object.values(user)) {
-    total += pick(block);
-  }
-  return total;
+  return Object.values(contribRes.data.data.user ?? {});
 };
+
+/** @returns One figure summed over every block. */
+const sumOf = (
+  blocks: Array<RangeContributionsFragment>,
+  /** What one range contributes to the total. */
+  pick: (block: RangeContributionsFragment) => number,
+): number => blocks.reduce((total, block) => total + pick(block), 0);
 
 /**
  * Fetch stats for a given username.
@@ -387,6 +383,7 @@ const fetchStats = async (
     totalReviews: 0,
     totalCommits: 0,
     commitsRange: undefined,
+    contributionsRange: undefined,
     totalIssues: 0,
     totalStars: 0,
     totalDiscussionsStarted: 0,
@@ -431,6 +428,13 @@ const fetchStats = async (
     throw CardError.because('user_not_found');
   }
 
+  // the commits and the contributions of a named range come off one request
+  let pendingYearBlocks: Promise<Array<RangeContributionsFragment>> | undefined;
+  const yearBlocks = async (): Promise<Array<RangeContributionsFragment>> => {
+    pendingYearBlocks ??= fetchRangeBlocks(username, commitsYearRanges, config);
+    return pendingYearBlocks;
+  };
+
   stats.login = user.login;
   stats.name = user.name || user.login;
 
@@ -450,12 +454,7 @@ const fetchStats = async (
     // an inverted range sums no years, which is no commits rather than GitHub's default year
     stats.totalCommits =
       commitsRange && !inlineRange
-        ? await sumOverRanges(
-            username,
-            commitsYearRanges,
-            (block) => block.totalCommitContributions,
-            config,
-          )
+        ? sumOf(await yearBlocks(), (block) => block.totalCommitContributions)
         : user.commits.totalCommitContributions;
   }
   const repoUserStats = await fetchRepoUserStats({ username, scope, searches }, config);
@@ -483,11 +482,14 @@ const fetchStats = async (
   );
 
   if (include_contributions) {
-    stats.totalContributions = await sumOverRanges(
-      username,
-      contributionRanges,
+    stats.contributionsRange = commitsRange;
+    // no range named is every year of the account
+    const blocks = commitsRange
+      ? await yearBlocks()
+      : await fetchRangeBlocks(username, contributionRanges, config);
+    stats.totalContributions = sumOf(
+      blocks,
       (block) => block.contributionCalendar.totalContributions,
-      config,
     );
   }
 

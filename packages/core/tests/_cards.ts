@@ -49,6 +49,7 @@ const statsData: StatsData = {
   name: 'Anurag Hazra',
   totalStars: 100,
   commitsRange: undefined,
+  contributionsRange: undefined,
   totalCommits: 200,
   totalIssues: 300,
   totalPRs: 400,

@@ -24,6 +24,7 @@ const stats: StatsData = {
   name: 'Anurag Hazra',
   totalStars: 100,
   commitsRange: undefined,
+  contributionsRange: undefined,
   totalCommits: 200,
   totalIssues: 300,
   totalPRs: 400,
@@ -128,6 +129,15 @@ describe('Test renderStatsCard', () => {
   ] as const)('should show the %s stat when the show list names it', (stat, value) => {
     draw(renderStatsCard(stats, { show: [stat] }));
     expect(screen.getByTestId(stat)).toHaveTextContent(exactly(value));
+  });
+
+  it('names the range the contributions were counted in', () => {
+    const contributionsRange = {
+      from: new Date(Date.UTC(2024, 0, 1)),
+      to: new Date(Date.UTC(2025, 11, 31, 23, 59, 59)),
+    };
+    draw(renderStatsCard({ ...stats, contributionsRange }, { show: ['contributions'] }));
+    expect(screen.getByText(exactly('Total Contributions (2024–2025):'))).toBeInTheDocument();
   });
 
   it('leaves out a stat that is both shown and hidden', () => {

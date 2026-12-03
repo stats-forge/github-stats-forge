@@ -20,6 +20,8 @@ export interface StatsData {
   totalCommits: number;
   /** The range `totalCommits` covers; `undefined` when it is GitHub's own last year, or all time. */
   commitsRange: GitHubDateRange | undefined;
+  /** The range `totalContributions` covers; `undefined` when it is every year of the account. */
+  contributionsRange: GitHubDateRange | undefined;
   totalIssues: number;
   totalStars: number;
   totalDiscussionsStarted: number;
