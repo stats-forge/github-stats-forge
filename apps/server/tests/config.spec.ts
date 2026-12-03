@@ -113,7 +113,9 @@ describe(readSettings, () => {
     });
 
     expect(fetch).toHaveBeenCalledTimes(1);
-    expect(options.rateLimits.snapshot()).toMatchObject([{ name: 'PAT_1', remaining: 42 }]);
+    expect(options.rateLimits.snapshot()).toMatchObject([
+      { name: 'PAT_1', budgets: { core: { remaining: 42 } } },
+    ]);
   });
 
   it('keeps the card cache in memory alone unless CACHE_DIR names a place', () => {
