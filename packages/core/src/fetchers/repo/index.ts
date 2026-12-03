@@ -1,4 +1,5 @@
 import type { CardConfig } from '../../common/config.ts';
+import { REPOSITORY_NAME_PATTERN } from '../../common/constants.ts';
 import { CardError, fromGraphQL } from '../../common/error.ts';
 import { createGraphQLFetcher } from '../../common/http.ts';
 import { retryer } from '../../common/retryer.ts';
@@ -36,8 +37,8 @@ const toRepositoryData = (
  */
 const fetchRepo = async (
   {
-    username,
-    reponame,
+    username: login,
+    reponame: repo,
     searches = [],
     include_topics = false,
   }: {
@@ -49,16 +50,6 @@ const fetchRepo = async (
   },
   config: CardConfig,
 ): Promise<RepositoryData> => {
-  // `?repo=owner/name` carries the owner itself, and then it wins over `?username=`.
-  let parsedOwner = username;
-  let repo = reponame;
-  if (repo?.includes('/')) {
-    const [ownerFromRepo, nameFromRepo] = repo.split('/');
-    parsedOwner = ownerFromRepo ?? '';
-    repo = nameFromRepo ?? '';
-  }
-
-  const login = username || parsedOwner;
   if (!login && !repo) {
     throw CardError.because('missing_param', { params: ['username', 'repo'], hint: urlExample });
   }
@@ -69,13 +60,12 @@ const fetchRepo = async (
     throw CardError.because('missing_param', { params: ['repo'], hint: urlExample });
   }
 
-  const repoOwner = parsedOwner || login;
+  // `./fetchers` is public, and an `owner/name` here would name an owner no allowlist checked
+  if (!REPOSITORY_NAME_PATTERN.test(repo)) {
+    throw CardError.because('repo_not_found');
+  }
 
-  const res = await retryer(
-    fetcher,
-    { login: repoOwner, repo, includeTopics: include_topics },
-    config,
-  );
+  const res = await retryer(fetcher, { login, repo, includeTopics: include_topics }, config);
 
   // the half naming no such login always fails NOT_FOUND
   const failures = res.data.errors?.filter(({ type }) => type !== 'NOT_FOUND') ?? [];
@@ -92,7 +82,7 @@ const fetchRepo = async (
   const repoUserStats = await fetchRepoUserStats(
     {
       username: login,
-      scope: [`${repoOwner}/${repo}`],
+      scope: [`${login}/${repo}`],
       searches,
     },
     config,

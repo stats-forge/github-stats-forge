@@ -118,6 +118,16 @@ describe('a deployment pinned by ALLOWLIST', () => {
     expect(result).toMatchObject({ status: 'error', error: { code: 'upstream' } });
   });
 
+  it('refuses a repository named with an owner, which would get past the list', async () => {
+    // the allowed cases above reached the transport, so count from here
+    const sent = noRequests.history.post.length;
+
+    const result = await pin({ username: OWNER, repo: 'someone-else/some-repo' }, pinned);
+
+    expect(result).toMatchObject({ error: { code: 'invalid_param', param: 'repo' } });
+    expect(noRequests.history.post).toHaveLength(sent);
+  });
+
   it('guards the gist card with its own list, not the username one', async () => {
     const result = await gist({ id: 'a-different-gist' }, pinned);
 

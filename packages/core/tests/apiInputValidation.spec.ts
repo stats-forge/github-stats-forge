@@ -23,7 +23,6 @@ const config = new CardConfig({ pats: [{ name: 'PAT_1', value: 'token' }] });
  */
 const endpoints: Array<[string, string, (value: string) => Promise<ApiResult>]> = [
   ['gist', 'id', async (id): Promise<ApiResult> => gist({ id }, config)],
-  ['pin', 'repo', async (repo): Promise<ApiResult> => pin({ repo }, config)],
 ];
 
 /** Every endpoint whose `username` is a GitHub login. */
@@ -77,6 +76,18 @@ describe('API input validation', () => {
       expect(result.content).toContain('unsafe characters');
     });
   });
+
+  // A name alone: an owner in it would be one no allowlist checked.
+  it.each([...unsafeValues, 'owner/name', 'a/b/c', 'a,b', '..', '.'])(
+    'pin: rejects repo %j',
+    async (value) => {
+      const result = await pin({ username: 'user', repo: value }, config);
+      expect(result).toMatchObject({
+        status: 'error',
+        error: { code: 'invalid_param', param: 'repo' },
+      });
+    },
+  );
 
   // Not a GitHub login, but still one segment of the URL path it is fetched from.
   it.each([...unsafeValues, 'a/b', '..', '.'])('wakatime: rejects username %j', async (value) => {
