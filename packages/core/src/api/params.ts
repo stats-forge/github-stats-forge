@@ -97,6 +97,15 @@ const ORDERED_PUSHED_RANGE = z.refine<{
   path: ['pushed_from'],
 });
 
+/**
+ * For a card whose open `to` is today: a later `from` would ask for a window that ends before it
+ * starts.
+ */
+const FROM_BY_TODAY = z.refine<{ from?: Date | undefined; to?: Date | undefined }>(
+  ({ from, to }) => from === undefined || to !== undefined || from <= new Date(),
+  { error: REJECTION_MESSAGES.out_of_range('from'), path: ['from'] },
+);
+
 /** `days` is a shorthand for a range, so a query naming both says two different things. */
 const DAYS_OR_RANGE = z.refine<{
   days?: number | undefined;
@@ -159,6 +168,7 @@ const scopeNeedsSearch = <TQuery extends { scope: Array<string> }>(
 
 export {
   DAYS_OR_RANGE,
+  FROM_BY_TODAY,
   fromParam,
   hostnameParam,
   ORDERED_PUSHED_RANGE,

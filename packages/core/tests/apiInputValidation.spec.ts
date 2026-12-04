@@ -1,5 +1,5 @@
-import type { ApiResult } from '@stats-forge/card-kit';
-import { describe, expect, it, vi } from 'vitest';
+import type { ApiResult, Logger } from '@stats-forge/card-kit';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { contributedTo } from '../src/api/contributed-to.ts';
 import { gist } from '../src/api/gist.ts';
@@ -243,4 +243,37 @@ describe('API input validation', () => {
       expect(result.content).toContain(`Out of range date for parameter &#34;${param}&#34;`);
     });
   });
+});
+
+describe('org-activity: a from with no to, the window then ending today', () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  // answers at once, so the accepted case fails upstream rather than waiting out the retryer
+  const refused = new CardConfig({
+    pats: [{ name: 'PAT_1', value: 'token' }],
+    fetch: async (): Promise<Response> =>
+      Promise.resolve(Response.json({ errors: [{ type: 'INTERNAL', message: 'refused' }] })),
+    logger: { log: vi.fn<Logger['log']>(), error: vi.fn<Logger['error']>() },
+  });
+
+  it('rejects one after today, which would end before it starts', async () => {
+    vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-06-15T12:00:00Z') });
+
+    const result = await orgActivity({ org: 'vitest-dev', from: '2026-06-16' }, refused);
+
+    expect(result).toMatchObject({ error: { code: 'invalid_param', param: 'from' } });
+  });
+
+  it.each([{ from: '2026-06-15' }, { from: '2026-06-16', to: '2026-06-20' }])(
+    'accepts %j',
+    async (query) => {
+      vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-06-15T12:00:00Z') });
+
+      const result = await orgActivity({ org: 'vitest-dev', ...query }, refused);
+
+      expect(result).toMatchObject({ error: { code: 'upstream' } });
+    },
+  );
 });

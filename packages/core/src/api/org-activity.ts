@@ -11,7 +11,14 @@ import { renderOrgActivityCard } from '../cards/org-activity/index.ts';
 import { fetchOrgActivity } from '../fetchers/org-activity/index.ts';
 
 import { cardHandler } from './handler.ts';
-import { DAYS_OR_RANGE, fromParam, ORDERED_RANGE, toParam, usernameParam } from './params.ts';
+import {
+  DAYS_OR_RANGE,
+  FROM_BY_TODAY,
+  fromParam,
+  ORDERED_RANGE,
+  toParam,
+  usernameParam,
+} from './params.ts';
 
 /** Every stat the card draws: `show` and `hide` each accept any of them. */
 const STATS = [
@@ -34,6 +41,7 @@ const orgActivityQuery = z
     card_width: intParam({ px: true }),
   })
   .check(ORDERED_RANGE)
+  .check(FROM_BY_TODAY)
   .check(DAYS_OR_RANGE);
 
 /**
