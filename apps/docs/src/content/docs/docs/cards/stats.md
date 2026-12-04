@@ -32,7 +32,7 @@ Anything else it can show is opt-in through [`show`](#showing-more-stats).
 
 | Value                     | The line it adds                                              |
 | ------------------------- | ------------------------------------------------------------- |
-| `reviews`                 | Pull requests reviewed                                        |
+| `reviews`                 | Pull requests reviewed in the counted range                   |
 | `prs_merged`              | Pull requests merged                                          |
 | `prs_merged_percentage`   | What share of your PRs were merged                            |
 | `discussions_started`     | Discussions started                                           |
@@ -67,20 +67,20 @@ Either list takes any stat the card draws. A stat named in both is left out, and
 
 ## Options
 
-| Option                | Values                                            | What it does                                            |
-| --------------------- | ------------------------------------------------- | ------------------------------------------------------- |
-| `show`                | the list above                                    | Extra stats to draw                                     |
-| `hide`                | `stars` `commits` `prs` `issues` `contributed_to` | Default stats to leave out                              |
-| `show_icons`          | `true` `false`                                    | Draw an icon beside each stat                           |
-| `hide_rank`           | `true` `false`                                    | Leave out the rank circle                               |
-| `rank_icon`           | `default` `github` `percentile`                   | What the rank circle shows                              |
-| `layout`              | `normal` `columns`                                | One column of rows, or two side by side                 |
-| `include_all_commits` | `true` `false`                                    | Count commits of all time rather than the counted range |
-| `from` / `to`         | `2024`, `2024-03`, `2024-03-15`                   | The range commits and contributions are counted in      |
-| `exclude_repo`        | `owner/name` or `name`                            | Repositories to leave out of the totals                 |
-| `scope`               | `owner/name` `owner/*`                            | Where the search-based stats count                      |
-| `affiliation`         | `OWNER` `COLLABORATOR` `ORGANIZATION_MEMBER`      | Which repositories count towards the stars and the rank |
-| `include_own_repos`   | `true` `false`                                    | Count contributions to your own repositories            |
+| Option                | Values                                            | What it does                                                |
+| --------------------- | ------------------------------------------------- | ----------------------------------------------------------- |
+| `show`                | the list above                                    | Extra stats to draw                                         |
+| `hide`                | `stars` `commits` `prs` `issues` `contributed_to` | Default stats to leave out                                  |
+| `show_icons`          | `true` `false`                                    | Draw an icon beside each stat                               |
+| `hide_rank`           | `true` `false`                                    | Leave out the rank circle                                   |
+| `rank_icon`           | `default` `github` `percentile`                   | What the rank circle shows                                  |
+| `layout`              | `normal` `columns`                                | One column of rows, or two side by side                     |
+| `include_all_commits` | `true` `false`                                    | Count commits of all time rather than the counted range     |
+| `from` / `to`         | `2024`, `2024-03`, `2024-03-15`                   | The range commits, reviews and contributions are counted in |
+| `exclude_repo`        | `owner/name` or `name`                            | Repositories to leave out of the totals                     |
+| `scope`               | `owner/name` `owner/*`                            | Where the search-based stats count                          |
+| `affiliation`         | `OWNER` `COLLABORATOR` `ORGANIZATION_MEMBER`      | Which repositories count towards the stars and the rank     |
+| `include_own_repos`   | `true` `false`                                    | Count contributions to your own repositories                |
 
 Plus the [common options](../../customization/common-options/).
 
@@ -115,7 +115,7 @@ but the stars still count towards the rank.
 
 ## The range
 
-`from` and `to` bound what "commits" and "contributions" mean, and both ends are inclusive.
+`from` and `to` bound what "commits", "reviews" and "contributions" mean, and both ends are inclusive.
 Either may be left out: an open end is filled with the widest range GitHub will answer for.
 
 ```text
@@ -128,7 +128,7 @@ the commit contributions of every year it has been active summed instead, and dr
 
 ## How the rank is calculated
 
-The rank weighs these numbers, whatever the card shows:
+The rank weighs these numbers, whatever the card shows, its commits and reviews those of the range:
 
 | Number        | Median                                  | Weight |
 | ------------- | --------------------------------------- | ------ |

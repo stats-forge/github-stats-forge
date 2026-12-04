@@ -42,10 +42,8 @@ query userInfo(
   user(login: $login) {
     name
     login
-    commits: contributionsCollection(from: $startTime, to: $endTime) {
+    range: contributionsCollection(from: $startTime, to: $endTime) {
       totalCommitContributions
-    }
-    reviews: contributionsCollection {
       totalPullRequestReviewContributions
     }
     repositoriesContributedTo(
@@ -85,6 +83,7 @@ query userInfo(
 
 fragment RangeContributions on ContributionsCollection {
   totalCommitContributions
+  totalPullRequestReviewContributions
   contributionCalendar {
     totalContributions
   }

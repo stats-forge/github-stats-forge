@@ -30,6 +30,7 @@ query userContributions($login: String!) {
 }
 fragment RangeContributions on ContributionsCollection {
   totalCommitContributions
+  totalPullRequestReviewContributions
   contributionCalendar {
     totalContributions
   }

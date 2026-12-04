@@ -139,19 +139,20 @@ const CREATED: Readonly<Record<string, number>> = {
   [`${SAMPLE.username}/slag`]: 2024,
 };
 
-/** Commits, then every contribution the calendar counts, per year. */
-const YEARLY: Readonly<Record<number, [commits: number, contributions: number]>> = {
-  2017: [212, 341],
-  2018: [389, 502],
-  2019: [604, 811],
-  2020: [877, 1190],
-  2021: [731, 1043],
-  2022: [958, 1376],
-  2023: [1102, 1594],
-  2024: [1240, 1802],
-  2025: [1311, 1957],
-  2026: [1084, 1520],
-};
+/** Commits, reviews, then every contribution the calendar counts, per year. */
+const YEARLY: Readonly<Record<number, [commits: number, reviews: number, contributions: number]>> =
+  {
+    2017: [212, 18, 341],
+    2018: [389, 41, 502],
+    2019: [604, 77, 811],
+    2020: [877, 129, 1190],
+    2021: [731, 164, 1043],
+    2022: [958, 203, 1376],
+    2023: [1102, 248, 1594],
+    2024: [1240, 286, 1802],
+    2025: [1311, 334, 1957],
+    2026: [1084, 297, 1520],
+  };
 
 /** What each REST search counts, by the qualifiers that tell one figure from another. */
 const SEARCH_COUNTS: Readonly<Record<string, number>> = {
@@ -275,8 +276,7 @@ const userInfo = (): Body<UserInfoQuery> => ({
     user: {
       name: 'Ember Smith',
       login: SAMPLE.username,
-      commits: { totalCommitContributions: 1284 },
-      reviews: { totalPullRequestReviewContributions: 312 },
+      range: { totalCommitContributions: 1284, totalPullRequestReviewContributions: 312 },
       repositoriesContributedTo: total(14),
       pullRequests: total(1536),
       mergedPullRequests: total(1302),
@@ -309,11 +309,12 @@ const userContributions = (query: string): Body<ContributionsQuery> => ({
   data: {
     user: Object.fromEntries(
       rangeYears(query).map((year, index) => {
-        const [commits, contributions] = YEARLY[year] ?? [0, 0];
+        const [commits, reviews, contributions] = YEARLY[year] ?? [0, 0, 0];
         return [
           `range_${String(index)}`,
           {
             totalCommitContributions: commits,
+            totalPullRequestReviewContributions: reviews,
             contributionCalendar: { totalContributions: contributions },
           },
         ];

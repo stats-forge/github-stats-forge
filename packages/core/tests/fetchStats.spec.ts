@@ -30,10 +30,8 @@ const user_stats: QueryUser<UserInfoQuery> = {
   contributionsCollection: {
     contributionYears: [2022, 2024],
   },
-  commits: {
+  range: {
     totalCommitContributions: 100,
-  },
-  reviews: {
     totalPullRequestReviewContributions: 50,
   },
   pullRequests: { totalCount: 300 },
@@ -61,7 +59,10 @@ const data_stats: GraphQLBody<UserInfoQuery> = { data: { user: user_stats } };
 
 const data_year2003: GraphQLBody<UserInfoQuery> = {
   data: {
-    user: { ...user_stats, commits: { totalCommitContributions: 428 } },
+    user: {
+      ...user_stats,
+      range: { totalCommitContributions: 428, totalPullRequestReviewContributions: 9 },
+    },
   },
 };
 
@@ -143,8 +144,16 @@ const data_repo_zero_stars: GraphQLBody<UserReposQuery> = {
 const data_contributions: GraphQLBody<ContributionsQuery> = {
   data: {
     user: {
-      range_0: { totalCommitContributions: 60, contributionCalendar: { totalContributions: 150 } },
-      range_1: { totalCommitContributions: 90, contributionCalendar: { totalContributions: 200 } },
+      range_0: {
+        totalCommitContributions: 60,
+        totalPullRequestReviewContributions: 7,
+        contributionCalendar: { totalContributions: 150 },
+      },
+      range_1: {
+        totalCommitContributions: 90,
+        totalPullRequestReviewContributions: 11,
+        contributionCalendar: { totalContributions: 200 },
+      },
     },
   },
 };
@@ -256,6 +265,7 @@ const expectedStats = (
   totalPRsMerged: 0,
   mergedPRsPercentage: 0,
   totalReviews: 50,
+  reviewsRange: undefined,
   totalStars: 300,
   totalDiscussionsStarted: 0,
   totalDiscussionsAnswered: 0,
@@ -529,7 +539,7 @@ describe('Test fetchStats', () => {
     );
   });
 
-  it('should count commits over the range alone, both ends named', async () => {
+  it('should count commits and reviews over the range alone, both ends named', async () => {
     const range: GitHubDateRange = {
       from: new Date(Date.UTC(2003, 0, 1)),
       to: new Date(Date.UTC(2003, 11, 31, 23, 59, 59)),
@@ -537,8 +547,12 @@ describe('Test fetchStats', () => {
     const stats = await fetchStatsWith({ from: range.from, to: range.to });
 
     expect(stats).toStrictEqual(
-      expectedStats({ totalCommits: 428, commitsRange: range }, { commits: 428 }),
+      expectedStats(
+        { totalCommits: 428, commitsRange: range, totalReviews: 9, reviewsRange: range },
+        { commits: 428, reviews: 9 },
+      ),
     );
+    expect(mock.history.post).toHaveLength(1);
     // an open `to` is a year after `from` to GitHub, which would count 2004-01-01 as 2003
     const { variables } = graphqlBody(mock.history.post[0]);
     expect(variables).toMatchObject({
@@ -570,7 +584,30 @@ describe('Test fetchStats', () => {
     });
 
     // the two aliased ranges of data_contributions
-    expect(stats.totalCommits).toBe(150);
+    expect(stats).toMatchObject({ totalCommits: 150, totalReviews: 18 });
+    const ranged = mock.history.post
+      .map((request) => graphqlBody(request).query)
+      .filter((query) => query.includes('userContributions'));
+    expect(ranged).toHaveLength(1);
+  });
+
+  it('should sum the reviews of a range by year when commits are counted by search', async () => {
+    mock
+      .onGet('https://api.github.com/search/commits?per_page=1&q=author:anuraghazra')
+      .reply(200, commits_1000);
+    const range: GitHubDateRange = {
+      from: new Date(Date.UTC(2022, 0, 1)),
+      to: new Date(Date.UTC(2023, 11, 31, 23, 59, 59)),
+    };
+
+    const stats = await fetchStatsWith({ ...range, include_all_commits: true });
+
+    expect(stats).toStrictEqual(
+      expectedStats(
+        { totalCommits: 1000, totalReviews: 18, reviewsRange: range },
+        { all_commits: true, commits: 1000, reviews: 18 },
+      ),
+    );
   });
 
   it('should count nothing for an inverted range, rather than the default year', async () => {
@@ -579,7 +616,7 @@ describe('Test fetchStats', () => {
       to: new Date(Date.UTC(2022, 11, 31)),
     });
 
-    expect(stats.totalCommits).toBe(0);
+    expect(stats).toMatchObject({ totalCommits: 0, totalReviews: 0 });
   });
 
   it('should fetch total contributions when include_contributions is true', async () => {

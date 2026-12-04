@@ -54,6 +54,7 @@ vi.mock(import('../src/fetchers/stats/index.ts'), () => ({
     totalPRsMerged: 320,
     mergedPRsPercentage: 80,
     totalReviews: 50,
+    reviewsRange: undefined,
     totalDiscussionsStarted: 10,
     totalDiscussionsAnswered: 50,
     contributedTo: 500,

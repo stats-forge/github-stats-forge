@@ -109,6 +109,7 @@ const statRows = (
     totalPRsMerged,
     mergedPRsPercentage,
     totalReviews,
+    reviewsRange,
     totalDiscussionsStarted,
     totalDiscussionsAnswered,
     contributedTo,
@@ -201,7 +202,7 @@ const statRows = (
   if (shows('reviews')) {
     STATS['reviews'] = {
       icon: icons.reviews,
-      label: t.reviews(),
+      label: reviewsRange ? `${t.reviews()} (${formatRange(reviewsRange)})` : t.reviews(),
       value: totalReviews,
       id: 'reviews',
     };

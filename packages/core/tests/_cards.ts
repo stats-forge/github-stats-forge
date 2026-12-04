@@ -54,6 +54,7 @@ const statsData: StatsData = {
   totalIssues: 300,
   totalPRs: 400,
   totalReviews: 50,
+  reviewsRange: undefined,
   totalPRsMerged: 0,
   mergedPRsPercentage: 0,
   totalDiscussionsStarted: 0,
