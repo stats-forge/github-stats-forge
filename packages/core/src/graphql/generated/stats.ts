@@ -55,8 +55,7 @@ export type UserInfoQuery = {
   user: {
     name: string | null;
     login: string;
-    commits: { totalCommitContributions: number };
-    reviews: { totalPullRequestReviewContributions: number };
+    range: { totalCommitContributions: number; totalPullRequestReviewContributions: number };
     repositoriesContributedTo: { totalCount: number };
     pullRequests: { totalCount: number };
     mergedPullRequests?: { totalCount: number };
@@ -76,6 +75,7 @@ export type UserInfoQuery = {
 
 export type RangeContributionsFragment = {
   totalCommitContributions: number;
+  totalPullRequestReviewContributions: number;
   contributionCalendar: { totalContributions: number };
 };
 
@@ -131,10 +131,8 @@ query userInfo($login: String!, $after: String, $includeMergedPullRequests: Bool
   user(login: $login) {
     name
     login
-    commits: contributionsCollection(from: $startTime, to: $endTime) {
+    range: contributionsCollection(from: $startTime, to: $endTime) {
       totalCommitContributions
-    }
-    reviews: contributionsCollection {
       totalPullRequestReviewContributions
     }
     repositoriesContributedTo(

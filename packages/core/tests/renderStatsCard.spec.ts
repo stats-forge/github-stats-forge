@@ -31,6 +31,7 @@ const stats: StatsData = {
   totalPRsMerged: 320,
   mergedPRsPercentage: 80,
   totalReviews: 50,
+  reviewsRange: undefined,
   totalDiscussionsStarted: 10,
   totalDiscussionsAnswered: 50,
   contributedTo: 500,
@@ -138,6 +139,15 @@ describe('Test renderStatsCard', () => {
     };
     draw(renderStatsCard({ ...stats, contributionsRange }, { show: ['contributions'] }));
     expect(screen.getByText(exactly('Total Contributions (2024–2025):'))).toBeInTheDocument();
+  });
+
+  it('names the range the reviews were counted in', () => {
+    const reviewsRange = {
+      from: new Date(Date.UTC(2024, 0, 1)),
+      to: new Date(Date.UTC(2025, 11, 31, 23, 59, 59)),
+    };
+    draw(renderStatsCard({ ...stats, reviewsRange }, { show: ['reviews'] }));
+    expect(screen.getByText(exactly('Total PRs Reviewed (2024–2025):'))).toBeInTheDocument();
   });
 
   it('leaves out a stat that is both shown and hidden', () => {

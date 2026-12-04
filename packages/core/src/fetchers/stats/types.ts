@@ -17,6 +17,8 @@ export interface StatsData {
   totalPRsMerged: number;
   mergedPRsPercentage: number;
   totalReviews: number;
+  /** The range `totalReviews` covers; `undefined` when it is GitHub's own last year. */
+  reviewsRange: GitHubDateRange | undefined;
   totalCommits: number;
   /** The range `totalCommits` covers; `undefined` when it is GitHub's own last year, or all time. */
   commitsRange: GitHubDateRange | undefined;

@@ -33,6 +33,9 @@ import type { RepoUserStats, StatsData } from './types.ts';
 /** The subset of the stats response `statsFetcher` returns and threads on. */
 type StatsFetcherResponse = Pick<GraphQLResponse<UserInfoQuery>, 'data' | 'statusText'>;
 
+/** The counts `userInfo` takes over GitHub's year or one calendar year. */
+type RangeCounts = NonNullable<UserInfoQuery['user']>['range'];
+
 const fetcher = createGraphQLFetcher(UserInfoDocument);
 /** Fetcher for the pages after the first, which only need `repositories`. */
 const reposFetcher = createGraphQLFetcher(UserReposDocument);
@@ -59,7 +62,7 @@ const statsFetcher = async (
     includeMergedPullRequests: boolean;
     includeDiscussions: boolean;
     includeDiscussionsAnswers: boolean;
-    /** The range the commit count covers; the last year, as GitHub reckons it, when absent. */
+    /** The range the commit and review counts cover; the last year, as GitHub reckons it, when absent. */
     commitsRange: GitHubDateRange | undefined;
     ownerAffiliations: UserInfoQueryVariables['ownerAffiliations'];
     includeUserRepositories: boolean;
@@ -355,7 +358,7 @@ const fetchStats = async (
     include_merged_pull_requests?: boolean;
     include_discussions?: boolean;
     include_discussions_answers?: boolean;
-    /** Start of the range the commit count covers; GitHub's own last year when neither end is given. */
+    /** Start of the range the commit and review counts cover; GitHub's own last year when neither end is given. */
     from?: Date | undefined;
     /** End of that range. */
     to?: Date | undefined;
@@ -382,6 +385,7 @@ const fetchStats = async (
     totalPRsMerged: 0,
     mergedPRsPercentage: 0,
     totalReviews: 0,
+    reviewsRange: undefined,
     totalCommits: 0,
     commitsRange: undefined,
     contributionsRange: undefined,
@@ -429,7 +433,7 @@ const fetchStats = async (
     throw CardError.because('user_not_found');
   }
 
-  // the commits and the contributions of a named range come off one request
+  // the commits, reviews and contributions of a named range come off one request
   let pendingYearBlocks: Promise<Array<RangeContributionsFragment>> | undefined;
   const yearBlocks = async (): Promise<Array<RangeContributionsFragment>> => {
     pendingYearBlocks ??= fetchRangeBlocks(username, commitsYearRanges, config);
@@ -445,6 +449,15 @@ const fetchStats = async (
   const allYearBlocks = async (): Promise<Array<RangeContributionsFragment>> => {
     pendingAllYearBlocks ??= fetchRangeBlocks(username, contributionRanges, config);
     return pendingAllYearBlocks;
+  };
+
+  /** @returns One count over the range: off `userInfo` for GitHub's year or one calendar year, else summed by year. */
+  const countInRange = async (pick: (counts: RangeCounts) => number): Promise<number> => {
+    // an inverted range sums no years, which is nothing rather than GitHub's default year
+    if (commitsRange && !inlineRange) {
+      return sumOf(await yearBlocks(), pick);
+    }
+    return pick(user.range);
   };
 
   stats.login = user.login;
@@ -470,11 +483,7 @@ const fetchStats = async (
     }
   } else {
     stats.commitsRange = commitsRange;
-    // an inverted range sums no years, which is no commits rather than GitHub's default year
-    stats.totalCommits =
-      commitsRange && !inlineRange
-        ? sumOf(await yearBlocks(), (block) => block.totalCommitContributions)
-        : user.commits.totalCommitContributions;
+    stats.totalCommits = await countInRange((counts) => counts.totalCommitContributions);
   }
   const repoUserStats = await fetchRepoUserStats({ username, scope, searches }, config);
   Object.assign(stats, repoUserStats);
@@ -485,7 +494,8 @@ const fetchStats = async (
     stats.totalPRsMerged = mergedCount;
     stats.mergedPRsPercentage = (mergedCount / user.pullRequests.totalCount) * 100 || 0;
   }
-  stats.totalReviews = user.reviews.totalPullRequestReviewContributions;
+  stats.reviewsRange = commitsRange;
+  stats.totalReviews = await countInRange((counts) => counts.totalPullRequestReviewContributions);
   stats.totalIssues = user.openIssues.totalCount + user.closedIssues.totalCount;
   if (include_discussions) {
     stats.totalDiscussionsStarted = user.repositoryDiscussions?.totalCount ?? 0;
