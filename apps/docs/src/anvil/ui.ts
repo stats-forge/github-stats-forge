@@ -6,7 +6,7 @@
  * the query box, which is the same string the CLI's `--config` file holds.
  */
 
-import type WaToast from '@awesome.me/webawesome/dist/components/toast/toast.js';
+import WaToast from '@awesome.me/webawesome/dist/components/toast/toast.js';
 import {
   cardFileStem,
   cardSubject,
@@ -220,7 +220,10 @@ const mount = (root: HTMLElement): void => {
   const copyUrl = need(root, '[data-anvil="copy-url"]') as HTMLButtonElement;
   const copyMarkdown = need(root, '[data-anvil="copy-markdown"]') as HTMLButtonElement;
   const cardDocs = need(root, '[data-anvil="card-docs"]') as HTMLAnchorElement;
-  const toast = need(root, '[data-anvil="toast"]') as WaToast;
+  const toast = need(root, '[data-anvil="toast"]');
+  if (!(toast instanceof WaToast)) {
+    throw new TypeError('The anvil toast is not a <wa-toast>');
+  }
 
   /*
    * Web Awesome announces a toast through its own shared live region — `role="status"` for a

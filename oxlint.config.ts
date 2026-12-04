@@ -1,11 +1,12 @@
 import { baseConfig } from '@marcalexiei/oxlint-config/base';
+import { domConfig } from '@marcalexiei/oxlint-config/dom';
 import { nodeConfig } from '@marcalexiei/oxlint-config/node';
 import { typescriptConfig } from '@marcalexiei/oxlint-config/typescript';
 import { vitestConfig } from '@marcalexiei/oxlint-config/vitest';
 import { defineConfig } from 'oxlint';
 
 export default defineConfig({
-  extends: [baseConfig, typescriptConfig],
+  extends: [baseConfig, domConfig, typescriptConfig],
 
   // `jsdoc` is off by default; only the tags this repo actually writes are checked.
   plugins: ['eslint', 'import', 'unicorn', 'typescript', 'jsdoc'],
