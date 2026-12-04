@@ -15,7 +15,7 @@ import type {
 } from '../src/graphql/generated/stats.ts';
 import type { ReposContributedToQuery } from '../src/graphql/reposContributedToDocument.ts';
 
-import { testConfig } from './_config.ts';
+import { testConfig, testLogger } from './_config.ts';
 import { FetchMock, GRAPHQL, graphqlBody } from './_fetch-mock.ts';
 import type { GraphQLBody, GraphQLErrorBody, SearchBody } from './_fetch-mock.ts';
 
@@ -213,6 +213,20 @@ const unsearchable_user: SearchBody = {
   ],
 };
 
+/** What the commit search answers for a user it hides: their `author:` dropped, nothing but qualifiers left. */
+const hidden_committer: SearchBody = {
+  message: 'Validation Failed',
+  errors: [
+    {
+      message:
+        'Search text is required when searching commits. Searches that use qualifiers only are not allowed. Were you searching for something else?',
+      resource: 'Search',
+      field: 'q',
+      code: 'invalid',
+    },
+  ],
+};
+
 const mock = new FetchMock();
 const baseConfig = testConfig.with({ fetch: mock.fetch });
 
@@ -361,7 +375,7 @@ describe('Test fetchStats', () => {
     });
   });
 
-  it('should count 0 for every search GitHub will not run for the user', async () => {
+  it('should count 0 for every issue search GitHub will not run for the user, and commits from their contributions', async () => {
     mock.onGet(/^https:\/\/api\.github\.com\/search\//).reply(422, unsearchable_user);
 
     const stats = await fetchStatsWith({
@@ -375,9 +389,42 @@ describe('Test fetchStats', () => {
       ],
     });
     expect(stats).toStrictEqual(
-      expectedStats({ totalCommits: 0 }, { all_commits: true, commits: 0 }),
+      expectedStats({ totalCommits: 150 }, { all_commits: true, commits: 150 }),
     );
     expect(mock.history.get).toHaveLength(6);
+  });
+
+  it('should count the commits of a user the commit search hides from every year of their contributions', async () => {
+    mock
+      .onGet('https://api.github.com/search/commits?per_page=1&q=author:anuraghazra')
+      .reply(422, hidden_committer);
+
+    const stats = await fetchStatsWith({ include_all_commits: true, include_contributions: true });
+
+    expect(stats).toStrictEqual(
+      expectedStats(
+        { totalCommits: 150, totalContributions: 350 },
+        { all_commits: true, commits: 150 },
+      ),
+    );
+    const contributions = mock.history.post
+      .map((request) => graphqlBody(request).query)
+      .filter((query) => query.includes('userContributions'));
+    expect(contributions).toHaveLength(1);
+    expect(testLogger.log).toHaveBeenCalledWith(
+      "Counting the commits of 'anuraghazra' from their contributions instead.",
+    );
+  });
+
+  it('should count 0 commits for a hidden user within a scope, which their contributions cannot narrow to', async () => {
+    mock.onGet(/^https:\/\/api\.github\.com\/search\/commits/).reply(422, hidden_committer);
+
+    const stats = await fetchStatsWith({ include_all_commits: true, scope: ['vitest-dev/*'] });
+
+    expect(stats.totalCommits).toBe(0);
+    expect(mock.history.post.map((request) => graphqlBody(request).query)).not.toContainEqual(
+      expect.stringContaining('userContributions'),
+    );
   });
 
   it('should still throw on a validation failure that is not about the user', async () => {
