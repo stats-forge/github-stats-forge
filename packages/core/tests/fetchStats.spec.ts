@@ -613,6 +613,18 @@ describe('Test fetchStats', () => {
     expect(statsWith.contributedTo).toBe(75);
   });
 
+  it('should leave the excluded repositories out of the all-time count, the host’s included', async () => {
+    config = config.with({ excludeRepositories: ['org/repo2'] });
+
+    const stats = await fetchStatsWith({
+      include_all_time_contribs: true,
+      exclude_repo: ['repo4'],
+    });
+
+    // org/repo1 alone is left of the three
+    expect(stats.allTimeContributedTo).toBe(1);
+  });
+
   it('should fetch all-time repos contributed to when include_all_time_contribs is true', async () => {
     const stats = await fetchStatsWith({ include_all_time_contribs: true });
 

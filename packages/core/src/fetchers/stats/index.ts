@@ -476,6 +476,8 @@ const fetchStats = async (
   }
   stats.contributedTo = user.repositoriesContributedTo.totalCount;
 
+  const isExcluded = excludes([...exclude_repo, ...config.excludeRepositories]);
+
   const contributionRanges = toContributionRanges(
     user.contributionsCollection.contributionYears,
     getWidestRange(),
@@ -500,11 +502,10 @@ const fetchStats = async (
       include_own_repos,
       config,
     );
-    stats.allTimeContributedTo = reposContributedTo.size;
+    stats.allTimeContributedTo = [...reposContributedTo.keys()].filter(
+      (nameWithOwner) => !isExcluded(nameWithOwner),
+    ).length;
   }
-
-  // Retrieve stars while filtering out repositories to be hidden.
-  const isExcluded = excludes([...exclude_repo, ...config.excludeRepositories]);
 
   stats.totalStars = (user.repositories.nodes ?? [])
     .filter((data) => !!data && !isExcluded(data.nameWithOwner))
