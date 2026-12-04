@@ -123,7 +123,8 @@ Either may be left out: an open end is filled with the widest range GitHub will 
 ```
 
 `include_all_commits=true` overrides the range for the commit count alone —
-it asks for every commit the account has ever made.
+it asks for every commit the account has ever made. An account GitHub's search will not look up has
+the commit contributions of every year it has been active summed instead, and draws 0 within a `scope`.
 
 ## How the rank is calculated
 

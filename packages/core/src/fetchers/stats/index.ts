@@ -169,17 +169,17 @@ const fetchTotalItems = async (
     },
   );
 
-/**
- * Whether a search failed because GitHub will not search the user,
- * rather than because it could not parse a query of ours.
- *
- * @returns True on a 422 whose errors say the listed users cannot be searched.
- */
+/** What a 422 says when GitHub will not search the user; the commit search calls it a qualifiers-only query. */
+const USER_REFUSALS = ['cannot be searched', 'Search text is required'];
+
+/** @returns True on a 422 whose errors say GitHub will not search the user. */
 const isUnsearchableUser = ({ status, data }: FetcherResponse): boolean => {
   if (status !== 422) {
     return false;
   }
-  return (data.errors ?? []).some(({ message }) => message?.includes('cannot be searched'));
+  return (data.errors ?? []).some(({ message }) =>
+    USER_REFUSALS.some((refusal) => message?.includes(refusal)),
+  );
 };
 
 /**
@@ -189,12 +189,12 @@ const isUnsearchableUser = ({ status, data }: FetcherResponse): boolean => {
  * @see https://github.com/anuraghazra/github-readme-stats/issues/92#issuecomment-661026467
  * @see https://github.com/anuraghazra/github-readme-stats/pull/211
  *
- * @returns Total count.
+ * @returns Total count, or `undefined` when GitHub will not search the user.
  */
 const totalItemsFetcher = async (
   { username, ...search }: SearchVariables & { username: string },
   config: CardConfig,
-): Promise<number> => {
+): Promise<number | undefined> => {
   if (!GITHUB_USERNAME_PATTERN.test(username)) {
     config.logger.log('Invalid username provided.');
     throw CardError.because('invalid_username');
@@ -210,8 +210,8 @@ const totalItemsFetcher = async (
 
   // a user GraphQL resolved can still be one search refuses, and one count should not fail the card
   if (isUnsearchableUser(res)) {
-    config.logger.log(`GitHub search refused '${username}'; counting ${search.filter} as 0.`);
-    return 0;
+    config.logger.log(`GitHub search refused '${username}' for ${search.filter}.`);
+    return undefined;
   }
 
   const totalCount = res.data.total_count;
@@ -277,10 +277,11 @@ const fetchRepoUserStats = async (
   for (const search of REPO_USER_SEARCHES) {
     if (searches.includes(search)) {
       const [stat, filter] = SEARCHED[search];
-      stats[stat] = await totalItemsFetcher(
-        { username, scope, type: 'issues', filter: filter(username) },
-        config,
-      );
+      stats[stat] =
+        (await totalItemsFetcher(
+          { username, scope, type: 'issues', filter: filter(username) },
+          config,
+        )) ?? 0;
     }
   }
   return stats;
@@ -435,12 +436,23 @@ const fetchStats = async (
     return pendingYearBlocks;
   };
 
+  const contributionRanges = toContributionRanges(
+    user.contributionsCollection.contributionYears,
+    getWidestRange(),
+  );
+  // every year of the account, which the all-time commits and contributions may both need
+  let pendingAllYearBlocks: Promise<Array<RangeContributionsFragment>> | undefined;
+  const allYearBlocks = async (): Promise<Array<RangeContributionsFragment>> => {
+    pendingAllYearBlocks ??= fetchRangeBlocks(username, contributionRanges, config);
+    return pendingAllYearBlocks;
+  };
+
   stats.login = user.login;
   stats.name = user.name || user.login;
 
   // if include_all_commits, fetch all commits using the REST API.
   if (include_all_commits) {
-    stats.totalCommits = await totalItemsFetcher(
+    const searchedCommits = await totalItemsFetcher(
       {
         username,
         scope,
@@ -449,6 +461,13 @@ const fetchStats = async (
       },
       config,
     );
+    if (searchedCommits !== undefined) {
+      stats.totalCommits = searchedCommits;
+    } else if (scope.length === 0) {
+      // GraphQL cannot narrow to a scope, so only an unscoped count falls back to it
+      config.logger.log(`Counting the commits of '${username}' from their contributions instead.`);
+      stats.totalCommits = sumOf(await allYearBlocks(), (block) => block.totalCommitContributions);
+    }
   } else {
     stats.commitsRange = commitsRange;
     // an inverted range sums no years, which is no commits rather than GitHub's default year
@@ -478,17 +497,10 @@ const fetchStats = async (
 
   const isExcluded = excludes([...exclude_repo, ...config.excludeRepositories]);
 
-  const contributionRanges = toContributionRanges(
-    user.contributionsCollection.contributionYears,
-    getWidestRange(),
-  );
-
   if (include_contributions) {
     stats.contributionsRange = commitsRange;
     // no range named is every year of the account
-    const blocks = commitsRange
-      ? await yearBlocks()
-      : await fetchRangeBlocks(username, contributionRanges, config);
+    const blocks = commitsRange ? await yearBlocks() : await allYearBlocks();
     stats.totalContributions = sumOf(
       blocks,
       (block) => block.contributionCalendar.totalContributions,
