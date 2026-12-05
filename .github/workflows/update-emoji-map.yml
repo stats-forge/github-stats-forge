@@ -61,7 +61,8 @@ jobs:
       - name: Install Dependencies
         uses: marcalexiei/github-actions/setup-node-and-pnpm@ca12eedd13dfae68453cddabb907892cc76994a7 # v4.2.2
         with:
-          save-cache: false
+          cache: false
+          ignore-scripts: true
 
       - name: Run generate-emoji-map script
         run: pnpm --filter ./packages/core/ run generate-emoji-map

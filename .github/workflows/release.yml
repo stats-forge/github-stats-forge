@@ -60,7 +60,8 @@ jobs:
       - name: Install Dependencies
         uses: marcalexiei/github-actions/setup-node-and-pnpm@ca12eedd13dfae68453cddabb907892cc76994a7 # v4.2.2
         with:
-          save-cache: false
+          cache: false
+          ignore-scripts: true
 
       # `pnpm release` builds, then `changeset publish` publishes every package whose
       # version is not yet on npm, in dependency order.
