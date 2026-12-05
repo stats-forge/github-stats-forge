@@ -1,5 +1,37 @@
 # @stats-forge/github-stats-forge-core
 
+## 0.19.0
+
+### Minor Changes
+
+- [#523](https://github.com/stats-forge/github-stats-forge/pull/523) [`d1650bc`](https://github.com/stats-forge/github-stats-forge/commit/d1650bcf204e9cf72f2f1936edb5915c1e2b99d6) - fix!: refuse an owner in the pin card's `repo`, which drew repositories an `ALLOWLIST` never named
+
+  `repo` is the repository's name alone; the owner is `username`.
+
+- [#518](https://github.com/stats-forge/github-stats-forge/pull/518) [`43ff2ff`](https://github.com/stats-forge/github-stats-forge/commit/43ff2ffe7b798b659d4a96e57e473ec2f52a288b) - feat: count only the repositories last pushed to in a range on the top languages card, with `pushed_from` and `pushed_to`
+
+### Patch Changes
+
+- [#519](https://github.com/stats-forge/github-stats-forge/pull/519) [`0e280bb`](https://github.com/stats-forge/github-stats-forge/commit/0e280bb346ca6cd868823232f6e01f5474c63ec4) - feat: update language colors
+
+  Regenerated from the [upstream linguist languages file](https://github.com/github/linguist/blob/master/lib/linguist/languages.yml).
+
+- [#517](https://github.com/stats-forge/github-stats-forge/pull/517) [`74e83eb`](https://github.com/stats-forge/github-stats-forge/commit/74e83eb4e731baf438e0af7d94b06d312f37dbaa) - feat: update language colors
+
+  Regenerated from the [upstream linguist languages file](https://github.com/github/linguist/blob/master/lib/linguist/languages.yml).
+
+- [#529](https://github.com/stats-forge/github-stats-forge/pull/529) [`b5345cd`](https://github.com/stats-forge/github-stats-forge/commit/b5345cdeb41d62beb51f023813fc274e82184221) - fix: reject an organization activity `from` after today when no `to` is given, which drew a window ending before it started
+
+- [#528](https://github.com/stats-forge/github-stats-forge/pull/528) [`b6928e5`](https://github.com/stats-forge/github-stats-forge/commit/b6928e5277f88cca0b87c1ccfb470415935b56e0) - fix: leave `exclude_repo` and `EXCLUDE_REPO` repositories out of the stats card's `contributed_to_all_time`
+
+- [#524](https://github.com/stats-forge/github-stats-forge/pull/524) [`ca5c0c0`](https://github.com/stats-forge/github-stats-forge/commit/ca5c0c0ae6844f662d7fdea5d3942daf8ea6481a) - fix: count the stats card's `contributions` within `from` and `to`, as its commits are, and name the range on the row
+
+- [#531](https://github.com/stats-forge/github-stats-forge/pull/531) [`c062a3b`](https://github.com/stats-forge/github-stats-forge/commit/c062a3b93352423a487f0e3684711aaf9340e642) - fix: draw the stats card under `include_all_commits` for an account GitHub's commit search will not look up, summing its yearly commit contributions instead
+
+- [#532](https://github.com/stats-forge/github-stats-forge/pull/532) [`1df054a`](https://github.com/stats-forge/github-stats-forge/commit/1df054a7692c0f5b3a5ef285e376246085aa7d5e) - fix: count the stats card's `reviews` within `from` and `to`, as its commits are, and name the range on the row
+
+  A card with `from` or `to` ranks on the reviews of that range rather than of the last year, so its rank may move.
+
 ## 0.18.0
 
 ### Minor Changes
