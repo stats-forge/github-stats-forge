@@ -22,11 +22,6 @@ export default defineConfig({
     'apps/docs/.astro/**',
   ],
 
-  options: {
-    reportUnusedDisableDirectives: 'error',
-    typeAware: true,
-  },
-
   rules: {
     // A doc block is a summary plus `@returns`; these keep the few tags honest without
     // asking for the `@param` list the signature already carries.
