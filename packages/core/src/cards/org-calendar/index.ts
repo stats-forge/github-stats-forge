@@ -24,6 +24,7 @@ import type {
 
 import { CARD_ICON } from '../../common/brand.ts';
 import { toSearchDate } from '../../common/date.ts';
+import { apostropheFor } from '../../common/locales.ts';
 import type { OrgCalendarData } from '../../fetchers/org-calendar/types.ts';
 import type { CardOptions, CommonCardOptions } from '../options.ts';
 
@@ -62,7 +63,7 @@ const defaultTitleFor = (
   name: string,
   cardWidth: number,
 ): string => {
-  const apostrophe = /s$/i.test(name.trim()) ? '' : 's';
+  const apostrophe = apostropheFor(name);
   const named = t.title({ name, apostrophe });
   if (titleFits(named, cardWidth)) {
     return named;
