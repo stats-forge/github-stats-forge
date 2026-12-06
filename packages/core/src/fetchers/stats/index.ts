@@ -1,5 +1,3 @@
-import { httpRequest } from '@stats-forge/card-kit';
-
 import { calculateRank } from '../../calculateRank.ts';
 import type { CardConfig } from '../../common/config.ts';
 import { affiliationsOrOwner, GITHUB_USERNAME_PATTERN } from '../../common/constants.ts';
@@ -12,7 +10,7 @@ import {
   toYearRanges,
 } from '../../common/date.ts';
 import { CardError, fromGraphQL } from '../../common/error.ts';
-import { createGraphQLFetcher } from '../../common/http.ts';
+import { createGraphQLFetcher, searchTotal } from '../../common/http.ts';
 import type { FetcherContext, GraphQLResponse } from '../../common/http.ts';
 import { buildSearchFilter, excludes } from '../../common/ops.ts';
 import { retryer } from '../../common/retryer.ts';
@@ -154,23 +152,9 @@ interface SearchVariables {
 const fetchTotalItems = async (
   { type, filter, scope }: SearchVariables,
   token: string,
-  { fetch, apiUrl }: FetcherContext,
+  context: FetcherContext,
 ): Promise<FetcherResponse<{ total_count?: number }>> =>
-  httpRequest(
-    fetch,
-    `${apiUrl}/search/${type}?per_page=1&q=${buildSearchFilter(scope).replaceAll(
-      ' ',
-      '+',
-    )}${filter}`,
-    {
-      method: 'GET',
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/vnd.github.cloak-preview',
-        Authorization: `token ${token}`,
-      },
-    },
-  );
+  searchTotal(context, token, type, `${buildSearchFilter(scope).replaceAll(' ', '+')}${filter}`);
 
 /** What a 422 says when GitHub will not search the user; the commit search calls it a qualifiers-only query. */
 const USER_REFUSALS = ['cannot be searched', 'Search text is required'];
