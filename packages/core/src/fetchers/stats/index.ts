@@ -180,13 +180,7 @@ const totalItemsFetcher = async (
     throw CardError.because('invalid_username');
   }
 
-  let res: FetcherResponse<{ total_count?: number }>;
-  try {
-    res = await retryer(fetchTotalItems, search, config);
-  } catch (error) {
-    config.logger.log(error);
-    throw error;
-  }
+  const res = await retryer(fetchTotalItems, search, config);
 
   // a user GraphQL resolved can still be one search refuses, and one count should not fail the card
   if (isUnsearchableUser(res)) {
