@@ -19,18 +19,19 @@ import type { Child, CssChild, Locale, NumberFormat } from '@stats-forge/card-ki
 import { CARD_ICON } from '../../common/brand.ts';
 import { CardError } from '../../common/error.ts';
 import { parseEmojis } from '../../common/ops.ts';
+import {
+  STAGGER_RULE,
+  statIconRule,
+  statTextRule,
+  valueAnchor,
+  WEIGHT_RULES,
+} from '../../common/stat-rows.ts';
 import type { OrganizationData } from '../../fetchers/organization/types.ts';
 import type { CardOptions, CommonCardOptions } from '../options.ts';
 
 import { orgCardLocales } from './locales.ts';
 
 const CARD_DEFAULT_WIDTH = CARD_STYLE.width.standard;
-/** How far a stat row is translated into the card; see `createTextNode`. */
-const STAT_ROW_X = CARD_STYLE.padding.x;
-/** `createTextNode`'s own label offset, which it applies only when icons are shown. */
-const LABEL_X_OFFSET = 25;
-/** Smallest gap kept between the longest label and its value. */
-const LABEL_VALUE_GAP = 16;
 const DESCRIPTION_FONT_SIZE = CARD_STYLE.fontSize.meta;
 const DESCRIPTION_LINE_HEIGHT_PX = 16;
 const DESCRIPTION_MAX_LINES = 2;
@@ -83,16 +84,11 @@ const getStyles = ({
   iconColor: string;
   show_icons: boolean;
 }): Array<CssChild> => [
-  rule('.stat', {
-    font: font('regular', 'body'),
-    fill: textColor,
-    'font-variant-numeric': 'tabular-nums',
-  }),
+  statTextRule(textColor),
   rule('.description', { font: font('regular', 'meta'), fill: textColor, opacity: 0.9 }),
-  rule('.stagger', { animation: 'fadeInAnimation 0.3s ease-in-out backwards' }),
-  rule('.not_bold', { 'font-weight': CARD_STYLE.fontWeight.regular, opacity: 0.75 }),
-  rule('.bold', { 'font-weight': CARD_STYLE.fontWeight.semibold }),
-  rule('.icon', { fill: iconColor, opacity: 0.75, display: show_icons ? 'block' : 'none' }),
+  STAGGER_RULE,
+  ...WEIGHT_RULES,
+  statIconRule(iconColor, show_icons),
 ];
 
 /**
@@ -258,17 +254,10 @@ const renderCard = (
     CARD_STYLE.statRowInk +
     CARD_STYLE.padding.bottom;
 
-  // A value ends at the card's inner edge — or right after the longest label,
-  // on a card too narrow for that.
   const widestLabel = Math.max(
     ...visibleStats.map(([, stat]) => measureText(`${stat.label}:`, CARD_STYLE.fontSize.body)),
   );
-  const valueAnchorX = Math.round(
-    Math.max(
-      width - CARD_STYLE.padding.x - STAT_ROW_X,
-      (show_icons ? LABEL_X_OFFSET : 0) + widestLabel + LABEL_VALUE_GAP,
-    ),
-  );
+  const valueAnchorX = valueAnchor(width, widestLabel, show_icons);
 
   const statItems = visibleStats.map(([id, stat], index) =>
     createTextNode({

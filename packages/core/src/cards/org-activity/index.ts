@@ -9,7 +9,6 @@ import {
   createTextNode,
   el,
   flexLayout,
-  font,
   getLightDarkColors,
   icons,
   localize,
@@ -22,6 +21,15 @@ import type { Child, CssChild, Locale, Localized, NumberFormat } from '@stats-fo
 import { CARD_ICON } from '../../common/brand.ts';
 import { formatRange } from '../../common/date.ts';
 import { CardError } from '../../common/error.ts';
+import {
+  LABEL_VALUE_GAP,
+  STAGGER_RULE,
+  STAT_ROW_X,
+  statIconRule,
+  statTextRule,
+  valueAnchor,
+  WEIGHT_RULES,
+} from '../../common/stat-rows.ts';
 import type { OrgActivityData } from '../../fetchers/org-activity/types.ts';
 import type { CardOptions, CommonCardOptions } from '../options.ts';
 
@@ -29,12 +37,6 @@ import { orgActivityCardLocales } from './locales.ts';
 
 // the title names the organization and says it is one, which `standard` cannot hold
 const CARD_DEFAULT_WIDTH = CARD_STYLE.width.wide;
-/** How far a stat row is translated into the card; see `createTextNode`. */
-const STAT_ROW_X = CARD_STYLE.padding.x;
-/** `createTextNode`'s own label offset, which it applies only when icons are shown. */
-const LABEL_X_OFFSET = 25;
-/** Smallest gap kept between the longest label and its value. */
-const LABEL_VALUE_GAP = 16;
 
 /** Stats the card draws only when `show` names them. */
 const SHOW_STATS = ['discussions_started', 'commits'] as const;
@@ -139,15 +141,10 @@ const getStyles = ({
   progBarBgColor: string;
   show_icons: boolean;
 }): Array<CssChild> => [
-  rule('.stat', {
-    font: font('regular', 'body'),
-    fill: textColor,
-    'font-variant-numeric': 'tabular-nums',
-  }),
-  rule('.stagger', { animation: 'fadeInAnimation 0.3s ease-in-out backwards' }),
-  rule('.not_bold', { 'font-weight': CARD_STYLE.fontWeight.regular, opacity: 0.75 }),
-  rule('.bold', { 'font-weight': CARD_STYLE.fontWeight.semibold }),
-  rule('.icon', { fill: iconColor, opacity: 0.75, display: show_icons ? 'block' : 'none' }),
+  statTextRule(textColor),
+  STAGGER_RULE,
+  ...WEIGHT_RULES,
+  statIconRule(iconColor, show_icons),
   atRule(
     '@keyframes growWidthAnimation',
     rule('from', { width: 0 }),
@@ -317,12 +314,7 @@ const renderCard = (
       return measureText(`${row.stat.label}:`, CARD_STYLE.fontSize.body);
     }),
   );
-  const valueAnchorX = Math.round(
-    Math.max(
-      width - CARD_STYLE.padding.x - STAT_ROW_X,
-      (show_icons ? LABEL_X_OFFSET : 0) + widestRow + LABEL_VALUE_GAP,
-    ),
-  );
+  const valueAnchorX = valueAnchor(width, widestRow, show_icons);
 
   const statItems = rows.map((row, index) => {
     const item = 'flow' in row ? row.flow : row.stat;
