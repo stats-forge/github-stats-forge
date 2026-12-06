@@ -5,6 +5,8 @@
 
 import type { FetchLike, PersonalAccessToken } from '@stats-forge/github-stats-forge-core/api';
 
+import { parseInteger } from './cache.ts';
+
 /** One budget of a token, as of the last answer GitHub sent for it. */
 interface Budget {
   remaining: number;
@@ -26,14 +28,6 @@ const AUTHORIZATION = /^(?:bearer|token) (?<token>.+)$/i;
 
 /** What an Enterprise Server too old to name the resource is taken to mean. */
 const UNNAMED_RESOURCE = 'core';
-
-/**
- * @returns The header as a whole number, or `undefined` when GitHub sent none.
- */
-const headerNumber = (headers: Headers, name: string): number | undefined => {
-  const value = Number.parseInt(headers.get(name) ?? '', 10);
-  return Number.isNaN(value) ? undefined : value;
-};
 
 class RateLimits {
   readonly #byToken = new Map<string, RateLimit>();
@@ -59,16 +53,16 @@ class RateLimits {
       const authorization = new Headers(init?.headers).get('authorization') ?? '';
       const token = AUTHORIZATION.exec(authorization)?.groups?.['token'];
       const entry = token === undefined ? undefined : this.#byToken.get(token);
-      const remaining = headerNumber(response.headers, 'x-ratelimit-remaining');
+      const remaining = parseInteger(response.headers.get('x-ratelimit-remaining'));
       if (entry === undefined || remaining === undefined) {
         return response;
       }
 
       const resource = response.headers.get('x-ratelimit-resource') ?? UNNAMED_RESOURCE;
-      const reset = headerNumber(response.headers, 'x-ratelimit-reset');
+      const reset = parseInteger(response.headers.get('x-ratelimit-reset'));
       entry.budgets[resource] = {
         remaining,
-        limit: headerNumber(response.headers, 'x-ratelimit-limit') ?? null,
+        limit: parseInteger(response.headers.get('x-ratelimit-limit')) ?? null,
         resetsAt: reset === undefined ? null : new Date(reset * 1000).toISOString(),
       };
       return response;
