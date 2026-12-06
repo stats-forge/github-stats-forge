@@ -1,5 +1,5 @@
 /**
- * @file The eight cards the anvil draws.
+ * @file The cards the anvil draws.
  *
  * **The option catalog is `@stats-forge/github-stats-forge-catalog`**, imported rather than
  * restated — two forms over the same options should not be two lists. What is added here is only
