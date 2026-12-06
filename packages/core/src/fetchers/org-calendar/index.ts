@@ -1,11 +1,10 @@
-import { clampValue } from '@stats-forge/card-kit';
-
 import type { CardConfig } from '../../common/config.ts';
 import { ORG_CALENDAR_MAX_WEEKS } from '../../common/constants.ts';
 import type { ORG_CALENDAR_COUNTS } from '../../common/constants.ts';
 import { MS_PER_DAY, toSearchDate, utcToday } from '../../common/date.ts';
 import { CardError } from '../../common/error.ts';
 import { createGraphQLFetcher } from '../../common/http.ts';
+import { clampOr } from '../../common/ops.ts';
 import { assertOrgLogin, fromOrgGraphQL, issuesRefused } from '../../common/org.ts';
 import { retryer } from '../../common/retryer.ts';
 import { buildOrgCalendarDocument } from '../../graphql/buildOrgCalendarDocument.ts';
@@ -64,10 +63,7 @@ const fetchOrgCalendar = async (
 ): Promise<OrgCalendarData> => {
   assertOrgLogin(org, urlExample);
 
-  let span = ORG_CALENDAR_MAX_WEEKS;
-  if (weeks !== undefined && Number.isFinite(weeks)) {
-    span = clampValue(weeks, 1, ORG_CALENDAR_MAX_WEEKS);
-  }
+  const span = clampOr(weeks, 1, ORG_CALENDAR_MAX_WEEKS, ORG_CALENDAR_MAX_WEEKS);
   const calendar = lastWeeks(span);
 
   const variables: OrgCalendarQueryVariables = { login: org };

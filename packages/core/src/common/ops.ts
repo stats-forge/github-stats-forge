@@ -1,3 +1,5 @@
+import { clampValue } from '@stats-forge/card-kit';
+
 import { getEmoji } from './emojiMap.ts';
 
 /**
@@ -65,4 +67,12 @@ const buildSearchFilter = (scope: ReadonlyArray<string>): string =>
     .map((entry) => (entry.endsWith('/*') ? `owner:${entry.slice(0, -2)} ` : `repo:${entry} `))
     .join('');
 
-export { buildSearchFilter, chunkArray, excludes, lowercaseTrim, parseEmojis };
+/** @returns `value` held to `min`–`max`, or `fallback` when it is absent or not finite. */
+const clampOr = (value: number | undefined, min: number, max: number, fallback: number): number => {
+  if (value === undefined || !Number.isFinite(value)) {
+    return fallback;
+  }
+  return clampValue(value, min, max);
+};
+
+export { buildSearchFilter, chunkArray, clampOr, excludes, lowercaseTrim, parseEmojis };

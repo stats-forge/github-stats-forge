@@ -1,11 +1,9 @@
-import { clampValue } from '@stats-forge/card-kit';
-
 import type { CardConfig } from '../../common/config.ts';
 import type { GitHubDateRange } from '../../common/date.ts';
 import { MS_PER_DAY, toContributionRanges, toRange } from '../../common/date.ts';
 import { CardError, fromGraphQL } from '../../common/error.ts';
 import { createGraphQLFetcher, UNREADABLE_REPLY } from '../../common/http.ts';
-import { excludes } from '../../common/ops.ts';
+import { clampOr, excludes } from '../../common/ops.ts';
 import { retryer } from '../../common/retryer.ts';
 import { UserContributionYearsDocument } from '../../graphql/generated/contributed-to.ts';
 import {
@@ -246,10 +244,7 @@ const fetchContributedTo = async (
     throw CardError.because('missing_param', { params: ['username'] });
   }
 
-  const count =
-    repos_count !== undefined && Number.isFinite(repos_count)
-      ? clampValue(repos_count, 1, MAX_REPOS_COUNT)
-      : DEFAULT_REPOS_COUNT;
+  const count = clampOr(repos_count, 1, MAX_REPOS_COUNT, DEFAULT_REPOS_COUNT);
 
   const res = await retryer(yearsFetcher, { login: username }, config);
   if (res.data.errors) {
