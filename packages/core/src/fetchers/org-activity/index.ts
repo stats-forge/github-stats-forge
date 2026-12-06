@@ -3,7 +3,7 @@ import type { HttpResponse } from '@stats-forge/card-kit';
 
 import type { CardConfig } from '../../common/config.ts';
 import type { GitHubDateRange } from '../../common/date.ts';
-import { toSearchDate } from '../../common/date.ts';
+import { MS_PER_DAY, toSearchDate, utcToday } from '../../common/date.ts';
 import { CardError } from '../../common/error.ts';
 import { createGraphQLFetcher } from '../../common/http.ts';
 import type { FetcherContext } from '../../common/http.ts';
@@ -18,8 +18,6 @@ const fetcher = createGraphQLFetcher(GetOrganizationActivityDocument);
 
 const urlExample = '/api/org-activity?org=ORG_NAME';
 
-const MS_PER_DAY = 24 * 60 * 60 * 1000;
-
 /** Days the window covers when the query names none, and the widest it may be asked for. */
 const DEFAULT_DAYS = 30;
 const MAX_DAYS = 365;
@@ -32,8 +30,7 @@ const MAX_DAYS = 365;
  * @returns The range, in UTC.
  */
 const lastDays = (days: number): GitHubDateRange => {
-  const now = new Date();
-  const to = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+  const to = utcToday();
   return { from: new Date(to.getTime() - (days - 1) * MS_PER_DAY), to };
 };
 

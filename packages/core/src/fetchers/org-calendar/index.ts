@@ -3,7 +3,7 @@ import { clampValue } from '@stats-forge/card-kit';
 import type { CardConfig } from '../../common/config.ts';
 import { ORG_CALENDAR_MAX_WEEKS } from '../../common/constants.ts';
 import type { ORG_CALENDAR_COUNTS } from '../../common/constants.ts';
-import { toSearchDate } from '../../common/date.ts';
+import { MS_PER_DAY, toSearchDate, utcToday } from '../../common/date.ts';
 import { CardError } from '../../common/error.ts';
 import { createGraphQLFetcher } from '../../common/http.ts';
 import { assertOrgLogin, fromOrgGraphQL } from '../../common/org.ts';
@@ -14,8 +14,6 @@ import type { OrgCalendarQueryVariables } from '../../graphql/buildOrgCalendarDo
 import type { OrgCalendarData, OrgCalendarWeek } from './types.ts';
 
 const urlExample = '/api/org-calendar?org=ORG_NAME';
-
-const MS_PER_DAY = 24 * 60 * 60 * 1000;
 
 /** @returns The alias, and the variable, of a week's search. */
 const weekKey = (index: number): `week_${number}` => `week_${index}`;
@@ -35,8 +33,7 @@ const QUALIFIERS: Readonly<Record<(typeof ORG_CALENDAR_COUNTS)[number], string>>
  * @returns The weeks' ends, oldest first, each counted as nothing yet.
  */
 const lastWeeks = (weeks: number): Array<OrgCalendarWeek> => {
-  const now = new Date();
-  const today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+  const today = utcToday().getTime();
   return Array.from({ length: weeks }, (_, index) => {
     const to = today - (weeks - 1 - index) * 7 * MS_PER_DAY;
     return { from: new Date(to - 6 * MS_PER_DAY), to: new Date(to), count: 0 };
