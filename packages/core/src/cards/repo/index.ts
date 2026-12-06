@@ -82,12 +82,8 @@ interface RepoStatItem {
 /**
  * @returns The badge marking a template or archived repository, shifted by `xOffset`.
  */
-const getBadgeSVG = (label: string, xOffset = 0): MarkupElement => {
-  if (!Number.isFinite(xOffset)) {
-    throw new TypeError(`Invalid xOffset: "${xOffset}"`);
-  }
-
-  return el(
+const getBadgeSVG = (label: string, xOffset = 0): MarkupElement =>
+  el(
     'g',
     {
       'data-testid': 'badge',
@@ -107,7 +103,6 @@ const getBadgeSVG = (label: string, xOffset = 0): MarkupElement => {
       label,
     ),
   );
-};
 
 /**
  * Draws as many of the topics as fit in one row of `width`, in GitHub's order.

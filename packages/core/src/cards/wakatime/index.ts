@@ -145,13 +145,6 @@ const createCompactLangNode = ({
   y: number;
   formatValue: LangValueFormatter;
 }): MarkupElement => {
-  if (!Number.isFinite(x)) {
-    throw new TypeError(`Invalid x: "${x}"`);
-  }
-  if (!Number.isFinite(y)) {
-    throw new TypeError(`Invalid y: "${y}"`);
-  }
-
   const color = getLanguageColor(lang.name);
 
   return el(
@@ -214,13 +207,6 @@ const createTextNode = ({
   hideProgress?: boolean | undefined;
   progressBarWidth: number;
 }): MarkupElement => {
-  if (!Number.isFinite(index)) {
-    throw new TypeError(`Invalid index: "${index}"`);
-  }
-  if (!Number.isFinite(progressBarWidth)) {
-    throw new TypeError(`Invalid progressBarWidth: "${progressBarWidth}"`);
-  }
-
   const staggerDelay = (index + 3) * 150;
 
   return el(
