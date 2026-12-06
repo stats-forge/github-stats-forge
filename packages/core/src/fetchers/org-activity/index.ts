@@ -2,12 +2,12 @@ import { clampValue, httpRequest } from '@stats-forge/card-kit';
 import type { HttpResponse } from '@stats-forge/card-kit';
 
 import type { CardConfig } from '../../common/config.ts';
-import { GITHUB_USERNAME_PATTERN } from '../../common/constants.ts';
 import type { GitHubDateRange } from '../../common/date.ts';
 import { toSearchDate } from '../../common/date.ts';
-import { CardError, fromGraphQL } from '../../common/error.ts';
+import { CardError } from '../../common/error.ts';
 import { createGraphQLFetcher } from '../../common/http.ts';
 import type { FetcherContext } from '../../common/http.ts';
+import { assertOrgLogin, fromOrgGraphQL } from '../../common/org.ts';
 import { retryer } from '../../common/retryer.ts';
 import { GetOrganizationActivityDocument } from '../../graphql/generated/org-activity.ts';
 import type { GetOrganizationActivityQuery } from '../../graphql/generated/org-activity.ts';
@@ -135,13 +135,7 @@ const fetchOrgActivity = async (
   },
   config: CardConfig,
 ): Promise<OrgActivityData> => {
-  if (!org) {
-    throw CardError.because('missing_param', { params: ['org'], hint: urlExample });
-  }
-  // `./fetchers` is a public export, so the login is checked here as well as at the api boundary.
-  if (!GITHUB_USERNAME_PATTERN.test(org)) {
-    throw CardError.because('org_invalid');
-  }
+  assertOrgLogin(org, urlExample);
 
   const { range, days: window } = windowOf(days, from, to);
   const within = `${toSearchDate(range.from)}..${toSearchDate(range.to)}`;
@@ -161,12 +155,7 @@ const fetchOrgActivity = async (
   );
 
   if (res.data.errors) {
-    // A login that is a user, or nothing at all, answers NOT_FOUND — which `fromGraphQL`
-    // words for a user query, so this endpoint's own wording is thrown instead.
-    if (res.data.errors[0]?.type === 'NOT_FOUND') {
-      throw CardError.because('org_not_found');
-    }
-    throw fromGraphQL(res.data.errors, res.statusText, 'organization activity', config.logger);
+    throw fromOrgGraphQL(res.data.errors, res.statusText, 'organization activity', config.logger);
   }
 
   const { data } = res.data;

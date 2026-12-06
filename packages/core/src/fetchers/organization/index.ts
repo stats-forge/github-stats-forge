@@ -1,8 +1,8 @@
 import type { CardConfig } from '../../common/config.ts';
-import { GITHUB_USERNAME_PATTERN } from '../../common/constants.ts';
-import { CardError, fromGraphQL } from '../../common/error.ts';
+import { CardError } from '../../common/error.ts';
 import { createGraphQLFetcher } from '../../common/http.ts';
 import type { GraphQLResponse } from '../../common/http.ts';
+import { assertOrgLogin, fromOrgGraphQL } from '../../common/org.ts';
 import { retryer } from '../../common/retryer.ts';
 import { GetOrganizationDocument } from '../../graphql/generated/organization.ts';
 import type {
@@ -103,13 +103,7 @@ const fetchOrganization = async (
   },
   config: CardConfig,
 ): Promise<OrganizationData> => {
-  if (!org) {
-    throw CardError.because('missing_param', { params: ['org'], hint: urlExample });
-  }
-  // `./fetchers` is a public export, so the login is checked here as well as at the api boundary.
-  if (!GITHUB_USERNAME_PATTERN.test(org)) {
-    throw CardError.because('org_invalid');
-  }
+  assertOrgLogin(org, urlExample);
 
   const repos: Array<OrgRepoInfoFragment> = [];
   let organization: Organization | undefined;
@@ -132,13 +126,8 @@ const fetchOrganization = async (
       config,
     );
     if (res.data.errors) {
-      // A login that is a user, or nothing at all, answers NOT_FOUND — which `fromGraphQL`
-      // words for a user query, so this endpoint's own wording is thrown instead.
-      if (res.data.errors[0]?.type === 'NOT_FOUND') {
-        throw CardError.because('org_not_found');
-      }
       if (!onlyMembersForbidden(res.data.errors)) {
-        throw fromGraphQL(res.data.errors, res.statusText, 'organization data', config.logger);
+        throw fromOrgGraphQL(res.data.errors, res.statusText, 'organization data', config.logger);
       }
       if (require_members) {
         throw CardError.because('org_members_forbidden');
