@@ -2,7 +2,6 @@ import {
   CARD_STYLE,
   Card,
   HEAT_PAINT,
-  atRule,
   clampValue,
   countFormatter,
   createProgressNode,
@@ -17,7 +16,7 @@ import {
 } from '@stats-forge/card-kit';
 import type { Child, CssChild, Locale, Localized } from '@stats-forge/card-kit';
 
-import { CARD_ICON } from '../../common/brand.ts';
+import { CARD_ICON, GROW_WIDTH_KEYFRAMES } from '../../common/brand.ts';
 import { formatYears } from '../../common/date.ts';
 import type { ContributedRepo, ContributedToData } from '../../fetchers/contributed-to/types.ts';
 import type { CardOptions, CommonCardOptions } from '../options.ts';
@@ -311,11 +310,7 @@ const renderContributedToCard = (
     hideTitle: hide_title,
     animations: !disable_animations,
     css: ({ textColor, titleColor, iconColor, progBarBgColor }): Array<CssChild> => [
-      atRule(
-        '@keyframes growWidthAnimation',
-        rule('from', { width: 0 }),
-        rule('to', { width: '100%' }),
-      ),
+      GROW_WIDTH_KEYFRAMES,
       rule('.repo-name', {
         font: font('regular', 'meta'),
         fill: textColor,

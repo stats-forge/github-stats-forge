@@ -3,7 +3,6 @@ import {
   Card,
   HEAT_PAINT,
   NUMBER_FORMATS,
-  atRule,
   countFormatter,
   createProgressNode,
   createTextNode,
@@ -18,7 +17,7 @@ import {
 } from '@stats-forge/card-kit';
 import type { Child, CssChild, Locale, Localized, NumberFormat } from '@stats-forge/card-kit';
 
-import { CARD_ICON } from '../../common/brand.ts';
+import { CARD_ICON, GROW_WIDTH_KEYFRAMES } from '../../common/brand.ts';
 import { formatRange } from '../../common/date.ts';
 import { CardError } from '../../common/error.ts';
 import { apostropheFor } from '../../common/locales.ts';
@@ -146,11 +145,7 @@ const getStyles = ({
   STAGGER_RULE,
   ...WEIGHT_RULES,
   statIconRule(iconColor, show_icons),
-  atRule(
-    '@keyframes growWidthAnimation',
-    rule('from', { width: 0 }),
-    rule('to', { width: '100%' }),
-  ),
+  GROW_WIDTH_KEYFRAMES,
   rule('.lang-progress', {
     animation: 'growWidthAnimation 0.6s ease-in-out backwards',
     fill: HEAT_PAINT.line,
