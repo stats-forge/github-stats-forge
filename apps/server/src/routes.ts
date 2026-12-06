@@ -1,8 +1,8 @@
 /**
  * @file What is served where: one path per card, named after the card, with no aliases.
  *
- * Spelled out rather than read off the CLI's catalog, which carries prompt prose and
- * inquirer's prompts with the same nine ids; `tests/routes.spec.ts` keeps the two in step.
+ * Spelled out rather than read off the catalog, which the server does not load at runtime;
+ * `tests/routes.spec.ts` keeps the two in step.
  */
 
 import {
