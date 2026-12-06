@@ -166,8 +166,22 @@ const scopeNeedsSearch = <TQuery extends { scope: Array<string> }>(
     path: ['scope'],
   });
 
+/**
+ * A stat shown and hidden is not drawn, and a stat not drawn is not fetched.
+ *
+ * @returns The stats `show` adds that `hide` leaves in.
+ */
+const drawnStats = <TStat extends string>({
+  show,
+  hide,
+}: {
+  show: ReadonlyArray<TStat>;
+  hide: ReadonlyArray<string>;
+}): Set<TStat> => new Set(show.filter((stat) => !hide.includes(stat)));
+
 export {
   DAYS_OR_RANGE,
+  drawnStats,
   FROM_BY_TODAY,
   fromParam,
   hostnameParam,
