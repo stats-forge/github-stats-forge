@@ -9,6 +9,7 @@ import type { GitHubDateRange } from '../../common/date.ts';
 import { formatRange } from '../../common/date.ts';
 import type { commonLocales } from '../../common/locales.ts';
 import { buildSearchFilter } from '../../common/ops.ts';
+import { repoUserSearchLink } from '../../common/search-links.ts';
 import type { StatsData } from '../../fetchers/stats/types.ts';
 
 import type { statCardLocales } from './locales.ts';
@@ -221,13 +222,12 @@ const statRows = (
     };
   }
 
-  const encodedUsername = encodeURIComponent(login);
   if (shows('prs_opened')) {
     STATS['prs_opened'] = {
       icon: icons.prs,
       label: scoped(t.prsOpened()),
       value: totalPRsAuthored,
-      link: `https://github.com/search?q=${repoFilter}author%3A${encodedUsername}&type=pullrequests`,
+      link: repoUserSearchLink('prs_opened', repoFilter, login),
     };
   }
   if (shows('prs_commented')) {
@@ -235,7 +235,7 @@ const statRows = (
       icon: icons.comments,
       label: scoped(t.prsCommented()),
       value: totalPRsCommented,
-      link: `https://github.com/search?q=${repoFilter}commenter%3A${encodedUsername}+-author%3A${encodedUsername}&type=pullrequests`,
+      link: repoUserSearchLink('prs_commented', repoFilter, login),
     };
   }
   if (shows('prs_reviewed')) {
@@ -243,7 +243,7 @@ const statRows = (
       icon: icons.reviews,
       label: scoped(t.prsReviewed()),
       value: totalPRsReviewed,
-      link: `https://github.com/search?q=${repoFilter}reviewed-by%3A${encodedUsername}+-author%3A${encodedUsername}&type=pullrequests`,
+      link: repoUserSearchLink('prs_reviewed', repoFilter, login),
     };
   }
   if (shows('issues_opened')) {
@@ -251,7 +251,7 @@ const statRows = (
       icon: icons.issues,
       label: scoped(t.issuesOpened()),
       value: totalIssuesAuthored,
-      link: `https://github.com/search?q=${repoFilter}author%3A${encodedUsername}&type=issues`,
+      link: repoUserSearchLink('issues_opened', repoFilter, login),
     };
   }
   if (shows('issues_commented')) {
@@ -259,7 +259,7 @@ const statRows = (
       icon: icons.discussions_started,
       label: scoped(t.issuesCommented()),
       value: totalIssuesCommented,
-      link: `https://github.com/search?q=${repoFilter}commenter%3A${encodedUsername}+-author%3A${encodedUsername}&type=issues`,
+      link: repoUserSearchLink('issues_commented', repoFilter, login),
     };
   }
 

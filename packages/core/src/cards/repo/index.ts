@@ -21,6 +21,7 @@ import type { Child, CssChild, Locale, MarkupElement, NumberFormat } from '@stat
 
 import { CARD_ICON } from '../../common/brand.ts';
 import { buildSearchFilter, parseEmojis } from '../../common/ops.ts';
+import { repoUserSearchLink } from '../../common/search-links.ts';
 import type { RepositoryData } from '../../fetchers/repo/types.ts';
 import type { CardOptions, CommonCardOptions } from '../options.ts';
 
@@ -189,14 +190,13 @@ const renderCard = (repo: RepositoryData, options: CardOptions<RepoCardOptions> 
   const shows = (stat: RepoShowStat): boolean => show.includes(stat);
 
   const repoFilter = encodeURIComponent(buildSearchFilter([nameWithOwner]));
-  const encodedUsername = encodeURIComponent(username ?? '');
   const STATS: Record<string, RepoStatItem> = {};
   if (shows('prs_opened')) {
     STATS['prs_opened'] = {
       icon: icons.prs,
       label: t.prsOpened(),
       value: totalPRsAuthored,
-      link: `https://github.com/search?q=${repoFilter}author%3A${encodedUsername}&type=pullrequests`,
+      link: repoUserSearchLink('prs_opened', repoFilter, username ?? ''),
     };
   }
   if (shows('prs_commented')) {
@@ -204,7 +204,7 @@ const renderCard = (repo: RepositoryData, options: CardOptions<RepoCardOptions> 
       icon: icons.comments,
       label: t.prsCommented(),
       value: totalPRsCommented,
-      link: `https://github.com/search?q=${repoFilter}commenter%3A${encodedUsername}+-author%3A${encodedUsername}&type=pullrequests`,
+      link: repoUserSearchLink('prs_commented', repoFilter, username ?? ''),
     };
   }
   if (shows('prs_reviewed')) {
@@ -212,7 +212,7 @@ const renderCard = (repo: RepositoryData, options: CardOptions<RepoCardOptions> 
       icon: icons.reviews,
       label: t.prsReviewed(),
       value: totalPRsReviewed,
-      link: `https://github.com/search?q=${repoFilter}reviewed-by%3A${encodedUsername}+-author%3A${encodedUsername}&type=pullrequests`,
+      link: repoUserSearchLink('prs_reviewed', repoFilter, username ?? ''),
     };
   }
   if (shows('issues_opened')) {
@@ -220,7 +220,7 @@ const renderCard = (repo: RepositoryData, options: CardOptions<RepoCardOptions> 
       icon: icons.issues,
       label: t.issuesOpened(),
       value: totalIssuesAuthored,
-      link: `https://github.com/search?q=${repoFilter}author%3A${encodedUsername}&type=issues`,
+      link: repoUserSearchLink('issues_opened', repoFilter, username ?? ''),
     };
   }
   if (shows('issues_commented')) {
@@ -228,7 +228,7 @@ const renderCard = (repo: RepositoryData, options: CardOptions<RepoCardOptions> 
       icon: icons.discussions_started,
       label: t.issuesCommented(),
       value: totalIssuesCommented,
-      link: `https://github.com/search?q=${repoFilter}commenter%3A${encodedUsername}+-author%3A${encodedUsername}&type=issues`,
+      link: repoUserSearchLink('issues_commented', repoFilter, username ?? ''),
     };
   }
 
