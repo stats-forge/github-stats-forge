@@ -13,7 +13,6 @@ const NOBODY: RankInput = {
   prs: 0,
   issues: 0,
   reviews: 0,
-  repos: 0,
   stars: 0,
   followers: 0,
 };
