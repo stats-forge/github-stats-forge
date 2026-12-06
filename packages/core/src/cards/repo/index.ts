@@ -77,13 +77,10 @@ interface RepoStatItem {
   label: string;
   value: number | undefined;
   link: string;
-  unitSymbol?: string;
 }
 
 /**
- * Retrieves the repository description and wraps it to fit the card width.
- *
- * @returns Wrapped repo description SVG object.
+ * @returns The badge marking a template or archived repository, shifted by `xOffset`.
  */
 const getBadgeSVG = (label: string, xOffset = 0): MarkupElement => {
   if (!Number.isFinite(xOffset)) {
@@ -275,7 +272,6 @@ const renderCard = (repo: RepositoryData, options: CardOptions<RepoCardOptions> 
       label: stat.label,
       value: stat.value ?? 0,
       id,
-      unitSymbol: stat.unitSymbol,
       index,
       showIcons: show_icons,
       valueAnchorX: valueAnchors[index % 2],
@@ -293,18 +289,16 @@ const renderCard = (repo: RepositoryData, options: CardOptions<RepoCardOptions> 
   const desc = parseEmojis(description || t.noDescription());
   const descriptionBoxWidth = width - 2 * X_OFFSET;
 
-  const descriptionMaxLines = description_lines_count
+  const askedLines = description_lines_count
     ? clampValue(description_lines_count, 1, DESCRIPTION_MAX_LINES)
-    : DESCRIPTION_MAX_LINES;
+    : undefined;
   const multiLineDescription = wrapTextMultiline(
     desc,
     descriptionBoxWidth,
     DESCRIPTION_FONT_SIZE,
-    descriptionMaxLines,
+    askedLines ?? DESCRIPTION_MAX_LINES,
   );
-  const descriptionLinesCount = description_lines_count
-    ? clampValue(description_lines_count, 1, DESCRIPTION_MAX_LINES)
-    : multiLineDescription.length;
+  const descriptionLinesCount = askedLines ?? multiLineDescription.length;
   const { row: topicsRow, drawn: drawnTopics } = getTopicsRow(
     shows('topics') ? topics : [],
     descriptionBoxWidth,
@@ -318,9 +312,7 @@ const renderCard = (repo: RepositoryData, options: CardOptions<RepoCardOptions> 
   );
 
   const extraHeight =
-    Object.keys(STATS).length > 0
-      ? -7 + (Math.ceil(statItems.length / 2) + 1) * EXTRA_LINE_HEIGHT
-      : 0;
+    statList.length > 0 ? -7 + (Math.ceil(statItems.length / 2) + 1) * EXTRA_LINE_HEIGHT : 0;
   const height =
     CARD_STYLE.padding.bodyOffsetY +
     (descriptionLinesCount > 1 ? 55 : 45) +
@@ -369,9 +361,7 @@ const renderCard = (repo: RepositoryData, options: CardOptions<RepoCardOptions> 
     ),
   );
 
-  const extraStatLabels = Object.values(STATS)
-    .map((stat) => `${stat.label}: ${stat.value ?? 0}`)
-    .join(', ');
+  const extraStatLabels = statList.map((stat) => `${stat.label}: ${stat.value ?? 0}`).join(', ');
 
   // `role="img"` hides the inner text from assistive tech, so everything the card
   // shows has to be repeated in its description.
