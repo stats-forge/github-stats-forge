@@ -82,20 +82,26 @@ const toParam = rangeParam('to');
 /**
  * The pair-level rule the two ends cannot see on their own.
  * Every endpoint taking a range applies it, so an order no card could draw is rejected once.
+ *
+ * @returns The refinement, faulting the start.
  */
-const ORDERED_RANGE = z.refine<{ from?: Date | undefined; to?: Date | undefined }>(
-  ({ from, to }) => from === undefined || to === undefined || from <= to,
-  { error: REJECTION_MESSAGES.inverted_range('from'), path: ['from'] },
-);
+const orderedRange = <TFrom extends string, TTo extends string>(
+  fromKey: TFrom,
+  toKey: TTo,
+): z.core.$ZodCheck<Partial<Record<TFrom | TTo, Date | undefined>>> =>
+  z.refine<Partial<Record<TFrom | TTo, Date | undefined>>>(
+    (range) => {
+      const from = range[fromKey];
+      const to = range[toKey];
+      return from === undefined || to === undefined || from <= to;
+    },
+    { error: REJECTION_MESSAGES.inverted_range(fromKey), path: [fromKey] },
+  );
+
+const ORDERED_RANGE = orderedRange('from', 'to');
 
 /** {@link ORDERED_RANGE}, for the range a repository's last push falls in. */
-const ORDERED_PUSHED_RANGE = z.refine<{
-  pushed_from?: Date | undefined;
-  pushed_to?: Date | undefined;
-}>(({ pushed_from: from, pushed_to: to }) => from === undefined || to === undefined || from <= to, {
-  error: REJECTION_MESSAGES.inverted_range('pushed_from'),
-  path: ['pushed_from'],
-});
+const ORDERED_PUSHED_RANGE = orderedRange('pushed_from', 'pushed_to');
 
 /**
  * For a card whose open `to` is today: a later `from` would ask for a window that ends before it
