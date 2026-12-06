@@ -9,7 +9,7 @@ import type {
 } from '../src/graphql/generated/organization.ts';
 
 import { testConfig, testLogger } from './_config.ts';
-import { FetchMock, GRAPHQL } from './_fetch-mock.ts';
+import { FetchMock, GRAPHQL, graphqlBody } from './_fetch-mock.ts';
 import type { GraphQLBody } from './_fetch-mock.ts';
 
 /**
@@ -104,14 +104,6 @@ const repo = ({
 });
 
 const mock = new FetchMock();
-
-/**
- * @returns The variables the walk sent with its request at `index`.
- */
-const sentVariables = (index: number): unknown => {
-  const body = mock.history.post[index]?.data;
-  return typeof body === 'string' ? (JSON.parse(body) as { variables: unknown }).variables : null;
-};
 const config = testConfig.with({ fetch: mock.fetch });
 
 afterEach(() => {
@@ -191,7 +183,11 @@ describe(fetchOrganization, () => {
 
     expect(data.totalReleases).toBeNull();
     expect(data.totalCommits).toBeNull();
-    expect(sentVariables(0)).toMatchObject({ first: 50, withReleases: false, withCommits: false });
+    expect(graphqlBody(mock.history.post[0]).variables).toMatchObject({
+      first: 50,
+      withReleases: false,
+      withCommits: false,
+    });
   });
 
   it('asks for smaller pages when it counts releases or commits', async () => {
@@ -200,7 +196,11 @@ describe(fetchOrganization, () => {
     await expect(
       fetchOrganization({ org: 'vitest-dev', include_releases: true }, config),
     ).resolves.toMatchObject({ totalReleases: 2, totalCommits: null });
-    expect(sentVariables(0)).toMatchObject({ first: 10, withReleases: true, withCommits: false });
+    expect(graphqlBody(mock.history.post[0]).variables).toMatchObject({
+      first: 10,
+      withReleases: true,
+      withCommits: false,
+    });
   });
 
   it('follows the cursor while there are more repositories', async () => {
@@ -351,7 +351,10 @@ describe('the organization endpoint', () => {
       const result = await orgApi({ org: 'vitest-dev', show, hide }, config);
 
       expect(result.status).toBe('success');
-      expect(sentVariables(0)).toMatchObject({ withReleases, withCommits });
+      expect(graphqlBody(mock.history.post[0]).variables).toMatchObject({
+        withReleases,
+        withCommits,
+      });
     },
   );
 });
