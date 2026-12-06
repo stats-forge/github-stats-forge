@@ -3,11 +3,9 @@ import { screen } from '@testing-library/dom';
 import { describe, expect, it } from 'vitest';
 
 import {
-  cartesianToPolar,
   degreesToRadians,
   getCircleLength,
   polarToCartesian,
-  radiansToDegrees,
 } from '../src/cards/top-languages/geometry.ts';
 import {
   MIN_CARD_WIDTH,
@@ -46,6 +44,24 @@ const SLICES = [
   { label: 'javascript 40.00%', percent: 40 },
   { label: 'css 20.00%', percent: 20 },
 ];
+
+/** @returns The angle in degrees. */
+const radiansToDegrees = (angleInRadians: number): number => angleInRadians / (Math.PI / 180);
+
+/** @returns Where (x, y) sits around the center, its angle in [0, 360). */
+const cartesianToPolar = (
+  centerX: number,
+  centerY: number,
+  x: number,
+  y: number,
+): { radius: number; angleInDegrees: number } => {
+  const radius = Math.hypot(x - centerX, y - centerY);
+  const angleInDegrees = radiansToDegrees(Math.atan2(y - centerY, x - centerX));
+  if (angleInDegrees < 0) {
+    return { radius, angleInDegrees: angleInDegrees + 360 };
+  }
+  return { radius, angleInDegrees };
+};
 
 /** @returns The numbers of a path's `d`, its commands dropped. */
 const pathNumbers = (element: Element | undefined): Array<number> =>
