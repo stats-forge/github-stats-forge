@@ -13,6 +13,7 @@ import { fetchOrgActivity } from '../fetchers/org-activity/index.ts';
 import { cardHandler } from './handler.ts';
 import {
   DAYS_OR_RANGE,
+  drawnStats,
   FROM_BY_TODAY,
   fromParam,
   ORDERED_RANGE,
@@ -54,8 +55,7 @@ const renderOrgActivity = cardHandler(
   { org: 'username' },
   async (params, theme, config) => {
     const { org, days, from, to, show, hide } = params;
-    // a stat shown and hidden is not drawn, and a stat not drawn is not fetched
-    const drawn = new Set(show.filter((stat) => !hide.includes(stat)));
+    const drawn = drawnStats({ show, hide });
 
     // the commit count is a REST search of its own, so it is fetched only for a card that draws it
     const data = await fetchOrgActivity(

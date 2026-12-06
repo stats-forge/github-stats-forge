@@ -16,6 +16,7 @@ import { fetchStats, REPO_USER_SEARCHES } from '../fetchers/stats/index.ts';
 
 import { cardHandler } from './handler.ts';
 import {
+  drawnStats,
   fromParam,
   ORDERED_RANGE,
   scopeNeedsSearch,
@@ -26,19 +27,6 @@ import {
 
 /** Every stat the card draws: `show` and `hide` each accept any of them. */
 const STATS = [...renderStatsCard.OPTIONS.hide, ...renderStatsCard.OPTIONS.show] as const;
-
-/**
- * A stat shown and hidden is not drawn, and a stat not drawn is not fetched.
- *
- * @returns The stats `show` adds that `hide` leaves in.
- */
-const drawnStats = <TStat extends string>({
-  show,
-  hide,
-}: {
-  show: ReadonlyArray<TStat>;
-  hide: ReadonlyArray<string>;
-}): Set<TStat> => new Set(show.filter((stat) => !hide.includes(stat)));
 
 /** What the stats endpoint accepts, on top of the shared color params. */
 const statsQuery = z
