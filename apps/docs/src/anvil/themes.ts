@@ -85,12 +85,11 @@ const GROUP_LABELS: ReadonlyArray<[ThemeMode, string]> = [
   ['dark', 'Dark'],
 ];
 
-/** @returns The themes, grouped by the background each implies. */
-const themeGroups = (): Array<ThemeGroup> =>
-  GROUP_LABELS.map(([mode, label]) => ({
-    label,
-    values: THEME_NAMES.filter((name) => themeMode(name) === mode),
-  })).filter((group) => group.values.length > 0);
+/** The themes, grouped by the background each implies. */
+const THEME_GROUPS: ReadonlyArray<ThemeGroup> = GROUP_LABELS.map(([mode, label]) => ({
+  label,
+  values: THEME_NAMES.filter((name) => themeMode(name) === mode),
+})).filter((group) => group.values.length > 0);
 
-export { backdropFor, themeGroups };
+export { backdropFor, THEME_GROUPS };
 export type { Backdrop };
