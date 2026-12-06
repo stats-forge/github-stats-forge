@@ -7,10 +7,9 @@ import { MS_PER_DAY, toSearchDate, utcToday } from '../../common/date.ts';
 import { CardError } from '../../common/error.ts';
 import { createGraphQLFetcher, searchTotal } from '../../common/http.ts';
 import type { FetcherContext } from '../../common/http.ts';
-import { assertOrgLogin, fromOrgGraphQL } from '../../common/org.ts';
+import { assertOrgLogin, fromOrgGraphQL, issuesRefused } from '../../common/org.ts';
 import { retryer } from '../../common/retryer.ts';
 import { GetOrganizationActivityDocument } from '../../graphql/generated/org-activity.ts';
-import type { GetOrganizationActivityQuery } from '../../graphql/generated/org-activity.ts';
 
 import type { OrgActivityData } from './types.ts';
 
@@ -57,20 +56,6 @@ const windowOf = (
   const start = from ?? new Date(end.getTime() - (DEFAULT_DAYS - 1) * MS_PER_DAY);
   return { range: { from: start, to: end }, days: undefined };
 };
-
-/**
- * Whether the issue searches were answered with something other than issues.
- *
- * This is the one refusal GitHub does not report: a token that may not read issues — an app
- * installation token without the `Issues` permission — is answered with the pull requests the
- * same window holds, so both counts arrive looking exactly like the pull request rows rather
- * than erroring. Asking each search for one node is what tells the two apart, and costs nothing:
- * the request is still a single rate-limit point.
- *
- * @returns Whether either count is a pull request count wearing an issue's label.
- */
-const issuesRefused = (...searches: Array<GetOrganizationActivityQuery['issuesOpened']>): boolean =>
-  searches.some((search) => search.issueCount > 0 && search.nodes?.[0]?.__typename !== 'Issue');
 
 /**
  * Commits authored in the window, which the GraphQL API cannot search for.
@@ -156,7 +141,7 @@ const fetchOrgActivity = async (
     throw CardError.because('org_not_found');
   }
 
-  const issuesUnavailable = issuesRefused(data.issuesOpened, data.issuesClosed);
+  const issuesUnavailable = issuesRefused([data.issuesOpened, data.issuesClosed]);
   if (issuesUnavailable) {
     if (require_issues) {
       throw CardError.because('org_activity_issues_forbidden');
