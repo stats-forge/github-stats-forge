@@ -42,7 +42,6 @@ interface StatItem {
   icon: Child;
   label: string;
   value: number | string;
-  id: string;
   unitSymbol?: string;
   link?: string;
 }
@@ -149,7 +148,6 @@ const statRows = (
       icon: icons.star,
       label: t.totalStars(),
       value: totalStars,
-      id: 'stars',
     },
   };
 
@@ -160,7 +158,6 @@ const statRows = (
         ? `${t.contributions()} (${formatRange(contributionsRange)})`
         : t.contributions(),
       value: totalContributions,
-      id: 'contributions',
     };
   }
 
@@ -171,13 +168,11 @@ const statRows = (
       ? scoped(t.commits())
       : `${t.commits()}${getTotalCommitsRangeLabel(commitsRange, commonT)}`,
     value: totalCommits,
-    id: 'commits',
   };
   STATS['prs'] = {
     icon: icons.prs,
     label: t.prs(),
     value: totalPRs,
-    id: 'prs',
   };
 
   if (shows('prs_merged')) {
@@ -185,7 +180,6 @@ const statRows = (
       icon: icons.prs_merged,
       label: t.prsMerged(),
       value: totalPRsMerged,
-      id: 'prs_merged',
     };
   }
 
@@ -194,7 +188,6 @@ const statRows = (
       icon: icons.prs_merged_percentage,
       label: t.prsMergedPercentage(),
       value: formatPercent(mergedPRsPercentage),
-      id: 'prs_merged_percentage',
       unitSymbol: '%',
     };
   }
@@ -204,7 +197,6 @@ const statRows = (
       icon: icons.reviews,
       label: reviewsRange ? `${t.reviews()} (${formatRange(reviewsRange)})` : t.reviews(),
       value: totalReviews,
-      id: 'reviews',
     };
   }
 
@@ -212,7 +204,6 @@ const statRows = (
     icon: icons.issues,
     label: t.issues(),
     value: totalIssues,
-    id: 'issues',
   };
 
   if (shows('discussions_started')) {
@@ -220,7 +211,6 @@ const statRows = (
       icon: icons.discussions_started,
       label: t.discussionsStarted(),
       value: totalDiscussionsStarted,
-      id: 'discussions_started',
     };
   }
   if (shows('discussions_answered')) {
@@ -228,7 +218,6 @@ const statRows = (
       icon: icons.discussions_answered,
       label: t.discussionsAnswered(),
       value: totalDiscussionsAnswered,
-      id: 'discussions_answered',
     };
   }
 
@@ -238,7 +227,6 @@ const statRows = (
       icon: icons.prs,
       label: scoped(t.prsOpened()),
       value: totalPRsAuthored,
-      id: 'prs_opened',
       link: `https://github.com/search?q=${repoFilter}author%3A${encodedUsername}&type=pullrequests`,
     };
   }
@@ -247,7 +235,6 @@ const statRows = (
       icon: icons.comments,
       label: scoped(t.prsCommented()),
       value: totalPRsCommented,
-      id: 'prs_commented',
       link: `https://github.com/search?q=${repoFilter}commenter%3A${encodedUsername}+-author%3A${encodedUsername}&type=pullrequests`,
     };
   }
@@ -256,7 +243,6 @@ const statRows = (
       icon: icons.reviews,
       label: scoped(t.prsReviewed()),
       value: totalPRsReviewed,
-      id: 'prs_reviewed',
       link: `https://github.com/search?q=${repoFilter}reviewed-by%3A${encodedUsername}+-author%3A${encodedUsername}&type=pullrequests`,
     };
   }
@@ -265,7 +251,6 @@ const statRows = (
       icon: icons.issues,
       label: scoped(t.issuesOpened()),
       value: totalIssuesAuthored,
-      id: 'issues_opened',
       link: `https://github.com/search?q=${repoFilter}author%3A${encodedUsername}&type=issues`,
     };
   }
@@ -274,7 +259,6 @@ const statRows = (
       icon: icons.discussions_started,
       label: scoped(t.issuesCommented()),
       value: totalIssuesCommented,
-      id: 'issues_commented',
       link: `https://github.com/search?q=${repoFilter}commenter%3A${encodedUsername}+-author%3A${encodedUsername}&type=issues`,
     };
   }
@@ -283,7 +267,6 @@ const statRows = (
     icon: icons.repo,
     label: t.contributedTo(),
     value: contributedTo,
-    id: 'contributed_to',
   };
 
   if (shows('contributed_to_all_time')) {
@@ -291,7 +274,6 @@ const statRows = (
       icon: icons.repo,
       label: t.contributedToAllTime(),
       value: allTimeContributedTo,
-      id: 'contributed_to_all_time',
     };
   }
 
