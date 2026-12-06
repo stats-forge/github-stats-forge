@@ -164,16 +164,26 @@ const toContributionRanges = (
   return toYearRanges(range).filter((year) => contributed.has(year.from.getUTCFullYear()));
 };
 
+const MS_PER_DAY = 24 * 60 * 60 * 1000;
+
+/** @returns Today's date at UTC midnight, the day a search qualifier reads. */
+const utcToday = (): Date => {
+  const now = new Date();
+  return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
+};
+
 export {
   formatRange,
   formatYears,
   getWidestRange,
   getGitHubYearRange,
+  MS_PER_DAY,
   parseRangeDate,
   toContributionRanges,
   toGitHubDateTime,
   toRange,
   toSearchDate,
   toYearRanges,
+  utcToday,
 };
 export type { GitHubDateRange };
