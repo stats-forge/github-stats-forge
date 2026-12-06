@@ -303,7 +303,7 @@ const normalizeCardWidth = ({
   value?: number | undefined;
   layout?: WakaTimeLayout | undefined;
 }): number => {
-  if (value === undefined || Number.isNaN(value)) {
+  if (value === undefined) {
     return DEFAULT_CARD_WIDTH;
   }
   return Math.max(layout === 'compact' ? COMPACT_LAYOUT_MIN_WIDTH : MIN_CARD_WIDTH, value);

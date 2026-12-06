@@ -203,8 +203,7 @@ const renderCard = (stats: StatsData, options: CardOptions<StatCardOptions> = {}
           ) + iconWidth,
         )
       : defaultCardWidth;
-  // 0 and NaN are no width, though only a library caller can pass either
-  const width = card_width && !Number.isNaN(card_width) ? card_width : fittedWidth;
+  const width = card_width ?? fittedWidth;
 
   // A value ends at the card's inner edge, clear of the rank ring — or right after
   // the longest label, on a card too narrow for that. Two columns split that room.

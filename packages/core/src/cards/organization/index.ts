@@ -235,7 +235,7 @@ const renderCard = (
     throw CardError.because('org_no_stats', { card: 'organization' });
   }
 
-  const width = card_width && !Number.isNaN(card_width) ? card_width : CARD_DEFAULT_WIDTH;
+  const width = card_width ?? CARD_DEFAULT_WIDTH;
 
   const desc = hide_description ? '' : parseEmojis(description || t.noDescription());
   const descriptionLines = desc

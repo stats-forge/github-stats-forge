@@ -249,9 +249,9 @@ const renderContributedToCard = (
   const years = hide_years ? [] : data.years;
 
   const width =
-    card_width && !Number.isNaN(card_width)
-      ? clampValue(card_width, MIN_CARD_WIDTH, Number.MAX_SAFE_INTEGER)
-      : CARD_DEFAULT_WIDTH;
+    card_width === undefined
+      ? CARD_DEFAULT_WIDTH
+      : clampValue(card_width, MIN_CARD_WIDTH, Number.MAX_SAFE_INTEGER);
   const contentWidth = width - 2 * CARD_STYLE.padding.x;
   const nameWidth = contentWidth - COUNT_WIDTH - BAR_WIDTH - 2 * COLUMN_GAP;
 

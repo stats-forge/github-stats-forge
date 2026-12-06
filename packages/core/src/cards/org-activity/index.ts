@@ -260,7 +260,7 @@ const renderCard = (
     throw CardError.because('org_no_stats', { card: 'organization activity' });
   }
 
-  const width = card_width && !Number.isNaN(card_width) ? card_width : CARD_DEFAULT_WIDTH;
+  const width = card_width ?? CARD_DEFAULT_WIDTH;
 
   const visible = new Map(visibleStats);
   const flowWording = {
