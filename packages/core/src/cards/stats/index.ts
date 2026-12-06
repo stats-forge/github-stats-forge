@@ -216,12 +216,12 @@ const renderCard = (stats: StatsData, options: CardOptions<StatCardOptions> = {}
   const rowsEnd = columns ? secondColumnX + valueAnchorX : valueAnchorX;
 
   // pass index so that we can calculate the line spacing
-  const statItems = visibleStats.map(([, stat], index) =>
+  const statItems = visibleStats.map(([id, stat], index) =>
     createTextNode({
       icon: stat.icon,
       label: stat.label,
       value: stat.value,
-      id: stat.id,
+      id,
       unitSymbol: stat.unitSymbol,
       index,
       showIcons: show_icons,

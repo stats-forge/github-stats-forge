@@ -76,7 +76,6 @@ interface RepoStatItem {
   icon: Child;
   label: string;
   value: number | undefined;
-  id: string;
   link: string;
   unitSymbol?: string;
 }
@@ -205,7 +204,6 @@ const renderCard = (repo: RepositoryData, options: CardOptions<RepoCardOptions> 
       icon: icons.prs,
       label: t.prsOpened(),
       value: totalPRsAuthored,
-      id: 'prs_opened',
       link: `https://github.com/search?q=${repoFilter}author%3A${encodedUsername}&type=pullrequests`,
     };
   }
@@ -214,7 +212,6 @@ const renderCard = (repo: RepositoryData, options: CardOptions<RepoCardOptions> 
       icon: icons.comments,
       label: t.prsCommented(),
       value: totalPRsCommented,
-      id: 'prs_commented',
       link: `https://github.com/search?q=${repoFilter}commenter%3A${encodedUsername}+-author%3A${encodedUsername}&type=pullrequests`,
     };
   }
@@ -223,7 +220,6 @@ const renderCard = (repo: RepositoryData, options: CardOptions<RepoCardOptions> 
       icon: icons.reviews,
       label: t.prsReviewed(),
       value: totalPRsReviewed,
-      id: 'prs_reviewed',
       link: `https://github.com/search?q=${repoFilter}reviewed-by%3A${encodedUsername}+-author%3A${encodedUsername}&type=pullrequests`,
     };
   }
@@ -232,7 +228,6 @@ const renderCard = (repo: RepositoryData, options: CardOptions<RepoCardOptions> 
       icon: icons.issues,
       label: t.issuesOpened(),
       value: totalIssuesAuthored,
-      id: 'issues_opened',
       link: `https://github.com/search?q=${repoFilter}author%3A${encodedUsername}&type=issues`,
     };
   }
@@ -241,7 +236,6 @@ const renderCard = (repo: RepositoryData, options: CardOptions<RepoCardOptions> 
       icon: icons.discussions_started,
       label: t.issuesCommented(),
       value: totalIssuesCommented,
-      id: 'issues_commented',
       link: `https://github.com/search?q=${repoFilter}commenter%3A${encodedUsername}+-author%3A${encodedUsername}&type=issues`,
     };
   }
@@ -274,13 +268,13 @@ const renderCard = (repo: RepositoryData, options: CardOptions<RepoCardOptions> 
     Math.ceil(Math.max(width - STAT_ROW_X - X_OFFSET - secondColumnX, secondColumnWidth)),
   ];
 
-  const statItems = statList.map((stat, index) =>
+  const statItems = Object.entries(STATS).map(([id, stat], index) =>
     // create the text nodes, and pass index so that we can calculate the line spacing
     createTextNode({
       icon: stat.icon,
       label: stat.label,
       value: stat.value ?? 0,
-      id: stat.id,
+      id,
       unitSymbol: stat.unitSymbol,
       index,
       showIcons: show_icons,

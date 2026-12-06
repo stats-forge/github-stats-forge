@@ -69,7 +69,6 @@ interface StatItem {
   icon: Child;
   label: string;
   value: number | string;
-  id: string;
 }
 
 /**
@@ -162,37 +161,31 @@ const renderCard = (
       icon: icons.repo,
       label: t.repos(),
       value: publicRepos,
-      id: 'repos',
     },
     stars: {
       icon: icons.star,
       label: t.stars(),
       value: total(totalStars),
-      id: 'stars',
     },
     forks: {
       icon: icons.fork,
       label: t.forks(),
       value: total(totalForks),
-      id: 'forks',
     },
     watchers: {
       icon: icons.watchers,
       label: t.watchers(),
       value: total(totalWatchers),
-      id: 'watchers',
     },
     open_issues: {
       icon: icons.issues,
       label: t.openIssues(),
       value: total(openIssues),
-      id: 'open_issues',
     },
     open_prs: {
       icon: icons.prs,
       label: t.openPrs(),
       value: total(openPRs),
-      id: 'open_prs',
     },
   };
 
@@ -202,7 +195,6 @@ const renderCard = (
       icon: icons.tag,
       label: t.releases(),
       value: total(totalReleases),
-      id: 'releases',
     };
   }
   if (shows('commits') && totalCommits !== null) {
@@ -210,7 +202,6 @@ const renderCard = (
       icon: icons.commits,
       label: t.commits(),
       value: total(totalCommits),
-      id: 'commits',
     };
   }
 
@@ -220,7 +211,6 @@ const renderCard = (
       icon: icons.people,
       label: t.members(),
       value: publicMembers,
-      id: 'members',
     };
   }
   if (shows('top_language')) {
@@ -228,7 +218,6 @@ const renderCard = (
       icon: icons.code,
       label: t.topLanguage(),
       value: topLanguage?.name ?? t.unspecifiedLanguage(),
-      id: 'top_language',
     };
   }
   if (shows('created')) {
@@ -237,7 +226,6 @@ const renderCard = (
       icon: icons.calendar,
       label: t.created(),
       value: Number.isNaN(year) ? '—' : String(year),
-      id: 'created',
     };
   }
 
@@ -282,12 +270,12 @@ const renderCard = (
     ),
   );
 
-  const statItems = visibleStats.map(([, stat], index) =>
+  const statItems = visibleStats.map(([id, stat], index) =>
     createTextNode({
       icon: stat.icon,
       label: stat.label,
       value: stat.value,
-      id: stat.id,
+      id,
       index,
       showIcons: show_icons,
       valueAnchorX,
