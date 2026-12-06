@@ -1,5 +1,5 @@
 /**
- * @file What every organization fetcher checks of its login, and how it words GitHub's refusal.
+ * @file What the organization fetchers check of a login and of GitHub's answer.
  */
 
 import type { Logger } from '@stats-forge/card-kit';
@@ -41,4 +41,26 @@ const fromOrgGraphQL = (
   return fromGraphQL(errors, statusText, subject, logger);
 };
 
-export { assertOrgLogin, fromOrgGraphQL };
+/** An issue search, asked for its first node so it says what it matched. */
+type IssueSearch =
+  | { issueCount: number; nodes?: ReadonlyArray<{ __typename: string } | null> | null }
+  | null
+  | undefined;
+
+/**
+ * Whether the issue searches were answered with something other than issues.
+ *
+ * This is the one refusal GitHub does not report: a token that may not read issues — an app
+ * installation token without the `Issues` permission — is answered with the pull requests the
+ * same window holds, so the counts arrive looking exactly like pull request counts rather
+ * than erroring. Asking each search for one node is what tells the two apart, and costs nothing:
+ * the request is still a single rate-limit point.
+ *
+ * @returns Whether any count is a pull request count wearing an issue's label.
+ */
+const issuesRefused = (searches: ReadonlyArray<IssueSearch>): boolean =>
+  searches.some(
+    (search) => (search?.issueCount ?? 0) > 0 && search?.nodes?.[0]?.__typename !== 'Issue',
+  );
+
+export { assertOrgLogin, fromOrgGraphQL, issuesRefused };
