@@ -20,45 +20,27 @@ const toCss = (value: string | undefined): string => {
   return /^[\dA-Fa-f]{3,8}$/.test(value) ? `#${value}` : 'transparent';
 };
 
-/** @returns The theme a name draws its dots from, and the ground it stands on. */
-const variantsOf = (
-  name: string,
-): { dots: (typeof themes)[ThemeName]; grounds: Array<string> } | undefined => {
-  if (!Object.hasOwn(themes, name)) {
-    return undefined;
-  }
-  const theme = themes[name as ThemeName];
-  return { dots: theme, grounds: [theme.bg_color] };
-};
-
 /**
  * The swatch for one theme.
  *
  * @returns The element, or `undefined` when no theme goes by that name.
  */
 const themeSwatch = (name: string): HTMLElement | undefined => {
-  const variants = variantsOf(name);
-  if (variants === undefined) {
+  if (!Object.hasOwn(themes, name)) {
     return undefined;
   }
-  const { dots, grounds } = variants;
+  const theme = themes[name as ThemeName];
 
   const swatch = document.createElement('span');
   swatch.className = 'anvil-swatch';
   swatch.ariaHidden = 'true';
-  const [first, second] = grounds.map((ground) => toCss(ground));
-  swatch.style.setProperty(
-    '--swatch-bg',
-    second === undefined
-      ? (first ?? 'transparent')
-      : `linear-gradient(90deg, ${first ?? ''} 50%, ${second} 50%)`,
-  );
+  swatch.style.setProperty('--swatch-bg', toCss(theme.bg_color));
   swatch.style.setProperty(
     '--swatch-border',
-    'border_color' in dots ? toCss(dots.border_color) : 'currentColor',
+    'border_color' in theme ? toCss(theme.border_color) : 'currentColor',
   );
 
-  for (const color of [dots.heat[0], dots.heat[2], dots.text_color]) {
+  for (const color of [theme.heat[0], theme.heat[2], theme.text_color]) {
     const dot = document.createElement('i');
     dot.style.background = toCss(color);
     swatch.append(dot);
