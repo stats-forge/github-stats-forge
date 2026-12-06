@@ -301,6 +301,15 @@ const sumOf = (
   pick: (block: RangeContributionsFragment) => number,
 ): number => blocks.reduce((total, block) => total + pick(block), 0);
 
+/** @returns `fn` run on the first call only, every later call answered with that result. */
+const once = <T extends object>(fn: () => T): (() => T) => {
+  let result: T | undefined;
+  return () => {
+    result ??= fn();
+    return result;
+  };
+};
+
 /**
  * Fetch stats for a given username.
  *
@@ -405,22 +414,14 @@ const fetchStats = async (
   }
 
   // the commits, reviews and contributions of a named range come off one request
-  let pendingYearBlocks: Promise<Array<RangeContributionsFragment>> | undefined;
-  const yearBlocks = async (): Promise<Array<RangeContributionsFragment>> => {
-    pendingYearBlocks ??= fetchRangeBlocks(username, commitsYearRanges, config);
-    return pendingYearBlocks;
-  };
+  const yearBlocks = once(async () => fetchRangeBlocks(username, commitsYearRanges, config));
 
   const contributionRanges = toContributionRanges(
     user.contributionsCollection.contributionYears,
     getWidestRange(),
   );
   // every year of the account, which the all-time commits and contributions may both need
-  let pendingAllYearBlocks: Promise<Array<RangeContributionsFragment>> | undefined;
-  const allYearBlocks = async (): Promise<Array<RangeContributionsFragment>> => {
-    pendingAllYearBlocks ??= fetchRangeBlocks(username, contributionRanges, config);
-    return pendingAllYearBlocks;
-  };
+  const allYearBlocks = once(async () => fetchRangeBlocks(username, contributionRanges, config));
 
   /** @returns One count over the range: off `userInfo` for GitHub's year or one calendar year, else summed by year. */
   const countInRange = async (pick: (counts: RangeCounts) => number): Promise<number> => {
