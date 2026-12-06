@@ -68,7 +68,7 @@ const statsFetcher = async (
   config: CardConfig,
 ): Promise<StatsFetcherResponse> => {
   // only the first request carries the stats themselves
-  let stats: StatsFetcherResponse = await retryer(
+  const stats: StatsFetcherResponse = await retryer(
     fetcher,
     {
       login: username,
@@ -120,14 +120,7 @@ const statsFetcher = async (
     fetchedPages += 1;
   }
 
-  if (extraRepoNodes.length > 0) {
-    // defensive: the merge below is the only place a parsed response is mutated
-    stats = structuredClone({
-      data: stats.data,
-      statusText: stats.statusText,
-    });
-    stats.data.data.user?.repositories.nodes?.push(...extraRepoNodes);
-  }
+  stats.data.data.user?.repositories.nodes?.push(...extraRepoNodes);
 
   return stats;
 };
