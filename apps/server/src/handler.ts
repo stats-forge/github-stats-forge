@@ -66,6 +66,21 @@ const STRICT_STATUS: Record<ErrorCode, number> = {
 const CARD_HEADERS = 'Card-Status, Card-Error-Code, Card-Error-Param, Card-Cache';
 
 /**
+ * A JSON answer, which no cache keeps.
+ *
+ * @returns The response.
+ */
+const json = (body: unknown, status = 200, extra?: Record<string, string>): Response =>
+  new Response(`${JSON.stringify(body)}\n`, {
+    status,
+    headers: {
+      'content-type': 'application/json; charset=utf-8',
+      'cache-control': 'no-store',
+      ...extra,
+    },
+  });
+
+/**
  * Everything that is not a card: nothing asked for an image, so nothing draws one.
  *
  * @returns The response.
@@ -75,15 +90,7 @@ const problem = (
   error: string,
   message: string,
   extra?: Record<string, string>,
-): Response =>
-  new Response(`${JSON.stringify({ error, message })}\n`, {
-    status,
-    headers: {
-      'content-type': 'application/json; charset=utf-8',
-      'cache-control': 'no-store',
-      ...extra,
-    },
-  });
+): Response => json({ error, message }, status, extra);
 
 /**
  * Weak, so a proxy that compresses the body may keep it.
@@ -226,17 +233,12 @@ interface HandlerState {
  * @returns The status document: the card cache, how answers were served, and each token's budget.
  */
 const statusResponse = (options: ServerOptions, state: HandlerState): Response =>
-  new Response(
-    `${JSON.stringify({
-      status: 'ok',
-      uptimeSeconds: Math.floor((Date.now() - state.startedAt) / 1000),
-      cache: { entries: options.cache.size, served: state.served },
-      tokens: options.rateLimits.snapshot(),
-    })}\n`,
-    {
-      headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
-    },
-  );
+  json({
+    status: 'ok',
+    uptimeSeconds: Math.floor((Date.now() - state.startedAt) / 1000),
+    cache: { entries: options.cache.size, served: state.served },
+    tokens: options.rateLimits.snapshot(),
+  });
 
 /**
  * A card, drawn once however many requests for it arrive meanwhile, and held under the
@@ -300,9 +302,7 @@ const route = async (
   const path = normalizePath(url.pathname);
 
   if (path === HEALTH_PATH) {
-    return new Response(`${JSON.stringify({ status: 'ok' })}\n`, {
-      headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
-    });
+    return json({ status: 'ok' });
   }
 
   if (path === STATUS_PATH) {
