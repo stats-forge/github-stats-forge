@@ -281,7 +281,6 @@ const expectedStats = (
     prs: 300,
     reviews: 50,
     issues: 200,
-    repos: 5,
     stars: 300,
     followers: 100,
     ...rankOverrides,
