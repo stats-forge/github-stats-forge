@@ -109,7 +109,7 @@ preview you did not touch is a finding, not noise.
 22. `packages/core/tests/_cards.ts` — add the card to its `cards` map, which the accessibility
     and animation specs walk.
 23. `apps/docs/e2e/anvil.spec.ts` — the card-picker assertion spells out every id in order.
-    **This one fails only in `pnpm docs:e2e`**, at the end of `check-all`.
+    **This one fails only in `pnpm docs:e2e`**, at the end of `validate`.
 
 ## 7. Landing it
 
@@ -119,7 +119,7 @@ preview you did not touch is a finding, not noise.
     Confirm with `pnpm exec changeset status`.
 25. The card counts in the `AGENTS.md` files — `grep -rln "seven\|eight" --include=AGENTS.md -r .`.
     Several rules are written as "all seven cards do this".
-26. `pnpm check-all`, every check CI runs; the ones this work usually trips are **knip** (an export
+26. `pnpm validate`, every check CI runs; the ones this work usually trips are **knip** (an export
     nothing imports — drop it rather than exporting it for its own sake), **lint**
     (`prefer-destructuring`), **format** (run `pnpm format` twice; one pass can leave work
     for the next) and **anvil e2e**.

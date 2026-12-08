@@ -93,7 +93,7 @@ from [#79]. **It owns routing, HTTP status and headers, caching and the process,
 
 ## The image
 
-- **The image build is the one CI check outside `check-all`**, needing docker and minutes. CI's
+- **The image build is the one CI check outside `validate`**, needing docker and minutes. CI's
   `image` job builds it, starts it and asks for a card.
 - **`node:26-alpine`, pinned by digest** in both `FROM` lines, which Renovate bumps together.
   Distroless costs the shell, and `bookworm` differs only in libc. Revisit for a glibc dependency or

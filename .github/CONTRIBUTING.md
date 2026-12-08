@@ -17,10 +17,10 @@ the tests do not, they run against recorded responses.
 pnpm run test       # unit tests
 pnpm run lint       # oxlint
 pnpm run typecheck  # tsc
-pnpm check-all      # every check CI runs, cheapest failure first
+pnpm validate       # every check CI runs, cheapest failure first
 ```
 
-`check-all` is the one to reach for before opening a pull request:
+`validate` is the one to reach for before opening a pull request:
 it runs the list above and the rest of CI in one command, stopping at the first failure.
 
 Card tests assert on the rendered DOM rather than on snapshots,

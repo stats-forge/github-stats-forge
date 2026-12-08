@@ -11,7 +11,7 @@ Durable rules live here; pending work lives in `.claude/scratch/` (untracked).
   tree, and when a branch is wanted, say which commits are on it.
 - **A change to `packages/*` carries a changeset, unasked** ([#15]); a visitor-visible `apps/docs`
   change carries one on the server ([#86]). See [Changesets](#changesets).
-- **Run `pnpm check-all` before handing work over**: it is every check CI runs.
+- **Run `pnpm validate` before handing work over**: it is every check CI runs.
 - **Redraw `apps/docs/public/cards` with `pnpm docs:cards` when a card's output changes** ([#225]).
 - **Never hand-edit `packages/core/src/graphql/generated/**`**; change the `.graphql` and regenerate.
 - **Keep the rule files true**: fix a rule in the change that broke it, unasked.
@@ -28,7 +28,7 @@ accepts, a CLI, an HTTP server, and the documentation site.
 | `packages/cli`     | `github-stats-forge`: prompts for a card's options, writes the SVG      |
 | `apps/server`      | The HTTP server over core's api handlers; **an image on GHCR, not npm** |
 | `apps/docs`        | The site, Astro + Starlight; **not published**                          |
-| `scripts/`         | Repo tooling such as `check-all.ts`, via `tsconfig.scripts.json`        |
+| `scripts/`         | Repo tooling such as `validate.ts`, via `tsconfig.scripts.json`         |
 
 **What a thing publishes to decides its rules, not its folder** ([#79]):
 
@@ -99,7 +99,7 @@ pnpm docs:build           # build the docs site (what CI runs)
 pnpm docs:cards           # build, then redraw the docs site's card previews
 pnpm docs:cards:check     # build, then fail if a committed preview is out of date
 pnpm docs:e2e             # build the site, then run the anvil's browser tests
-pnpm check-all            # every check CI runs, cheapest first, in one command
+pnpm validate             # every check CI runs, cheapest first, in one command
 pnpm test:live            # draw every card from the live APIs; needs PAT_1 in the root .env
 ```
 
@@ -111,7 +111,7 @@ pnpm --filter ./packages/core/ run check-graphql-types      # what CI runs; fail
 ```
 
 - **`pnpm run docs` needs the `run`**: `docs` is a pnpm builtin, and bare `pnpm docs` exits 0 ([#58]).
-- **`check-all` stops at the first failure; `-k` runs them all.** Keep `scripts/check-all.ts` in step
+- **`validate` stops at the first failure; `-k` runs them all.** Keep `scripts/validate.ts` in step
   with `.github/workflows/ci.yml`.
 - One package: `pnpm exec tsc -p tsconfig.typecheck.json`, or `pnpm exec vitest` inside it.
 - **A lint script is per-package only when the tool is** ([#42]): oxlint runs once from the root;

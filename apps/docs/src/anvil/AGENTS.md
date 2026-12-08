@@ -30,7 +30,7 @@ the CLI's `--config` reads. A rule with no link comes from [#58].
   error, so the page draws an error card rather than waiting out the retryer.
   - **Fixture figures exercise the options**: stars that read differently under `number_format`, more
     languages than `langs_count`, more repositories than `repos_count`, a description that wraps.
-  - **`check-anvil` draws every card with its `maximal` options, tokenless, in CI and `check-all`**,
+  - **`check-anvil` draws every card with its `maximal` options, tokenless, in CI and `validate`**,
     and checks that an unanswered request draws the not-found card at once.
   - Fixtures are typed as core's query results, so a field a query gains fails `pnpm typecheck`;
     `check-graphql-types` ties the queries to GitHub. Its imports from core's source are type-only,
