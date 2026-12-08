@@ -36,7 +36,7 @@ carries a server changeset.
   - **What lies between `<!-- exclude-when-self-hosted -->` and its closing marker is cut too**, by
     `remark-exclude-when-self-hosted.ts`, inline or around blocks; the landing page's "Four ways"
     uses it.
-- **`astro sync` runs before anything type-aware** ([#50]); `check-all` and CI start with
+- **`astro sync` runs before anything type-aware** ([#50]); `validate` and CI start with
   `docs:sync`. Green locally, red in CI? Delete `apps/docs/.astro` and `packages/*/build`, and rerun.
 - **A workflow that commits sets `LEFTHOOK: 0`**: see "Workflows That Commit" in
   `.github/CONTRIBUTING.md`.

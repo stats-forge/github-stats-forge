@@ -33,7 +33,7 @@ export default defineConfig({
     command: `node e2e/serve.ts ${String(PORT)}`,
     url: `http://localhost:${String(PORT)}${BASE}/anvil/`,
     // Never reused: a server left over from an earlier run serves the build from *then*, which is
-    // how a green suite turned red inside `check-all` right after a rebuild. Starting one costs ~0.2s.
+    // how a green suite turned red inside `validate` right after a rebuild. Starting one costs ~0.2s.
     reuseExistingServer: false,
     stdout: 'ignore',
     stderr: 'pipe',

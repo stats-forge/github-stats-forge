@@ -9,7 +9,7 @@ the frame, themes, markup, text, locales, `CardError`, the generic param helpers
 This package holds what is GitHub's or WakaTime's: fetchers, cards, their failures and params. A
 change to how every card looks is made there, then checked here by linking the checkout
 (`'@stats-forge/card-kit': link:../card-kit` under `overrides` in `pnpm-workspace.yaml`, never
-committed) and running `pnpm check-all`.
+committed) and running `pnpm validate`.
 
 ## The api layer is the trust boundary
 
