@@ -3,27 +3,9 @@ import { describe, expect, it } from 'vitest';
 
 import { renderOrganizationCard } from '../src/cards/organization/index.ts';
 import { CardError } from '../src/common/error.ts';
-import type { OrganizationData } from '../src/fetchers/organization/types.ts';
 
 import { exactly } from './_card.ts';
-
-const data: OrganizationData = {
-  login: 'vitest-dev',
-  name: 'Vitest',
-  description: 'A blazing fast unit test framework powered by Vite',
-  createdAt: '2021-12-08T09:47:15Z',
-  publicRepos: 9,
-  totalStars: 18_016,
-  totalForks: 2093,
-  totalWatchers: 95,
-  openIssues: 376,
-  openPRs: 84,
-  totalReleases: 856,
-  totalCommits: 12_410,
-  publicMembers: 15,
-  topLanguage: { name: 'TypeScript', color: '#3178c6' },
-  truncated: false,
-};
+import { organizationData as data } from './_cards.ts';
 
 describe(renderOrganizationCard, () => {
   it('draws what the organization and its repositories add up to', () => {
