@@ -1,11 +1,12 @@
 import { clampValue } from '@stats-forge/card-kit';
 
 import type { CardConfig } from '../../common/config.ts';
-import { GITHUB_USERNAME_PATTERN, ORG_CALENDAR_MAX_WEEKS } from '../../common/constants.ts';
+import { ORG_CALENDAR_MAX_WEEKS } from '../../common/constants.ts';
 import type { ORG_CALENDAR_COUNTS } from '../../common/constants.ts';
 import { toSearchDate } from '../../common/date.ts';
-import { CardError, fromGraphQL } from '../../common/error.ts';
+import { CardError } from '../../common/error.ts';
 import { createGraphQLFetcher } from '../../common/http.ts';
+import { assertOrgLogin, fromOrgGraphQL } from '../../common/org.ts';
 import { retryer } from '../../common/retryer.ts';
 import { buildOrgCalendarDocument } from '../../graphql/buildOrgCalendarDocument.ts';
 import type { OrgCalendarQueryVariables } from '../../graphql/buildOrgCalendarDocument.ts';
@@ -64,13 +65,7 @@ const fetchOrgCalendar = async (
   },
   config: CardConfig,
 ): Promise<OrgCalendarData> => {
-  if (!org) {
-    throw CardError.because('missing_param', { params: ['org'], hint: urlExample });
-  }
-  // `./fetchers` is a public export, so the login is checked here as well as at the api boundary.
-  if (!GITHUB_USERNAME_PATTERN.test(org)) {
-    throw CardError.because('org_invalid');
-  }
+  assertOrgLogin(org, urlExample);
 
   let span = ORG_CALENDAR_MAX_WEEKS;
   if (weeks !== undefined && Number.isFinite(weeks)) {
@@ -91,12 +86,7 @@ const fetchOrgCalendar = async (
   );
 
   if (res.data.errors) {
-    // A login that is a user, or nothing at all, answers NOT_FOUND — which `fromGraphQL`
-    // words for a user query, so this endpoint's own wording is thrown instead.
-    if (res.data.errors[0]?.type === 'NOT_FOUND') {
-      throw CardError.because('org_not_found');
-    }
-    throw fromGraphQL(res.data.errors, res.statusText, 'organization calendar', config.logger);
+    throw fromOrgGraphQL(res.data.errors, res.statusText, 'organization calendar', config.logger);
   }
 
   const { data } = res.data;
