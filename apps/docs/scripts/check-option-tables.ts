@@ -9,8 +9,6 @@
 
 import { readFileSync } from 'node:fs';
 
-import { cards } from '@stats-forge/github-stats-forge-catalog';
-
 import { CARDS } from '../src/anvil/cards.ts';
 
 const PAGES = new URL('../src/content/docs/docs/', import.meta.url);
@@ -54,13 +52,8 @@ const common = read(COMMON_PAGE);
 const commonNames = new Set(namesIn(common));
 const failures: Array<string> = [];
 
-for (const card of cards) {
-  const docs = CARDS.find((extra) => extra.id === card.id)?.docs;
-  if (docs === undefined) {
-    failures.push(`${card.id}: the anvil names no page for it`);
-    continue;
-  }
-  const path = `cards/${docs}.md`;
+for (const card of CARDS) {
+  const path = `cards/${card.docs}.md`;
   const documented = optionTableNames(read(path));
   const taken = new Set([...card.required, ...card.options].map((option) => option.name));
 
@@ -78,7 +71,7 @@ for (const card of cards) {
   }
 }
 
-const takenByAny = new Set(cards.flatMap((card) => card.options.map((option) => option.name)));
+const takenByAny = new Set(CARDS.flatMap((card) => card.options.map((option) => option.name)));
 for (const name of optionTableNames(common)) {
   if (!takenByAny.has(name)) {
     failures.push(`${COMMON_PAGE}: \`${name}\` is in an Option table, but no card takes it`);
@@ -89,5 +82,5 @@ if (failures.length > 0) {
   process.stderr.write(`${failures.join('\n')}\n`);
   process.exitCode = 1;
 } else {
-  process.stderr.write(`  ✓ every option of ${String(cards.length)} cards is documented\n`);
+  process.stderr.write(`  ✓ every option of ${String(CARDS.length)} cards is documented\n`);
 }
