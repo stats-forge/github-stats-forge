@@ -20,6 +20,15 @@ import { cards, numericStep, OPTION_GROUPS } from '@stats-forge/github-stats-for
 import type { Answer } from './query.ts';
 import { describeAnswer, toParam, UNSET } from './query.ts';
 
+/** @returns The answer trimmed, or `undefined` when nothing but space was typed. */
+const trimmedOrNothing = (answer: string): string | undefined => {
+  const trimmed = answer.trim();
+  if (trimmed === '') {
+    return undefined;
+  }
+  return trimmed;
+};
+
 /** @returns The card to render. */
 export const pickCard = async (): Promise<CardKind> =>
   select({
@@ -113,7 +122,7 @@ const askOption = async (option: CardOption, current: Answer): Promise<Answer> =
     message,
     default: current === undefined ? undefined : String(current),
   });
-  return answer.trim() === '' ? undefined : answer.trim();
+  return trimmedOrNothing(answer);
 };
 
 /** How a trip through the option menu ended. */
@@ -269,7 +278,7 @@ export const askSavePath = async (suggestion: string): Promise<string | undefine
     message: 'Save the options to',
     default: suggestion,
   });
-  return answer.trim() === '' ? undefined : answer.trim();
+  return trimmedOrNothing(answer);
 };
 
 /**
@@ -282,5 +291,5 @@ export const askToken = async (): Promise<string | undefined> => {
     message: 'GitHub personal access token (input hidden)',
     mask: '*',
   });
-  return value.trim() === '' ? undefined : value.trim();
+  return trimmedOrNothing(value);
 };
