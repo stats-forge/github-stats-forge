@@ -18,6 +18,7 @@ import type { CssChild, Locale, NumberFormat } from '@stats-forge/card-kit';
 import { CARD_ICON } from '../../common/brand.ts';
 import { CardError } from '../../common/error.ts';
 import { commonLocales } from '../../common/locales.ts';
+import { labelRoom, STAT_ROW_X } from '../../common/stat-rows.ts';
 import type { StatsData } from '../../fetchers/stats/types.ts';
 import type { CardOptions, CommonCardOptions } from '../options.ts';
 
@@ -39,8 +40,6 @@ const RANK_ONLY_CARD_DEFAULT_WIDTH = CARD_STYLE.width.compact;
 const COLUMNS_CARD_DEFAULT_WIDTH = CARD_STYLE.width.broad;
 
 const STAT_FONT_SIZE = CARD_STYLE.fontSize.body;
-/** How far a stat row is translated into the card; see `createTextNode`. */
-const STAT_ROW_X = CARD_STYLE.padding.x;
 /** Room the rank ring needs at the right edge, so a value never runs into it. */
 const RANK_GUTTER = 120;
 /** Between one column's values and the next column's labels. */
@@ -55,10 +54,6 @@ const SPARKS: ReadonlyArray<readonly [number, number, number]> = [
   [18, 2, 0.6],
   [30, -8, 1.7],
 ];
-/** `createTextNode`'s own label offset, which it applies only when icons are shown. */
-const LABEL_X_OFFSET = 25;
-/** Smallest gap kept between the longest label and its value. */
-const LABEL_VALUE_GAP = 16;
 
 /** Rank indicators the card can draw; the api validates `rank_icon` against this. */
 const RANK_ICONS = ['default', 'github', 'percentile'] as const;
@@ -162,7 +157,7 @@ const renderCard = (stats: StatsData, options: CardOptions<StatCardOptions> = {}
     visibleStats.length > 0
       ? Math.max(...visibleStats.map(([, stat]) => measureText(`${stat.label}:`, STAT_FONT_SIZE)))
       : 0;
-  const labelRoom = (show_icons ? LABEL_X_OFFSET : 0) + widestLabel + LABEL_VALUE_GAP;
+  const labelsNeed = labelRoom(widestLabel, show_icons);
 
   // Two columns each hold their longest label and value, so the card grows rather than overlap.
   const widestValue = columns
@@ -175,7 +170,7 @@ const renderCard = (stats: StatsData, options: CardOptions<StatCardOptions> = {}
         ),
       )
     : 0;
-  const columnNeeds = labelRoom + widestValue;
+  const columnNeeds = labelsNeed + widestValue;
 
   // The icons ride inside the step's own slack, so a default card lands on the width grid;
   // only the minimum, which has no slack, still has to make room for them.
@@ -209,7 +204,7 @@ const renderCard = (stats: StatsData, options: CardOptions<StatCardOptions> = {}
   // the longest label, on a card too narrow for that. Two columns split that room.
   const rowsRoom = width - CARD_STYLE.padding.x - STAT_ROW_X - rankGutter;
   const valueAnchorX = Math.round(
-    columns ? Math.max((rowsRoom - COLUMN_GAP) / 2, columnNeeds) : Math.max(rowsRoom, labelRoom),
+    columns ? Math.max((rowsRoom - COLUMN_GAP) / 2, columnNeeds) : Math.max(rowsRoom, labelsNeed),
   );
   const secondColumnX = valueAnchorX + COLUMN_GAP;
   const rowsEnd = columns ? secondColumnX + valueAnchorX : valueAnchorX;

@@ -5,6 +5,8 @@
 import { CARD_STYLE, atRule, cssComment, firefoxFontSize, font, rule } from '@stats-forge/card-kit';
 import type { CssChild } from '@stats-forge/card-kit';
 
+import { STAGGER_RULE, statIconRule, statTextRule, WEIGHT_RULES } from '../../common/stat-rows.ts';
+
 /** The rank ring, and the sparks that rise off it. */
 const RANK_RING = {
   radius: 40,
@@ -65,13 +67,9 @@ const getStyles = ({
   show_icons: boolean;
   progress: number;
 }): Array<CssChild> => [
-  rule('.stat', {
-    font: font('regular', 'body'),
-    fill: textColor,
-    'font-variant-numeric': 'tabular-nums',
-  }),
+  statTextRule(textColor),
   firefoxFontSize(['.stat'], 'small'),
-  rule('.stagger', { animation: 'fadeInAnimation 0.3s ease-in-out backwards' }),
+  STAGGER_RULE,
   rule('.rank-text', {
     font: font('bold', 'display'),
     fill: titleColor,
@@ -81,13 +79,8 @@ const getStyles = ({
   rule('.rank-percentile-header', { 'font-size': `${String(CARD_STYLE.fontSize.body)}px` }),
   rule('.rank-percentile-text', { 'font-size': `${String(CARD_STYLE.fontSize.lead)}px` }),
   cssComment('Labels recede so that the values read first.'),
-  rule('.not_bold', { 'font-weight': CARD_STYLE.fontWeight.regular, opacity: 0.75 }),
-  rule('.bold', { 'font-weight': CARD_STYLE.fontWeight.semibold }),
-  rule('.icon', {
-    fill: iconColor,
-    opacity: 0.75,
-    display: show_icons ? 'block' : 'none',
-  }),
+  ...WEIGHT_RULES,
+  statIconRule(iconColor, show_icons),
   rule('.rank-circle-rim', {
     stroke: textColor,
     fill: 'none',
