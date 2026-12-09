@@ -1,4 +1,3 @@
-import { clampValue } from '@stats-forge/card-kit';
 import type { HttpResponse } from '@stats-forge/card-kit';
 
 import type { CardConfig } from '../../common/config.ts';
@@ -7,6 +6,7 @@ import { MS_PER_DAY, toSearchDate, utcToday } from '../../common/date.ts';
 import { CardError } from '../../common/error.ts';
 import { createGraphQLFetcher, searchTotal } from '../../common/http.ts';
 import type { FetcherContext } from '../../common/http.ts';
+import { clampOr } from '../../common/ops.ts';
 import { assertOrgLogin, fromOrgGraphQL, issuesRefused } from '../../common/org.ts';
 import { retryer } from '../../common/retryer.ts';
 import { GetOrganizationActivityDocument } from '../../graphql/generated/org-activity.ts';
@@ -45,10 +45,7 @@ const windowOf = (
   to: Date | undefined,
 ): { range: GitHubDateRange; days: number | undefined } => {
   if (from === undefined && to === undefined) {
-    let span = DEFAULT_DAYS;
-    if (days !== undefined && Number.isFinite(days)) {
-      span = clampValue(days, 1, MAX_DAYS);
-    }
+    const span = clampOr(days, 1, MAX_DAYS, DEFAULT_DAYS);
     return { range: lastDays(span), days: span };
   }
 
