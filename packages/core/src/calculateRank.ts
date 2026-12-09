@@ -36,7 +36,6 @@ function calculateRank({
   prs: number;
   issues: number;
   reviews: number;
-  repos: number;
   stars: number;
   followers: number;
 }): { level: string; percentile: number } {
