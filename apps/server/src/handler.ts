@@ -319,19 +319,15 @@ const route = async (
   }
 
   const ifNoneMatch = request.headers.get('if-none-match');
+  const respond = (result: ApiResult, ttl: number, served: Origin): Response =>
+    cardResponse(result, ttl, served, options.strictHttpStatus, ifNoneMatch);
   // the request's own, for the header; `0` refuses the held copy as well
   const wanted = parseInteger(url.searchParams.get('cache_seconds')) ?? options.cacheSeconds;
   const key = cacheKey(path, url.searchParams);
 
   const hit = wanted === 0 ? undefined : options.cache.get(key);
   if (hit) {
-    return cardResponse(
-      hit.result,
-      ttlFor(hit.result, wanted),
-      { from: 'hit', age: hit.age },
-      options.strictHttpStatus,
-      ifNoneMatch,
-    );
+    return respond(hit.result, ttlFor(hit.result, wanted), { from: 'hit', age: hit.age });
   }
 
   const query = queryOf(url.searchParams);
@@ -339,22 +335,10 @@ const route = async (
 
   // a short life, so the next request tries GitHub again; `0` refuses a held copy, stale or not
   if (stale && wanted !== 0) {
-    return cardResponse(
-      stale.result,
-      TTL.retryableError,
-      { from: 'stale', age: stale.age },
-      options.strictHttpStatus,
-      ifNoneMatch,
-    );
+    return respond(stale.result, TTL.retryableError, { from: 'stale', age: stale.age });
   }
 
-  return cardResponse(
-    result,
-    ttlFor(result, wanted),
-    { from: 'miss' },
-    options.strictHttpStatus,
-    ifNoneMatch,
-  );
+  return respond(result, ttlFor(result, wanted), { from: 'miss' });
 };
 
 /**
