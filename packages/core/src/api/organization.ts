@@ -12,7 +12,7 @@ import { renderOrganizationCard } from '../cards/organization/index.ts';
 import { fetchOrganization } from '../fetchers/organization/index.ts';
 
 import { cardHandler } from './handler.ts';
-import { usernameParam } from './params.ts';
+import { drawnStats, usernameParam } from './params.ts';
 
 /** Every stat the card draws: `show` and `hide` each accept any of them. */
 const STATS = [
@@ -39,8 +39,7 @@ const orgQuery = z.object({
  */
 const renderOrg = cardHandler(orgQuery, { org: 'username' }, async (params, theme, config) => {
   const { org, show, hide } = params;
-  // a stat shown and hidden is not drawn, and a stat not drawn is not fetched
-  const drawn = new Set(show.filter((stat) => !hide.includes(stat)));
+  const drawn = drawnStats({ show, hide });
 
   // the member count is the one stat a token can be refused, so only a query asking for
   // it is told: `show=members` is what turns that refusal into an error card
