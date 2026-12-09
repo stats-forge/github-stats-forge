@@ -577,10 +577,6 @@ const renderDonutLayout = (
   formatValue: LangValueFormatter,
   hideValues?: boolean,
 ): Array<Child> => {
-  if (!Number.isFinite(width)) {
-    throw new TypeError(`Invalid width: "${width}"`);
-  }
-
   const bodyHeight = donutLayoutBodyHeight(langs.length);
   // The body is drawn from the card's left padding, and the ring stops at its right one.
   const centerX = width - CARD_STYLE.padding.x * 2 - DONUT_OUTER_RADIUS;
