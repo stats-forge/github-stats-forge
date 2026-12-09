@@ -2,7 +2,7 @@ import { clampValue } from '@stats-forge/card-kit';
 
 import type { CardConfig } from '../../common/config.ts';
 import type { GitHubDateRange } from '../../common/date.ts';
-import { toContributionRanges, toRange } from '../../common/date.ts';
+import { MS_PER_DAY, toContributionRanges, toRange } from '../../common/date.ts';
 import { CardError, fromGraphQL } from '../../common/error.ts';
 import { createGraphQLFetcher, UNREADABLE_REPLY } from '../../common/http.ts';
 import { excludes } from '../../common/ops.ts';
@@ -14,8 +14,6 @@ import {
 } from '../../graphql/reposContributedToDocument.ts';
 
 import type { ContributedToData, ContributedRepo } from './types.ts';
-
-const MS_PER_DAY = 24 * 60 * 60 * 1000;
 
 /**
  * Ranges per request, and the ceiling the adaptive size is grown back to.
