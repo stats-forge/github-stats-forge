@@ -1,11 +1,11 @@
-import { clampValue, httpRequest } from '@stats-forge/card-kit';
+import { clampValue } from '@stats-forge/card-kit';
 import type { HttpResponse } from '@stats-forge/card-kit';
 
 import type { CardConfig } from '../../common/config.ts';
 import type { GitHubDateRange } from '../../common/date.ts';
 import { MS_PER_DAY, toSearchDate, utcToday } from '../../common/date.ts';
 import { CardError } from '../../common/error.ts';
-import { createGraphQLFetcher } from '../../common/http.ts';
+import { createGraphQLFetcher, searchTotal } from '../../common/http.ts';
 import type { FetcherContext } from '../../common/http.ts';
 import { assertOrgLogin, fromOrgGraphQL } from '../../common/org.ts';
 import { retryer } from '../../common/retryer.ts';
@@ -80,18 +80,14 @@ const issuesRefused = (...searches: Array<GetOrganizationActivityQuery['issuesOp
 const fetchCommitCount = async (
   { org, range }: { org: string; range: GitHubDateRange },
   token: string,
-  { fetch, apiUrl }: FetcherContext,
-): Promise<HttpResponse<{ total_count?: number }>> => {
-  const query = `org:${org}+author-date:${toSearchDate(range.from)}..${toSearchDate(range.to)}`;
-  return httpRequest(fetch, `${apiUrl}/search/commits?per_page=1&q=${query}`, {
-    method: 'GET',
-    headers: {
-      'Content-Type': 'application/json',
-      Accept: 'application/vnd.github.cloak-preview',
-      Authorization: `token ${token}`,
-    },
-  });
-};
+  context: FetcherContext,
+): Promise<HttpResponse<{ total_count?: number }>> =>
+  searchTotal(
+    context,
+    token,
+    'commits',
+    `org:${org}+author-date:${toSearchDate(range.from)}..${toSearchDate(range.to)}`,
+  );
 
 /**
  * What an organization did over a window: pull requests, issues and discussions,

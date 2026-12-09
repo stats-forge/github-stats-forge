@@ -83,5 +83,26 @@ const createGraphQLFetcher =
     return { ...response, data: asEnvelope(response.data) as GraphQLResponse<TResult>['data'] };
   };
 
-export { createGraphQLFetcher, GITHUB_API_URL, UNREADABLE_REPLY };
+/**
+ * Asks a REST search for one result, whose `total_count` is the figure wanted.
+ *
+ * @returns The search response.
+ */
+const searchTotal = async <TData extends { total_count?: number }>(
+  { fetch, apiUrl }: FetcherContext,
+  token: string,
+  type: string,
+  /** The `q` value, already `+`-joined. */
+  query: string,
+): Promise<HttpResponse<TData>> =>
+  httpRequest(fetch, `${apiUrl}/search/${type}?per_page=1&q=${query}`, {
+    method: 'GET',
+    headers: {
+      'Content-Type': 'application/json',
+      Accept: 'application/vnd.github.cloak-preview',
+      Authorization: `token ${token}`,
+    },
+  });
+
+export { createGraphQLFetcher, GITHUB_API_URL, searchTotal, UNREADABLE_REPLY };
 export type { FetcherContext, GraphQLResponse };
