@@ -1,5 +1,14 @@
 # @stats-forge/github-stats-forge-cli
 
+## 0.9.1
+
+### Patch Changes
+
+- [#514](https://github.com/stats-forge/github-stats-forge/pull/514) [`bb220d9`](https://github.com/stats-forge/github-stats-forge/commit/bb220d98c91cca800cd8eab999c4819011f37bba) - build: update the @inquirer prompts to their latest minors
+- Updated dependencies [[`047ae15`](https://github.com/stats-forge/github-stats-forge/commit/047ae15baf4a0acf2537b379e6ee5273aa03c33f), [`0e280bb`](https://github.com/stats-forge/github-stats-forge/commit/0e280bb346ca6cd868823232f6e01f5474c63ec4), [`74e83eb`](https://github.com/stats-forge/github-stats-forge/commit/74e83eb4e731baf438e0af7d94b06d312f37dbaa), [`b5345cd`](https://github.com/stats-forge/github-stats-forge/commit/b5345cdeb41d62beb51f023813fc274e82184221), [`d1650bc`](https://github.com/stats-forge/github-stats-forge/commit/d1650bcf204e9cf72f2f1936edb5915c1e2b99d6), [`b6928e5`](https://github.com/stats-forge/github-stats-forge/commit/b6928e5277f88cca0b87c1ccfb470415935b56e0), [`ca5c0c0`](https://github.com/stats-forge/github-stats-forge/commit/ca5c0c0ae6844f662d7fdea5d3942daf8ea6481a), [`c062a3b`](https://github.com/stats-forge/github-stats-forge/commit/c062a3b93352423a487f0e3684711aaf9340e642), [`84b55f7`](https://github.com/stats-forge/github-stats-forge/commit/84b55f71d721b847c863988d3bd61d3299f70adc), [`1df054a`](https://github.com/stats-forge/github-stats-forge/commit/1df054a7692c0f5b3a5ef285e376246085aa7d5e), [`35b726b`](https://github.com/stats-forge/github-stats-forge/commit/35b726b6a2cd73c9a3a8f29caf74978b15f32f01), [`43ff2ff`](https://github.com/stats-forge/github-stats-forge/commit/43ff2ffe7b798b659d4a96e57e473ec2f52a288b)]:
+  - @stats-forge/github-stats-forge-core@0.19.0
+  - @stats-forge/github-stats-forge-catalog@0.7.0
+
 ## 0.9.0
 
 ### Minor Changes
