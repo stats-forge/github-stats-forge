@@ -9,8 +9,9 @@ Durable rules live here; pending work lives in `.claude/scratch/` (untracked).
 
 - **Don't commit, push, open a PR or comment on one unless asked.** Leave changes in the working
   tree, and when a branch is wanted, say which commits are on it.
-- **A change to `packages/*` carries a changeset, unasked** ([#15]); a visitor-visible `apps/docs`
-  change carries one on the server ([#86]). See [Changesets](#changesets).
+- **A change to `packages/*` that a consumer can observe carries a changeset, unasked** ([#15]); an
+  internal one carries none. A visitor-visible `apps/docs` change carries one on the server ([#86]).
+  See [Changesets](#changesets).
 - **Run `pnpm validate` before handing work over**: it is every check CI runs.
 - **Redraw `apps/docs/public/cards` with `pnpm docs:cards` when a card's output changes** ([#225]).
 - **Never hand-edit `packages/core/src/graphql/generated/**`**; change the `.graphql` and regenerate.
@@ -74,7 +75,9 @@ accepts, a CLI, an HTTP server, and the documentation site.
   or none.
 - **Pre-1.0, a breaking change is `minor`** ([#15]). A dependent package needs no entry of its own.
 - **A visitor-visible `apps/docs` change is a server changeset** ([#86]): the image ships the site.
-- **A tooling change that leaves the published output alone may go without one**: ask the owner.
+- **An internal change carries none**: a refactor, test, comment or tooling change that leaves the
+  public API, the output and what reaches a host's logger alone. Ask whether the changelog line
+  would mean anything to a consumer.
 
 ## Commands
 
