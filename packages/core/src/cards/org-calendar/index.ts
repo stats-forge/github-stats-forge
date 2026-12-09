@@ -216,10 +216,7 @@ const renderCard = (
     legendWidth +
     2 * CARD_STYLE.headline.gap;
   const minWidth = Math.ceil(2 * CARD_STYLE.padding.x + Math.max(headlineWidth, footWidth));
-  const width = Math.max(
-    minWidth,
-    card_width && !Number.isNaN(card_width) ? card_width : CARD_DEFAULT_WIDTH,
-  );
+  const width = Math.max(minWidth, card_width ?? CARD_DEFAULT_WIDTH);
   const inner = width - 2 * CARD_STYLE.padding.x;
 
   const headline = el(
