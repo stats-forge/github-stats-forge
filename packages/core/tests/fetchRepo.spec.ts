@@ -7,7 +7,7 @@ import type { GetRepoQuery, RepoInfoFragment } from '../src/graphql/generated/re
 
 import { draw, exactly } from './_card.ts';
 import { testConfig } from './_config.ts';
-import { FetchMock, GRAPHQL } from './_fetch-mock.ts';
+import { FetchMock, GRAPHQL, graphqlBody } from './_fetch-mock.ts';
 import type { GraphQLBody, SearchBody } from './_fetch-mock.ts';
 
 const repository: RepoInfoFragment = {
@@ -69,7 +69,7 @@ describe('Test fetchRepo', () => {
 
     await fetchRepo({ username: 'anuraghazra', reponame: 'convoychat' }, config);
 
-    expect(JSON.parse(mock.history.post[0]?.data ?? '{}')).toMatchObject({
+    expect(graphqlBody(mock.history.post[0])).toMatchObject({
       variables: { includeTopics: false },
     });
   });
@@ -87,7 +87,7 @@ describe('Test fetchRepo', () => {
       config,
     );
 
-    expect(JSON.parse(mock.history.post[0]?.data ?? '{}')).toMatchObject({
+    expect(graphqlBody(mock.history.post[0])).toMatchObject({
       variables: { includeTopics: true },
     });
     expect(repo).toStrictEqual({ ...repository, topics: ['chat', 'react'] });
@@ -148,7 +148,7 @@ describe('the pin endpoint', () => {
 
     expect(result.status).toBe('success');
     // show reaches both the fetcher and the card; show_owner reaches the card
-    expect(JSON.parse(mock.history.post[0]?.data ?? '{}')).toMatchObject({
+    expect(graphqlBody(mock.history.post[0])).toMatchObject({
       variables: { includeTopics: true },
     });
     draw(result.content);
