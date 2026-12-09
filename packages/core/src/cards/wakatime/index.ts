@@ -19,7 +19,7 @@ import {
 } from '@stats-forge/card-kit';
 import type { Child, CssChild, Locale, MarkupElement } from '@stats-forge/card-kit';
 
-import { CARD_ICON } from '../../common/brand.ts';
+import { CARD_ICON, GROW_WIDTH_KEYFRAMES } from '../../common/brand.ts';
 import { getLanguageColor } from '../../common/languageColors.ts';
 import { commonLocales } from '../../common/locales.ts';
 import { lowercaseTrim } from '../../common/ops.ts';
@@ -554,11 +554,7 @@ const renderCard = (
         // declaration and animate to the rect's own width, which is the reveal the mask wants.
         rule('to', { width: 'calc(100%-100px)' }),
       ),
-      atRule(
-        '@keyframes growWidthAnimation',
-        rule('from', { width: 0 }),
-        rule('to', { width: '100%' }),
-      ),
+      GROW_WIDTH_KEYFRAMES,
       rule('.lang-name', { font: font('regular', 'micro'), fill: textColor }),
       rule('#rect-mask rect', { animation: 'slideInAnimation 1s ease-in-out backwards' }),
       rule('.lang-progress', {
