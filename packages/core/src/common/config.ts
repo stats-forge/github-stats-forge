@@ -93,18 +93,18 @@ export class CardConfig {
   readonly githubApiUrl: string;
   /** WakaTime hosts `wakatime_host` may name, matched case-insensitively; `wakatime.com` alone unless set. */
   readonly wakatimeHosts: ReadonlyArray<string>;
-  /** The transport as given, so `with` never wraps it twice. */
-  private readonly transport: FetchLike;
+  /** What it was built from, copied, so `with` rebuilds rather than wraps the transport twice. */
+  private readonly init: CardConfigInit;
 
   constructor(init: CardConfigInit = {}) {
+    this.init = { ...init };
     this.pats = init.pats ?? [];
     this.usernameAllowlist = init.usernameAllowlist;
     this.gistAllowlist = init.gistAllowlist;
     this.excludeRepositories = init.excludeRepositories ?? [];
     this.fetchMultiPageStars = init.fetchMultiPageStars ?? 1;
-    this.transport = init.fetch ?? defaultFetch;
     this.requestTimeoutMs = init.requestTimeoutMs;
-    this.fetch = withTimeout(this.transport, this.requestTimeoutMs);
+    this.fetch = withTimeout(init.fetch ?? defaultFetch, this.requestTimeoutMs);
     this.hints = init.hints ?? {};
     this.logger = init.logger ?? consoleLogger;
     this.githubApiUrl = (init.githubApiUrl ?? GITHUB_API_URL).replace(/\/+$/, '');
@@ -144,20 +144,7 @@ export class CardConfig {
 
   /** @returns A copy with `overrides` applied — how a host swaps in a user's PAT per request. */
   with(overrides: CardConfigInit): CardConfig {
-    return new CardConfig({
-      pats: this.pats,
-      usernameAllowlist: this.usernameAllowlist,
-      gistAllowlist: this.gistAllowlist,
-      excludeRepositories: this.excludeRepositories,
-      fetchMultiPageStars: this.fetchMultiPageStars,
-      fetch: this.transport,
-      requestTimeoutMs: this.requestTimeoutMs,
-      hints: this.hints,
-      logger: this.logger,
-      githubApiUrl: this.githubApiUrl,
-      wakatimeHosts: this.wakatimeHosts,
-      ...overrides,
-    });
+    return new CardConfig({ ...this.init, ...overrides });
   }
 }
 
