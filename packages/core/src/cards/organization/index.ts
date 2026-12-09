@@ -18,6 +18,7 @@ import type { Child, CssChild, Locale, NumberFormat } from '@stats-forge/card-ki
 
 import { CARD_ICON } from '../../common/brand.ts';
 import { CardError } from '../../common/error.ts';
+import { apostropheFor } from '../../common/locales.ts';
 import { parseEmojis } from '../../common/ops.ts';
 import {
   STAGGER_RULE,
@@ -135,7 +136,7 @@ const renderCard = (
   // Typed against the exported list, so a stat drawn here cannot be missing from it.
   const shows = (stat: ShowStat): boolean => show.includes(stat);
 
-  const apostrophe = /s$/i.test(name.trim()) ? '' : 's';
+  const apostrophe = apostropheFor(name);
   const t = localize(orgCardLocales, locale);
   const formatCount = countFormatter(options);
 

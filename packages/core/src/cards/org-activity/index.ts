@@ -21,6 +21,7 @@ import type { Child, CssChild, Locale, Localized, NumberFormat } from '@stats-fo
 import { CARD_ICON } from '../../common/brand.ts';
 import { formatRange } from '../../common/date.ts';
 import { CardError } from '../../common/error.ts';
+import { apostropheFor } from '../../common/locales.ts';
 import {
   LABEL_VALUE_GAP,
   STAGGER_RULE,
@@ -119,7 +120,7 @@ const defaultTitleFor = (
 ): string => {
   const window =
     days === undefined ? ` (${formatRange(range)})` : ` (${t.lastDays({ count: days })})`;
-  const apostrophe = /s$/i.test(name.trim()) ? '' : 's';
+  const apostrophe = apostropheFor(name);
   const named = `${t.title({ name, apostrophe })}${window}`;
   if (titleFits(named, cardWidth)) {
     return named;

@@ -150,4 +150,12 @@ const commonLocales = defineLocales({
   },
 });
 
-export { commonLocales };
+/** @returns The `s` a title's `{apostrophe}` takes after `name`: none after a trailing s. */
+const apostropheFor = (name: string): string => {
+  if (/s$/i.test(name.trim())) {
+    return '';
+  }
+  return 's';
+};
+
+export { apostropheFor, commonLocales };

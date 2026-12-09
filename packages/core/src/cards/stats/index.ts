@@ -17,7 +17,7 @@ import type { CssChild, Locale, NumberFormat } from '@stats-forge/card-kit';
 
 import { CARD_ICON } from '../../common/brand.ts';
 import { CardError } from '../../common/error.ts';
-import { commonLocales } from '../../common/locales.ts';
+import { apostropheFor, commonLocales } from '../../common/locales.ts';
 import { labelRoom, STAT_ROW_X } from '../../common/stat-rows.ts';
 import type { StatsData } from '../../fetchers/stats/types.ts';
 import type { CardOptions, CommonCardOptions } from '../options.ts';
@@ -112,7 +112,7 @@ const renderCard = (stats: StatsData, options: CardOptions<StatCardOptions> = {}
 
   const { lightColors, darkColors } = getLightDarkColors(options);
 
-  const apostrophe = /s$/i.test(name.trim()) ? '' : 's';
+  const apostrophe = apostropheFor(name);
   const t = localize(statCardLocales, locale);
   const formatCount = countFormatter(options);
   const formatPercent = percentFormatter(options);
