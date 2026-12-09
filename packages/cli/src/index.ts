@@ -266,13 +266,9 @@ const main = async (): Promise<void> => {
   }
 
   let tokens = resolveTokens(flags.pat, process.env);
-  if (card.needsToken && tokens.length === 0 && generate) {
-    throw new Error(
-      `The ${card.id} card reads the GitHub API, so it needs a token. Pass --pat, or put PAT_1 in ${DEFAULT_ENV_FILE}.`,
-    );
-  }
   if (card.needsToken && tokens.length === 0) {
-    const typed = await askToken();
+    // --generate never prompts
+    const typed = generate ? undefined : await askToken();
     if (!typed) {
       throw new Error(
         `The ${card.id} card reads the GitHub API, so it needs a token. Pass --pat, or put PAT_1 in ${DEFAULT_ENV_FILE}.`,
