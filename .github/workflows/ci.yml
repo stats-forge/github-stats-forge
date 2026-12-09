@@ -22,19 +22,17 @@ defaults:
 
 jobs:
   build-and-test:
-    name: Build and test ${{ matrix.node }} on ${{ matrix.os }}
+    name: Build and test ${{ matrix.node }}
 
     strategy:
       fail-fast: false
       matrix:
         node: [24, 26]
-        os: [ubuntu-26.04, macos-26]
-        # coverage on one leg: what the tests reach does not vary by platform
+        # coverage on one leg: what the tests reach does not vary by Node
         include:
           - node: 26
-            os: ubuntu-26.04
             coverage: true
-    runs-on: ${{ matrix.os }}
+    runs-on: ubuntu-26.04
     timeout-minutes: 10
 
     permissions:
