@@ -46,7 +46,7 @@ the CLI's `--config` reads. A rule with no link comes from [#58].
 
 - **Every card offers every theme, grouped by the ground each implies**: light, either-way, dark.
   Only `transparent` reads on both, so it alone is under "Either".
-- **A card's `category` (`user`, `repo`, `org`) picks its picker heading** ([#64]); a gist is `repo`. `CARD_GROUPS` is built like `themeGroups`: order from `GROUP_LABELS`,
+- **A card's `category` (`user`, `repo`, `org`) picks its picker heading** ([#64]); a gist is `repo`. `CARD_GROUPS` is built like `THEME_GROUPS`: order from `GROUP_LABELS`,
   the catalog's order inside, empty headings dropped.
 - **The cards are grouped alike in the picker, the sidebar (`astro.config.ts`) and the overview**
   ([#105]). A card page's title is the card's name without "card". Only `Fetchers` opens folded, and

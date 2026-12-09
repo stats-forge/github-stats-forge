@@ -146,7 +146,7 @@ const GROUP_LABELS: ReadonlyArray<[CardCategory, string]> = [
 
 /**
  * The cards under the heading each belongs to, keeping the CLI's order within a group and
- * dropping a heading no card sits under — the shape `themeGroups` hands the same control.
+ * dropping a heading no card sits under — the shape `THEME_GROUPS` hands the same control.
  */
 const CARD_GROUPS: ReadonlyArray<CardGroup> = GROUP_LABELS.map(([category, label]) => ({
   label,

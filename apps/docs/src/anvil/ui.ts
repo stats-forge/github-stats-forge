@@ -30,7 +30,7 @@ import {
 } from './controls.ts';
 import { cardUrl, namesSample, sampleSource, serverSource } from './source.ts';
 import type { PreviewSource } from './source.ts';
-import { backdropFor, themeGroups } from './themes.ts';
+import { backdropFor, THEME_GROUPS } from './themes.ts';
 import type { Backdrop } from './themes.ts';
 
 /**
@@ -152,9 +152,7 @@ const toQuery = (state: State): Record<string, string> => {
     }
   }
 
-  for (const [name, value] of Object.entries(
-    queryOf(new URLSearchParams(state.extra.replace(/^\?/, ''))),
-  )) {
+  for (const [name, value] of Object.entries(queryOf(new URLSearchParams(state.extra)))) {
     if (name !== '') {
       query[name] = value;
     }
@@ -425,20 +423,19 @@ const mount = (root: HTMLElement): void => {
     status.dataset['state'] = shown.problem === undefined ? 'ok' : 'error';
   };
 
-  /** Swallows nothing: a thrown render is a bug in the page, not a rejected option. */
-  const schedule = (): void => {
+  /**
+   * Redraws now, or once typing has paused for `pause`: on an instance every redraw is a request
+   * against its token. Swallows nothing: a thrown render is a bug in the page, not a rejected option.
+   */
+  const schedule = (pause?: number): void => {
     writeFile();
+    // Never debounced: a half-typed theme names no ground, so nothing moves until one does.
     followBackdrop();
     globalThis.clearTimeout(pending);
-    void draw();
-  };
-
-  /** The same, once typing has stopped: on an instance every redraw is a request against its token. */
-  const scheduleTyping = (pause = TYPING_PAUSE): void => {
-    writeFile();
-    // Never debounced either: a half-typed theme names no ground, so nothing moves until one does.
-    followBackdrop();
-    globalThis.clearTimeout(pending);
+    if (pause === undefined) {
+      void draw();
+      return;
+    }
     pending = globalThis.setTimeout(() => {
       void draw();
     }, pause);
@@ -492,7 +489,9 @@ const mount = (root: HTMLElement): void => {
               option: name,
               values: choices ?? [],
               picked,
-              onToggle: schedule,
+              onToggle: () => {
+                schedule();
+              },
             }),
           ];
     }
@@ -507,7 +506,7 @@ const mount = (root: HTMLElement): void => {
         value: state.values[name] ?? '',
         onInput: (value) => {
           state.values[name] = value;
-          scheduleTyping(Object.hasOwn(state.card.identity, name) ? NAME_PAUSE : TYPING_PAUSE);
+          schedule(Object.hasOwn(state.card.identity, name) ? NAME_PAUSE : TYPING_PAUSE);
         },
       }),
     ];
@@ -519,7 +518,7 @@ const mount = (root: HTMLElement): void => {
       createSelect({
         label: 'Theme',
         option: 'theme',
-        values: themeGroups(),
+        values: THEME_GROUPS,
         value: state.theme,
         swatches: true,
         hint: 'Worn in both modes, unless dark mode has its own',
@@ -531,7 +530,7 @@ const mount = (root: HTMLElement): void => {
       createSelect({
         label: 'Dark mode',
         option: 'theme-dark',
-        values: themeGroups(),
+        values: THEME_GROUPS,
         value: state.themeDark,
         swatches: true,
         defaultLabel: 'as the theme',
@@ -574,7 +573,7 @@ const mount = (root: HTMLElement): void => {
     hint: 'A query string, for anything not above',
     onInput: (value) => {
       state.extra = value;
-      scheduleTyping();
+      schedule(TYPING_PAUSE);
     },
   });
   extraHost.replaceChildren(extra);
