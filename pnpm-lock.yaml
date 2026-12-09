@@ -373,8 +373,8 @@ importers:
         specifier: 7.0.3
         version: 7.0.3(graphql@17.1.0)
       '@octokit/graphql-schema':
-        specifier: 15.26.1
-        version: 15.26.1
+        specifier: 16.0.0
+        version: 16.0.0
       '@testing-library/dom':
         specifier: 10.4.2
         version: 10.4.2
@@ -1414,8 +1414,8 @@ packages:
       '@emnapi/core': ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3
       '@emnapi/runtime': ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3
 
-  '@octokit/graphql-schema@15.26.1':
-    resolution: {integrity: sha512-RFDC2MpRBd4AxSRvUeBIVeBU7ojN/SxDfALUd7iVYOSeEK3gZaqR2MGOysj4Zh2xj2RY5fQAUT+Oqq7hWTraMA==}
+  '@octokit/graphql-schema@16.0.0':
+    resolution: {integrity: sha512-PBlyNm5nXoz69XMBygjaotDtUQiv+ekLfDB4ixrpc+8KZ3zLyi8rlTmkx0EQhsTyYJZVKMBAu4+wxPssnvRRHQ==}
 
   '@oslojs/encoding@1.1.0':
     resolution: {integrity: sha512-70wQhgYmndg4GCPxPPxPGevRKqTIJ2Nh4OkiMWmDAVYsTQ+Ta7Sq+rPevXyXGdzr30/qZBnyOalCszoMxlyldQ==}
@@ -5474,7 +5474,7 @@ snapshots:
       '@tybys/wasm-util': 0.10.5
     optional: true
 
-  '@octokit/graphql-schema@15.26.1':
+  '@octokit/graphql-schema@16.0.0':
     dependencies:
       graphql: 17.1.0
       graphql-tag: 2.12.7(graphql@17.1.0)
