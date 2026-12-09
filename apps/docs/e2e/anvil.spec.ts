@@ -745,15 +745,15 @@ test('the file is named after the card and whoever it is for', async ({ page }) 
 });
 
 test('stands the card on the ground its own theme implies', async ({ page }) => {
-  await pick(page, 'theme', 'ember_light');
+  await setDropdown(page, 'theme', 'ember_light');
   await expect(previewFrame(page)).toHaveAttribute('data-backdrop', 'light');
 
-  await pick(page, 'theme', 'cobalt_dark');
+  await setDropdown(page, 'theme', 'cobalt_dark');
   await expect(previewFrame(page)).toHaveAttribute('data-backdrop', 'dark');
   // The control moves with it, so it never says one thing while the frame shows another.
   await expect(backdropBar(page)).toHaveJSProperty('value', 'dark');
 
-  await pick(page, 'theme', 'ember_light');
+  await setDropdown(page, 'theme', 'ember_light');
   await expect(previewFrame(page)).toHaveAttribute('data-backdrop', 'light');
   await expect(backdropBar(page)).toHaveJSProperty('value', 'light');
 });
