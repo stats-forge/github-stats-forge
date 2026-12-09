@@ -6,7 +6,7 @@ import type { ORG_CALENDAR_COUNTS } from '../../common/constants.ts';
 import { MS_PER_DAY, toSearchDate, utcToday } from '../../common/date.ts';
 import { CardError } from '../../common/error.ts';
 import { createGraphQLFetcher } from '../../common/http.ts';
-import { assertOrgLogin, fromOrgGraphQL } from '../../common/org.ts';
+import { assertOrgLogin, fromOrgGraphQL, issuesRefused } from '../../common/org.ts';
 import { retryer } from '../../common/retryer.ts';
 import { buildOrgCalendarDocument } from '../../graphql/buildOrgCalendarDocument.ts';
 import type { OrgCalendarQueryVariables } from '../../graphql/buildOrgCalendarDocument.ts';
@@ -92,13 +92,7 @@ const fetchOrgCalendar = async (
   }
 
   const searches = calendar.map((_, index) => data[weekKey(index)]);
-  // A token refused issues is answered with pull requests, so each week names what it matched.
-  const refused =
-    count.startsWith('issues') &&
-    searches.some(
-      (search) => (search?.issueCount ?? 0) > 0 && search?.nodes?.[0]?.__typename !== 'Issue',
-    );
-  if (refused) {
+  if (count.startsWith('issues') && issuesRefused(searches)) {
     throw CardError.because('org_calendar_issues_forbidden');
   }
 
