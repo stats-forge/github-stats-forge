@@ -7,12 +7,13 @@ import number from '@inquirer/number';
 import password from '@inquirer/password';
 import select, { Separator } from '@inquirer/select';
 import type { CardKind, CardOption } from '@stats-forge/github-stats-forge-catalog';
-import { findCard } from '@stats-forge/github-stats-forge-catalog';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import { askRequired, askSavePath, askToken, navigateOptions, pickCard } from '../src/prompts.ts';
 import type { Menu } from '../src/prompts.ts';
 import type { Answer } from '../src/query.ts';
+
+import { card } from './_fixtures.ts';
 
 // A bare `vi.fn()` per prompt, typed back through `vi.mocked` below: a typed one cannot stand in
 // for a generic prompt. `Separator` stays real, since the menu is built from it.
@@ -38,15 +39,6 @@ const inquirer = {
 afterEach(() => {
   vi.resetAllMocks();
 });
-
-/** @returns The catalog's card, which every spec here expects to exist. */
-const card = (id: string): CardKind => {
-  const found = findCard(id);
-  if (!found) {
-    throw new Error(`the catalog has a ${id} card`);
-  }
-  return found;
-};
 
 /** @returns The card's option, which every spec here expects to exist. */
 const option = (kind: CardKind, name: string): CardOption => {

@@ -1,43 +1,19 @@
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { writeFileSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import type { CardKind } from '@stats-forge/github-stats-forge-catalog';
-import { CARD_FILE_VERSION, findCard } from '@stats-forge/github-stats-forge-catalog';
+import { CARD_FILE_VERSION } from '@stats-forge/github-stats-forge-catalog';
 import { afterEach, describe, expect, it } from 'vitest';
 
 import { readSavedCard, savedCardExists, toAnswers, writeSavedCard } from '../src/saved-card.ts';
 
-const dirs: Array<string> = [];
+import { card, removeTempDirs, tempDir } from './_fixtures.ts';
 
-/** @returns A new temporary directory, removed after the test. */
-const dir = (): string => {
-  const made = mkdtempSync(join(tmpdir(), 'stats-forge-saved-'));
-  dirs.push(made);
-  return made;
-};
-
-afterEach(() => {
-  for (const made of dirs.splice(0)) {
-    rmSync(made, { recursive: true, force: true });
-  }
-});
-
-/**
- * @returns The card, which the catalog always has.
- */
-const card = (name: string): CardKind => {
-  const found = findCard(name);
-  if (!found) {
-    throw new Error(`the catalog lost ${name}`);
-  }
-  return found;
-};
+afterEach(removeTempDirs);
 
 describe(writeSavedCard, () => {
   it('writes the card and its options on the root, as a query string would carry them', async () => {
-    const file = join(dir(), 'card.json');
+    const file = join(tempDir(), 'card.json');
 
     await writeSavedCard(file, card('stats'), {
       username: 'anuraghazra',
@@ -53,7 +29,7 @@ describe(writeSavedCard, () => {
   });
 
   it('creates the folders the path names', async () => {
-    const file = join(dir(), 'cards', 'card.json');
+    const file = join(tempDir(), 'cards', 'card.json');
 
     await writeSavedCard(file, card('stats'), { username: 'anuraghazra' });
 
@@ -63,7 +39,7 @@ describe(writeSavedCard, () => {
 
 describe(readSavedCard, () => {
   it('reads back what was written', async () => {
-    const file = join(dir(), 'card.json');
+    const file = join(tempDir(), 'card.json');
     await writeSavedCard(file, card('top-langs'), {
       username: 'anuraghazra',
       layout: 'donut',
@@ -79,21 +55,21 @@ describe(readSavedCard, () => {
   });
 
   it('says so when the file is not JSON', async () => {
-    const file = join(dir(), 'broken.json');
+    const file = join(tempDir(), 'broken.json');
     writeFileSync(file, '{ not json');
 
     await expect(readSavedCard(file)).rejects.toThrow(/not readable as JSON/);
   });
 
   it('says so when the card is not one this version renders', async () => {
-    const file = join(dir(), 'unknown.json');
+    const file = join(tempDir(), 'unknown.json');
     writeFileSync(file, '{ "version": 1, "card": "sparklines" }');
 
     await expect(readSavedCard(file)).rejects.toThrow(/names no card/);
   });
 
   it('reads a file written by hand, without reading its envelope back as options', async () => {
-    const file = join(dir(), 'envelope.json');
+    const file = join(tempDir(), 'envelope.json');
     writeFileSync(file, '{ "version": 1, "card": "gist", "id": "abc123" }');
 
     const loaded = await readSavedCard(file);
@@ -102,7 +78,7 @@ describe(readSavedCard, () => {
   });
 
   it('reads a file that names no version, there having been no format before it', async () => {
-    const file = join(dir(), 'unversioned.json');
+    const file = join(tempDir(), 'unversioned.json');
     writeFileSync(file, '{ "card": "gist", "id": "abc123" }');
 
     await expect(readSavedCard(file)).resolves.toMatchObject({
@@ -117,14 +93,14 @@ describe(readSavedCard, () => {
     ['negative', '-3'],
     ['fractional', '0.5'],
   ])('refuses a version that is %s, rather than reading it as the first', async (_what, value) => {
-    const file = join(dir(), 'malformed.json');
+    const file = join(tempDir(), 'malformed.json');
     writeFileSync(file, `{ "version": ${value}, "card": "gist", "id": "abc123" }`);
 
     await expect(readSavedCard(file)).rejects.toThrow(/not a whole number from 1/);
   });
 
   it('refuses a file written by a newer build rather than guessing at it', async () => {
-    const file = join(dir(), 'newer.json');
+    const file = join(tempDir(), 'newer.json');
     writeFileSync(
       file,
       `{ "version": ${String(CARD_FILE_VERSION + 1)}, "card": "gist", "id": "x" }`,
@@ -134,7 +110,7 @@ describe(readSavedCard, () => {
   });
 
   it('drops an option that could not have come off a query string', async () => {
-    const file = join(dir(), 'odd.json');
+    const file = join(tempDir(), 'odd.json');
     writeFileSync(file, '{ "card": "stats", "username": "x", "hide": ["a"], "card_width": 400 }');
 
     await expect(readSavedCard(file)).resolves.toMatchObject({
@@ -145,7 +121,7 @@ describe(readSavedCard, () => {
 
 describe(savedCardExists, () => {
   it('knows whether there is anything to load', () => {
-    const file = join(dir(), 'card.json');
+    const file = join(tempDir(), 'card.json');
     expect(savedCardExists(file)).toBe(false);
     writeFileSync(file, '{}');
     expect(savedCardExists(file)).toBe(true);
