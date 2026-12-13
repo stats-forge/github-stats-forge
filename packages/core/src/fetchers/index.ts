@@ -17,7 +17,7 @@ export type { OrganizationData } from './organization/types.ts';
 export type { RepositoryData } from './repo/types.ts';
 export type { RepoUserStats, StatsData } from './stats/types.ts';
 export type { Lang, TopLangData } from './top-languages/types.ts';
-export type { WakaTimeData, WakaTimeLang } from './wakatime/types.ts';
+export type { WakaTimeData, WakaTimeDuration, WakaTimeLang } from './wakatime/types.ts';
 
 // every fetcher takes a config, so this entry carries it rather than sending a
 // consumer back to the package root for it.

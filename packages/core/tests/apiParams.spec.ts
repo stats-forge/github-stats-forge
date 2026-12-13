@@ -201,6 +201,19 @@ describe('api query schemas', () => {
     expect(result.content).toContain(`Incorrect ${param} input`);
   });
 
+  it('wakatime rejects a breakdown it does not draw', async () => {
+    const result = await endpoints.wakatime({
+      username: 'anuraghazra',
+      breakdown: 'languages,projects',
+    });
+
+    expect(result).toMatchObject({
+      status: 'error',
+      error: { code: 'invalid_param', param: 'breakdown' },
+    });
+    expect(result.content).toContain('Incorrect breakdown input');
+  });
+
   it.each(REPO_USER_SEARCHES)(
     'stats takes a scope when only %s is counted by search',
     async (show) => {

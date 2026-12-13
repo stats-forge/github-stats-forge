@@ -536,7 +536,10 @@ const wakatime = (): { data: WakaTimeData } => {
   );
   const seconds = languages.reduce((sum, [, languageSeconds]) => sum + languageSeconds, 0);
   const dailyAverage = Math.round(seconds / 7);
-  const inVsCode = Math.round((seconds * 0.7) / 60) * 60;
+  // whole minutes, as WakaTime counts them
+  const share = (part: number): number => Math.round((seconds * part) / 60) * 60;
+  const inVsCode = share(0.6);
+  const inNeovim = share(0.3);
 
   return {
     data: {
@@ -570,7 +573,8 @@ const wakatime = (): { data: WakaTimeData } => {
       ),
       editors: [
         duration('VS Code', inVsCode, seconds),
-        duration('Neovim', seconds - inVsCode, seconds),
+        duration('Neovim', inNeovim, seconds),
+        duration('Zed', seconds - inVsCode - inNeovim, seconds),
       ],
       categories: [duration('Coding', seconds, seconds)],
       operating_systems: [duration('Linux', seconds, seconds)],

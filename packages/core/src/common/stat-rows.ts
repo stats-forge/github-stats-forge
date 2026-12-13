@@ -1,6 +1,6 @@
 /**
  * @file The geometry and styles of a column of `createTextNode` stat rows, which the stats,
- * organization and organization activity cards share.
+ * organization and organization activity cards share; WakaTime's rows measure their labels by it.
  */
 
 import { CARD_STYLE, font, rule } from '@stats-forge/card-kit';

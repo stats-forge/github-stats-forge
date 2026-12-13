@@ -18,7 +18,7 @@ Grouped by what a card is about, as the sidebar and the anvil group them.
 | [Stats](cards/stats/)                   | `stats`         | Commits, PRs, issues, reviews, stars and a rank                |
 | [Top languages](cards/top-languages/)   | `topLangs`      | The languages you write most, by size or repository count      |
 | [Contributed to](cards/contributed-to/) | `contributedTo` | The repositories you contribute to, ranked, and in which years |
-| [WakaTime](cards/wakatime/)             | `wakatime`      | Coding time per language                                       |
+| [WakaTime](cards/wakatime/)             | `wakatime`      | Coding time per language, editor, system or category           |
 
 ### Repository or gist
 

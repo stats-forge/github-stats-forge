@@ -4,6 +4,15 @@ import { defineLocales } from '@stats-forge/card-kit';
 const wakatimeCardLocales = defineLocales({
   en: {
     title: 'WakaTime Stats',
+    editorsTitle: 'WakaTime Editors',
+    operatingSystemsTitle: 'WakaTime Operating Systems',
+    categoriesTitle: 'WakaTime Categories',
+    languagesSection: 'Languages',
+    editorsSection: 'Editors',
+    operatingSystemsSection: 'Operating systems',
+    categoriesSection: 'Categories',
+    /** A section's entries in the description, on a card drawing several. */
+    sectionDescription: '{section}: {list}.',
     last7Days: 'last 7 days',
     last30Days: 'last 30 days',
     last6Months: 'last 6 months',
@@ -14,6 +23,8 @@ const wakatimeCardLocales = defineLocales({
     totalWithAverage: '{total}, {average}.',
     totalAlone: '{total}.',
     noCodingActivity: 'No coding activity this week',
+    /** Breakdowns other than languages left empty, recorded or hidden, on a range with time spent. */
+    noEntries: 'Nothing to show for this range',
   },
   ar: {
     title: 'إحصائيات واكا تايم',

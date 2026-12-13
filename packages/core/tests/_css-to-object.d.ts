@@ -4,6 +4,9 @@
  * `nodenext`. Declare the minimal surface used in tests here.
  */
 declare module '@uppercod/css-to-object' {
-  export type CssObject = Record<string, Record<string, Record<string, string>>>;
-  export function cssToObject(css: string): CssObject;
+  /** A rule's declarations, or, under an at-rule's key, the rules it nests. */
+  export interface CssBlock {
+    [key: string]: string | CssBlock;
+  }
+  export function cssToObject(css: string): Record<string, CssBlock>;
 }
