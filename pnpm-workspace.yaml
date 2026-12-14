@@ -9,8 +9,6 @@ overrides:
   node-fetch: npm:node-fetch-native@^1.6.7
   # It asks for ^16 on behalf of a `validate` nothing here calls; the generator reads only its SDL.
   '@octokit/graphql-schema>graphql': ^17.0.0
-  # Its types-only cap lags Node's; webawesome's server rendering, the one user, never runs here.
-  '@lit-labs/ssr>@types/node:peer': '26'
   # svgo, under astro, still asks for 7; three advisories are fixed only in 8.1.0.
   # Drop it once svgo asks for 8.
   css-what: ^8.1.0
@@ -43,6 +41,12 @@ trustPolicy: no-downgrade
 # Fail on unmet peers and on a Node version outside `engines`, instead of warning
 strictPeerDependencies: true
 engineStrict: true
+
+# Its types-only cap lags Node's; webawesome's server rendering, the one user, never runs here.
+# Not the `:peer` override pnpm 12.29 prefers: Renovate cannot parse it until renovatebot/renovate#48740.
+peerDependencyRules:
+  allowedVersions:
+    '@lit-labs/ssr>@types/node': '26'
 
 # An update re-resolves only what it bumps, leaving older copies another range would share.
 autoDedupe: true
