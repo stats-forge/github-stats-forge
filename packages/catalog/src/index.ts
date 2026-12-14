@@ -341,14 +341,15 @@ const CARDS: ReadonlyArray<CardSpec> = [
   },
   {
     id: 'wakatime',
-    label: 'WakaTime — coding time per language',
+    label: 'WakaTime — coding time per language, editor, system or category',
     needsToken: false,
     required: [{ name: 'username', label: 'WakaTime username' }],
     options: [
       { name: 'layout', label: 'Layout', group: 'display' },
       { name: 'value_format', label: 'Show values as', group: 'display' },
-      { name: 'langs_count', label: 'Languages to show', group: 'data' },
-      { name: 'hide_langs', label: 'Languages to hide', group: 'data' },
+      { name: 'breakdown', label: 'Split the time by', group: 'data' },
+      { name: 'langs_count', label: 'How many to show', group: 'data' },
+      { name: 'hide_langs', label: 'Names to hide', group: 'data' },
       { name: 'hide_progress', label: 'Hide the progress bars', group: 'display' },
       ...TITLE_OPTIONS,
       DISABLE_ANIMATIONS_OPTION,

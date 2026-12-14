@@ -1,6 +1,7 @@
 import {
   booleanParam,
   commonParams,
+  enumListParam,
   enumParam,
   intParam,
   listParam,
@@ -23,6 +24,7 @@ const wakatimeQuery = z.object({
   card_width: intParam({ px: true }),
   hide_progress: booleanParam,
   layout: enumParam(renderWakatimeCard.OPTIONS.layout),
+  breakdown: enumListParam(renderWakatimeCard.OPTIONS.breakdown),
   langs_count: intParam(),
   hide_langs: listParam,
   wakatime_host: hostnameParam,

@@ -5,6 +5,7 @@
 
 import { screen } from '@testing-library/dom';
 import { cssToObject } from '@uppercod/css-to-object';
+import type { CssBlock } from '@uppercod/css-to-object';
 
 /**
  * Puts a card into the document.
@@ -20,15 +21,33 @@ const draw = (svg: string): SVGSVGElement => {
   return root;
 };
 
+/** @returns The block under `key`: a rule, or an at-rule's rules; `undefined` for a declaration. */
+const blockAt = (block: CssBlock | undefined, key: string): CssBlock | undefined => {
+  const value = block?.[key];
+  if (typeof value === 'string') {
+    return undefined;
+  }
+  return value;
+};
+
 /**
- * A declaration of the drawn card's light-mode rule for `selector`.
+ * A declaration of the drawn card's rule for `selector`, in light mode or in the dark block.
  *
  * @returns The value as written, or `undefined` when the rule does not declare it.
  */
-const cssValue = (selector: string, property: string): string | undefined =>
-  cssToObject(document.querySelector('style')?.textContent ?? '')[':host']?.[`${selector} `]?.[
-    property
-  ]?.trim();
+const cssValue = (
+  selector: string,
+  property: string,
+  scheme: 'light' | 'dark' = 'light',
+): string | undefined => {
+  const host = cssToObject(document.querySelector('style')?.textContent ?? '')[':host'];
+  const rules = scheme === 'dark' ? blockAt(host, '@media (prefers-color-scheme: dark) ') : host;
+  const value = blockAt(rules, `${selector} `)?.[property];
+  if (typeof value !== 'string') {
+    return undefined;
+  }
+  return value.trim();
+};
 
 /**
  * Where an element's own `translate(x, y)` puts it, which is how a card places a group.

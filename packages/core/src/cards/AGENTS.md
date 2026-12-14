@@ -67,6 +67,10 @@ After any card edit, redraw the previews (`pnpm docs:cards`) and diff the snapsh
   no `SourceGraphic` in it.
 - **A chart split by language keeps GitHub's language colors**; only a bar measuring one share,
   as on the WakaTime card's normal layout or the activity card's flow rows, burns in the heat.
+  A chart split by what has no colors of its own, as WakaTime's editors, systems and categories,
+  takes the heat's distinct stops by rank, fading as they repeat, through `.heat-fill-*` classes
+  the dark block recolors, each declaring its opacity so the dark block can reset it, over its
+  light paint as attributes, the fallback: a theme whose heat is one color still tells its ranks apart.
 - **A `quiet` theme drops the corner glow and halves the band**, for the original palettes.
 - **The title icon is `.title-icon`, not `.icon`**, which the stats card hides; it takes
   `iconColor`, the heat's middle stop unless set. **Each card's icon is distinct, from the one
