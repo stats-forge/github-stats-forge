@@ -2,307 +2,333 @@
 
 ## 0.19.0
 
-### Minor Changes
+### 💥 Breaking changes
 
-- [#523](https://github.com/stats-forge/github-stats-forge/pull/523) [`d1650bc`](https://github.com/stats-forge/github-stats-forge/commit/d1650bcf204e9cf72f2f1936edb5915c1e2b99d6) - fix!: refuse an owner in the pin card's `repo`, which drew repositories an `ALLOWLIST` never named
+- Refuse an owner in the pin card's `repo`, which drew repositories an `ALLOWLIST` never named ([#523](https://github.com/stats-forge/github-stats-forge/pull/523) by [@marcalexiei](https://github.com/marcalexiei))
 
   `repo` is the repository's name alone; the owner is `username`.
 
-- [#576](https://github.com/stats-forge/github-stats-forge/pull/576) [`35b726b`](https://github.com/stats-forge/github-stats-forge/commit/35b726b6a2cd73c9a3a8f29caf74978b15f32f01) - refactor!: drop THEME_PARAM_VALUES and isThemeName from ./themes
+- Drop THEME_PARAM_VALUES and isThemeName from ./themes ([#576](https://github.com/stats-forge/github-stats-forge/pull/576) by [@marcalexiei](https://github.com/marcalexiei))
 
   Import them from @stats-forge/card-kit instead.
 
-- [#518](https://github.com/stats-forge/github-stats-forge/pull/518) [`43ff2ff`](https://github.com/stats-forge/github-stats-forge/commit/43ff2ffe7b798b659d4a96e57e473ec2f52a288b) - feat: count only the repositories last pushed to in a range on the top languages card, with `pushed_from` and `pushed_to`
+### ✨ Features
 
-### Patch Changes
+- Count only the repositories last pushed to in a range on the top languages card, with `pushed_from` and `pushed_to` ([#518](https://github.com/stats-forge/github-stats-forge/pull/518) by [@marcalexiei](https://github.com/marcalexiei))
 
-- [#595](https://github.com/stats-forge/github-stats-forge/pull/595) [`047ae15`](https://github.com/stats-forge/github-stats-forge/commit/047ae15baf4a0acf2537b379e6ee5273aa03c33f) - build: update @stats-forge/card-kit to ^0.2.0
-
-- [#519](https://github.com/stats-forge/github-stats-forge/pull/519) [`0e280bb`](https://github.com/stats-forge/github-stats-forge/commit/0e280bb346ca6cd868823232f6e01f5474c63ec4) - feat: update language colors
+- Update language colors ([#519](https://github.com/stats-forge/github-stats-forge/pull/519) by [@stats-forge-helper](https://github.com/apps/stats-forge-helper))
 
   Regenerated from the [upstream linguist languages file](https://github.com/github/linguist/blob/master/lib/linguist/languages.yml).
 
-- [#517](https://github.com/stats-forge/github-stats-forge/pull/517) [`74e83eb`](https://github.com/stats-forge/github-stats-forge/commit/74e83eb4e731baf438e0af7d94b06d312f37dbaa) - feat: update language colors
+- Update language colors ([#517](https://github.com/stats-forge/github-stats-forge/pull/517) by [@stats-forge-helper](https://github.com/apps/stats-forge-helper))
 
   Regenerated from the [upstream linguist languages file](https://github.com/github/linguist/blob/master/lib/linguist/languages.yml).
 
-- [#529](https://github.com/stats-forge/github-stats-forge/pull/529) [`b5345cd`](https://github.com/stats-forge/github-stats-forge/commit/b5345cdeb41d62beb51f023813fc274e82184221) - fix: reject an organization activity `from` after today when no `to` is given, which drew a window ending before it started
+### 🐛 Fixes
 
-- [#528](https://github.com/stats-forge/github-stats-forge/pull/528) [`b6928e5`](https://github.com/stats-forge/github-stats-forge/commit/b6928e5277f88cca0b87c1ccfb470415935b56e0) - fix: leave `exclude_repo` and `EXCLUDE_REPO` repositories out of the stats card's `contributed_to_all_time`
+- Reject an organization activity `from` after today when no `to` is given, which drew a window ending before it started ([#529](https://github.com/stats-forge/github-stats-forge/pull/529) by [@marcalexiei](https://github.com/marcalexiei))
 
-- [#524](https://github.com/stats-forge/github-stats-forge/pull/524) [`ca5c0c0`](https://github.com/stats-forge/github-stats-forge/commit/ca5c0c0ae6844f662d7fdea5d3942daf8ea6481a) - fix: count the stats card's `contributions` within `from` and `to`, as its commits are, and name the range on the row
+- Leave `exclude_repo` and `EXCLUDE_REPO` repositories out of the stats card's `contributed_to_all_time` ([#528](https://github.com/stats-forge/github-stats-forge/pull/528) by [@marcalexiei](https://github.com/marcalexiei))
 
-- [#531](https://github.com/stats-forge/github-stats-forge/pull/531) [`c062a3b`](https://github.com/stats-forge/github-stats-forge/commit/c062a3b93352423a487f0e3684711aaf9340e642) - fix: draw the stats card under `include_all_commits` for an account GitHub's commit search will not look up, summing its yearly commit contributions instead
+- Count the stats card's `contributions` within `from` and `to`, as its commits are, and name the range on the row ([#524](https://github.com/stats-forge/github-stats-forge/pull/524) by [@marcalexiei](https://github.com/marcalexiei))
 
-- [#569](https://github.com/stats-forge/github-stats-forge/pull/569) [`84b55f7`](https://github.com/stats-forge/github-stats-forge/commit/84b55f71d721b847c863988d3bd61d3299f70adc) - refactor: let a failed search count propagate without logging it twice
+- Draw the stats card under `include_all_commits` for an account GitHub's commit search will not look up, summing its yearly commit contributions instead ([#531](https://github.com/stats-forge/github-stats-forge/pull/531) by [@marcalexiei](https://github.com/marcalexiei))
 
-- [#532](https://github.com/stats-forge/github-stats-forge/pull/532) [`1df054a`](https://github.com/stats-forge/github-stats-forge/commit/1df054a7692c0f5b3a5ef285e376246085aa7d5e) - fix: count the stats card's `reviews` within `from` and `to`, as its commits are, and name the range on the row
+- Count the stats card's `reviews` within `from` and `to`, as its commits are, and name the range on the row ([#532](https://github.com/stats-forge/github-stats-forge/pull/532) by [@marcalexiei](https://github.com/marcalexiei))
 
   A card with `from` or `to` ranks on the reviews of that range rather than of the last year, so its rank may move.
 
+### ♻️ Refactors
+
+- Let a failed search count propagate without logging it twice ([#569](https://github.com/stats-forge/github-stats-forge/pull/569) by [@marcalexiei](https://github.com/marcalexiei))
+
+### 🔨 Build
+
+- Update @stats-forge/card-kit to ^0.2.0 ([#595](https://github.com/stats-forge/github-stats-forge/pull/595) by [@marcalexiei](https://github.com/marcalexiei))
+
 ## 0.18.0
 
-### Minor Changes
+### 💥 Breaking changes
 
-- [#504](https://github.com/stats-forge/github-stats-forge/pull/504) [`a417c6b`](https://github.com/stats-forge/github-stats-forge/commit/a417c6be6cf98894992a43b7065667c56a0d9cb0) - fix!: fetch WakaTime stats only from the hosts `CardConfig.wakatimeHosts` lists, `wakatime.com` alone by default
+- Fetch WakaTime stats only from the hosts `CardConfig.wakatimeHosts` lists, `wakatime.com` alone by default ([#504](https://github.com/stats-forge/github-stats-forge/pull/504) by [@marcalexiei](https://github.com/marcalexiei))
 
   Pass `wakatimeHosts`, or set `WAKATIME_HOSTS` where `fromEnv` or the CLI reads it, to keep a self-hosted WakaTime.
 
-### Patch Changes
+### ✨ Features
 
-- [#508](https://github.com/stats-forge/github-stats-forge/pull/508) [`d1aac65`](https://github.com/stats-forge/github-stats-forge/commit/d1aac65db58998c0ba64b783e82996a67b137803) - build: update @stats-forge/card-kit to ^0.1.2
-
-- [#502](https://github.com/stats-forge/github-stats-forge/pull/502) [`3ee181f`](https://github.com/stats-forge/github-stats-forge/commit/3ee181f7126717fdeb492cf5e191b746937c219d) - fix: move to the next token when GitHub's REST API answers a rate limit
-
-- [#506](https://github.com/stats-forge/github-stats-forge/pull/506) [`00bef42`](https://github.com/stats-forge/github-stats-forge/commit/00bef42ab4c16413980f92c9e5be0511d9791a03) - fix: keep the type in the search links of the stats and repo cards, which an escaped `&` dropped
-
-- [#497](https://github.com/stats-forge/github-stats-forge/pull/497) [`fe3b010`](https://github.com/stats-forge/github-stats-forge/commit/fe3b0104dfc4ca9c179ef2e3f283a2bce35d2367) - feat: update language colors
+- Update language colors ([#497](https://github.com/stats-forge/github-stats-forge/pull/497) by [@stats-forge-helper](https://github.com/apps/stats-forge-helper))
 
   Regenerated from the [upstream linguist languages file](https://github.com/github/linguist/blob/master/lib/linguist/languages.yml).
 
-- [#504](https://github.com/stats-forge/github-stats-forge/pull/504) [`a417c6b`](https://github.com/stats-forge/github-stats-forge/commit/a417c6be6cf98894992a43b7065667c56a0d9cb0) - fix: follow no redirect from a WakaTime host
+### 🐛 Fixes
 
-- [#503](https://github.com/stats-forge/github-stats-forge/pull/503) [`8c498b3`](https://github.com/stats-forge/github-stats-forge/commit/8c498b3c97a1efbf576c2327529fe134e57b0372) - fix: draw no NaN on the top languages and WakaTime cards when every language's share is zero
+- Move to the next token when GitHub's REST API answers a rate limit ([#502](https://github.com/stats-forge/github-stats-forge/pull/502) by [@marcalexiei](https://github.com/marcalexiei))
+
+- Keep the type in the search links of the stats and repo cards, which an escaped `&` dropped ([#506](https://github.com/stats-forge/github-stats-forge/pull/506) by [@marcalexiei](https://github.com/marcalexiei))
+
+- Follow no redirect from a WakaTime host ([#504](https://github.com/stats-forge/github-stats-forge/pull/504) by [@marcalexiei](https://github.com/marcalexiei))
+
+- Draw no NaN on the top languages and WakaTime cards when every language's share is zero ([#503](https://github.com/stats-forge/github-stats-forge/pull/503) by [@marcalexiei](https://github.com/marcalexiei))
+
+### 🔨 Build
+
+- Update @stats-forge/card-kit to ^0.1.2 ([#508](https://github.com/stats-forge/github-stats-forge/pull/508) by [@marcalexiei](https://github.com/marcalexiei))
 
 ## 0.17.0
 
-### Minor Changes
+### 💥 Breaking changes
 
-- [#474](https://github.com/stats-forge/github-stats-forge/pull/474) [`b953d72`](https://github.com/stats-forge/github-stats-forge/commit/b953d72bea939831bf412d5162d0ce37edeedfb8) - fix!: draw the organization card for large organizations, which GitHub timed out on
+- Draw the organization card for large organizations, which GitHub timed out on ([#474](https://github.com/stats-forge/github-stats-forge/pull/474) by [@marcalexiei](https://github.com/marcalexiei))
 
   `fetchOrganization` counts releases and commits only under `include_releases` and `include_commits`, and returns `null` for them otherwise.
 
-- [#485](https://github.com/stats-forge/github-stats-forge/pull/485) [`d5a00b8`](https://github.com/stats-forge/github-stats-forge/commit/d5a00b8c4fb5ceebb1d15d948c688f8feea40ff9) - feat: count up to 1000 repositories on the top languages card, paging through 100 at a time
-
-- [#487](https://github.com/stats-forge/github-stats-forge/pull/487) [`997b5ac`](https://github.com/stats-forge/github-stats-forge/commit/997b5ac5c27488e62c464f31209180afbcbfecc6) - fix!: show a language's bytes on the top languages card with `value_format=bytes`, not its weighted size
+- Show a language's bytes on the top languages card with `value_format=bytes`, not its weighted size ([#487](https://github.com/stats-forge/github-stats-forge/pull/487) by [@marcalexiei](https://github.com/marcalexiei))
 
   A `Lang` carries its raw `bytes` beside the weighted `size`.
 
-### Patch Changes
+### ✨ Features
 
-- [#488](https://github.com/stats-forge/github-stats-forge/pull/488) [`fe259a4`](https://github.com/stats-forge/github-stats-forge/commit/fe259a4cbc8b7d066d2b4530238f98ee29bd24d3) - fix: draw the donut's ring when one language rounds to 100% of the top languages card
+- Count up to 1000 repositories on the top languages card, paging through 100 at a time ([#485](https://github.com/stats-forge/github-stats-forge/pull/485) by [@marcalexiei](https://github.com/marcalexiei))
 
-- [#489](https://github.com/stats-forge/github-stats-forge/pull/489) [`340eafb`](https://github.com/stats-forge/github-stats-forge/commit/340eafb9575b7a8eb6a7b7d95b420844c36c2733) - fix: treat `card_width=300` on the top languages card as asked for, like any other width
+### 🐛 Fixes
 
-- [#484](https://github.com/stats-forge/github-stats-forge/pull/484) [`c87e2b8`](https://github.com/stats-forge/github-stats-forge/commit/c87e2b85e7781fa631f1fafa536f7bc15528078a) - fix: count the most recently pushed repositories on the top languages card, not the oldest hundred
+- Draw the donut's ring when one language rounds to 100% of the top languages card ([#488](https://github.com/stats-forge/github-stats-forge/pull/488) by [@marcalexiei](https://github.com/marcalexiei))
+
+- Treat `card_width=300` on the top languages card as asked for, like any other width ([#489](https://github.com/stats-forge/github-stats-forge/pull/489) by [@marcalexiei](https://github.com/marcalexiei))
+
+- Count the most recently pushed repositories on the top languages card, not the oldest hundred ([#484](https://github.com/stats-forge/github-stats-forge/pull/484) by [@marcalexiei](https://github.com/marcalexiei))
 
 ## 0.16.0
 
-### Minor Changes
+### 💥 Breaking changes
 
-- [#457](https://github.com/stats-forge/github-stats-forge/pull/457) [`f1bc518`](https://github.com/stats-forge/github-stats-forge/commit/f1bc5185df571fe1c593c4f43be56d6ed1637878) - refactor!: draw the cards with `@stats-forge/card-kit`, which now holds the frame, themes and query-string boundary
+- Draw the cards with `@stats-forge/card-kit`, which now holds the frame, themes and query-string boundary ([#457](https://github.com/stats-forge/github-stats-forge/pull/457) by [@marcalexiei](https://github.com/marcalexiei))
 
   `CardError.fromGraphQL` is gone, and `CardError` and the themes are the kit's, re-exported unchanged.
 
-- [#450](https://github.com/stats-forge/github-stats-forge/pull/450) [`e877a1a`](https://github.com/stats-forge/github-stats-forge/commit/e877a1aa2958bd84b3822f12daa53d509d752730) - feat: add `CardConfig`'s `logger`, taking the diagnostics core wrote to `console`; the server logs them as JSON lines and the CLI on stderr
+### ✨ Features
 
-- [#454](https://github.com/stats-forge/github-stats-forge/pull/454) [`eb125eb`](https://github.com/stats-forge/github-stats-forge/commit/eb125ebf81f7d88d88aec17b638fd458f0f79da1) - feat: add `CardConfig`'s `githubApiUrl`, read from `GITHUB_API_URL`, to draw the cards from a GitHub Enterprise Server
+- Add `CardConfig`'s `logger`, taking the diagnostics core wrote to `console`; the server logs them as JSON lines and the CLI on stderr ([#450](https://github.com/stats-forge/github-stats-forge/pull/450) by [@marcalexiei](https://github.com/marcalexiei))
 
-- [#440](https://github.com/stats-forge/github-stats-forge/pull/440) [`7a32f88`](https://github.com/stats-forge/github-stats-forge/commit/7a32f882298b0dfd5af68bf7d8ccfea48fb89d06) - feat: lay the stats card's rows out in two columns with `layout=columns`
+- Add `CardConfig`'s `githubApiUrl`, read from `GITHUB_API_URL`, to draw the cards from a GitHub Enterprise Server ([#454](https://github.com/stats-forge/github-stats-forge/pull/454) by [@marcalexiei](https://github.com/marcalexiei))
 
-- [#441](https://github.com/stats-forge/github-stats-forge/pull/441) [`6317c5b`](https://github.com/stats-forge/github-stats-forge/commit/6317c5b342a470ceeceff9bd5b43561f097e5ba1) - feat: pick the WakaTime card's window with `range`, from the last 7 days to all time
+- Lay the stats card's rows out in two columns with `layout=columns` ([#440](https://github.com/stats-forge/github-stats-forge/pull/440) by [@marcalexiei](https://github.com/marcalexiei))
 
-### Patch Changes
+- Pick the WakaTime card's window with `range`, from the last 7 days to all time ([#441](https://github.com/stats-forge/github-stats-forge/pull/441) by [@marcalexiei](https://github.com/marcalexiei))
 
-- [#459](https://github.com/stats-forge/github-stats-forge/pull/459) [`9d3dce9`](https://github.com/stats-forge/github-stats-forge/commit/9d3dce962ce277f6a6b4d9102c36d26a55f0745a) - fix: rename the source export condition to `@github-stats-forge/source`, so another workspace's `@stats/source` no longer loads TypeScript from `node_modules`
+### 🐛 Fixes
+
+- Rename the source export condition to `@github-stats-forge/source`, so another workspace's `@stats/source` no longer loads TypeScript from `node_modules` ([#459](https://github.com/stats-forge/github-stats-forge/pull/459) by [@marcalexiei](https://github.com/marcalexiei))
 
 ## 0.15.0
 
-### Minor Changes
+### ✨ Features
 
-- [#404](https://github.com/stats-forge/github-stats-forge/pull/404) [`4cbfe57`](https://github.com/stats-forge/github-stats-forge/commit/4cbfe575879002c87abd3b030e583d6fdfa23740) - feat: accept `locale=ko`, the standard code for Korean, drawing the same text as `kr`
+- Accept `locale=ko`, the standard code for Korean, drawing the same text as `kr` ([#404](https://github.com/stats-forge/github-stats-forge/pull/404) by [@marcalexiei](https://github.com/marcalexiei))
 
-- [#408](https://github.com/stats-forge/github-stats-forge/pull/408) [`f715ce6`](https://github.com/stats-forge/github-stats-forge/commit/f715ce6759885dd9fa8d737d0c1ac3c9dc383b91) - feat: offer `locale` as a list of the available codes, so the CLI and the anvil let you pick one
+- Offer `locale` as a list of the available codes, so the CLI and the anvil let you pick one ([#408](https://github.com/stats-forge/github-stats-forge/pull/408) by [@marcalexiei](https://github.com/marcalexiei))
 
-- [#411](https://github.com/stats-forge/github-stats-forge/pull/411) [`a95c354`](https://github.com/stats-forge/github-stats-forge/commit/a95c35429afca317e35352f5ef9fca671a31872e) - feat: write a figure's decimals with the locale's separator, as `1,2k` for `locale=de`
+- Write a figure's decimals with the locale's separator, as `1,2k` for `locale=de` ([#411](https://github.com/stats-forge/github-stats-forge/pull/411) by [@marcalexiei](https://github.com/marcalexiei))
 
-- [#407](https://github.com/stats-forge/github-stats-forge/pull/407) [`21b9e5d`](https://github.com/stats-forge/github-stats-forge/commit/21b9e5d0fe1240c3c4d68445c7a6441c5320b66f) - feat: list Korean, Chinese, Nepali and Swedish under their standard codes `ko`, `zh-cn`, `ne` and `sv`; `kr`, `cn`, `np` and `se` still draw them, and `zh` and `uk` are accepted
+- List Korean, Chinese, Nepali and Swedish under their standard codes `ko`, `zh-cn`, `ne` and `sv`; `kr`, `cn`, `np` and `se` still draw them, and `zh` and `uk` are accepted ([#407](https://github.com/stats-forge/github-stats-forge/pull/407) by [@marcalexiei](https://github.com/marcalexiei))
 
-### Patch Changes
-
-- [#416](https://github.com/stats-forge/github-stats-forge/pull/416) [`5ba3ff1`](https://github.com/stats-forge/github-stats-forge/commit/5ba3ff124dd01062c7cc9c5da0e10864b7b3a40a) - refactor: build each card's count formatter once from its options
-
-- [#412](https://github.com/stats-forge/github-stats-forge/pull/412) [`dc85246`](https://github.com/stats-forge/github-stats-forge/commit/dc85246905fbf45eb29cbea47cb21b77593cc820) - refactor: drop the stats card's long-locale spacing, which the measured value column already overrode
-
-- [#417](https://github.com/stats-forge/github-stats-forge/pull/417) [`fe8ca32`](https://github.com/stats-forge/github-stats-forge/commit/fe8ca325e24f0bb048ef58d7d1d03499901c53ed) - refactor: build the top languages card's value formatter once from its options
-
-- [#410](https://github.com/stats-forge/github-stats-forge/pull/410) [`2cedfe9`](https://github.com/stats-forge/github-stats-forge/commit/2cedfe9d01f8ac3ef4d3ae0aaa146a4db9d68350) - refactor: type a card's `locale` as a listed code, refusing a translation under any other at compile time
-
-- [#414](https://github.com/stats-forge/github-stats-forge/pull/414) [`6f5c961`](https://github.com/stats-forge/github-stats-forge/commit/6f5c961b298ec38f45068ff96599f9999795c2f2) - refactor: group each card's translations by locale, refusing at compile time a key or placeholder English lacks
-
-- [#425](https://github.com/stats-forge/github-stats-forge/pull/425) [`b1fd694`](https://github.com/stats-forge/github-stats-forge/commit/b1fd6944f3b09368d73d2cecdec9c1ad934e9243) - fix: draw the percentile ring's `Top` from the stats card's translations, so a locale can translate it
-
-- [#415](https://github.com/stats-forge/github-stats-forge/pull/415) [`f9294f4`](https://github.com/stats-forge/github-stats-forge/commit/f9294f4d0b9d4cb6fa5308161519c135f354b4ef) - feat: update language colors
+- Update language colors ([#415](https://github.com/stats-forge/github-stats-forge/pull/415) by [@stats-forge-helper](https://github.com/apps/stats-forge-helper))
 
   Regenerated from the [upstream linguist languages file](https://github.com/github/linguist/blob/master/lib/linguist/languages.yml).
 
-- [#406](https://github.com/stats-forge/github-stats-forge/pull/406) [`32167b8`](https://github.com/stats-forge/github-stats-forge/commit/32167b8222e791af72a429828045ff05c2de4f39) - fix: title a rank-only stats card with its rank in every locale, falling back to English where the translation said "stats"
+### 🐛 Fixes
 
-- [#409](https://github.com/stats-forge/github-stats-forge/pull/409) [`7ab691c`](https://github.com/stats-forge/github-stats-forge/commit/7ab691cd7f579968a3c7b77fa8eb241e2acbbc90) - refactor: resolve a locale's case and alias in the api, so a card only reads a listed code
+- Draw the percentile ring's `Top` from the stats card's translations, so a locale can translate it ([#425](https://github.com/stats-forge/github-stats-forge/pull/425) by [@marcalexiei](https://github.com/marcalexiei))
 
-- [#419](https://github.com/stats-forge/github-stats-forge/pull/419) [`612b602`](https://github.com/stats-forge/github-stats-forge/commit/612b6029aabbc48fa74c9f808be5c0a531040568) - refactor: build the stats card's percent formatter once from its options
+- Title a rank-only stats card with its rank in every locale, falling back to English where the translation said "stats" ([#406](https://github.com/stats-forge/github-stats-forge/pull/406) by [@marcalexiei](https://github.com/marcalexiei))
 
-- [#418](https://github.com/stats-forge/github-stats-forge/pull/418) [`cbddc81`](https://github.com/stats-forge/github-stats-forge/commit/cbddc812b2f4e3bbf07b422fb344b57513ae4127) - refactor: build the WakaTime card's value formatter once from its options
+### ♻️ Refactors
+
+- Build each card's count formatter once from its options ([#416](https://github.com/stats-forge/github-stats-forge/pull/416) by [@marcalexiei](https://github.com/marcalexiei))
+
+- Drop the stats card's long-locale spacing, which the measured value column already overrode ([#412](https://github.com/stats-forge/github-stats-forge/pull/412) by [@marcalexiei](https://github.com/marcalexiei))
+
+- Build the top languages card's value formatter once from its options ([#417](https://github.com/stats-forge/github-stats-forge/pull/417) by [@marcalexiei](https://github.com/marcalexiei))
+
+- Type a card's `locale` as a listed code, refusing a translation under any other at compile time ([#410](https://github.com/stats-forge/github-stats-forge/pull/410) by [@marcalexiei](https://github.com/marcalexiei))
+
+- Group each card's translations by locale, refusing at compile time a key or placeholder English lacks ([#414](https://github.com/stats-forge/github-stats-forge/pull/414) by [@marcalexiei](https://github.com/marcalexiei))
+
+- Resolve a locale's case and alias in the api, so a card only reads a listed code ([#409](https://github.com/stats-forge/github-stats-forge/pull/409) by [@marcalexiei](https://github.com/marcalexiei))
+
+- Build the stats card's percent formatter once from its options ([#419](https://github.com/stats-forge/github-stats-forge/pull/419) by [@marcalexiei](https://github.com/marcalexiei))
+
+- Build the WakaTime card's value formatter once from its options ([#418](https://github.com/stats-forge/github-stats-forge/pull/418) by [@marcalexiei](https://github.com/marcalexiei))
 
 ## 0.14.0
 
-### Minor Changes
+### 💥 Breaking changes
 
-- [#401](https://github.com/stats-forge/github-stats-forge/pull/401) [`1fb82fa`](https://github.com/stats-forge/github-stats-forge/commit/1fb82faad5e9eb1a0214b055b5d5e2e50df71334) - feat!: give `ApiError` a `reason` and a printable `text`, and let a host word its own advice through `CardConfig.hints`
+- Give `ApiError` a `reason` and a printable `text`, and let a host word its own advice through `CardConfig.hints` ([#401](https://github.com/stats-forge/github-stats-forge/pull/401) by [@marcalexiei](https://github.com/marcalexiei))
 
   The second lines of `tokens_missing`, `tokens_rejected` and `rate_limited` no longer assume the hosted server; pass `hints` to give your own.
 
-### Patch Changes
+### 🐛 Fixes
 
-- [#401](https://github.com/stats-forge/github-stats-forge/pull/401) [`1fb82fa`](https://github.com/stats-forge/github-stats-forge/commit/1fb82faad5e9eb1a0214b055b5d5e2e50df71334) - fix: offer no issue link on the error card for a missing or rejected GitHub token, which is the host's to fix
+- Offer no issue link on the error card for a missing or rejected GitHub token, which is the host's to fix ([#401](https://github.com/stats-forge/github-stats-forge/pull/401) by [@marcalexiei](https://github.com/marcalexiei))
 
-- [#402](https://github.com/stats-forge/github-stats-forge/pull/402) [`9a9519f`](https://github.com/stats-forge/github-stats-forge/commit/9a9519f00ddde15fe216d7b8cdd98ec84cc7d78d) - fix: draw the organization card when the token may not read its members, rather than reporting the organization not found
+- Draw the organization card when the token may not read its members, rather than reporting the organization not found ([#402](https://github.com/stats-forge/github-stats-forge/pull/402) by [@marcalexiei](https://github.com/marcalexiei))
 
-- [#401](https://github.com/stats-forge/github-stats-forge/pull/401) [`1fb82fa`](https://github.com/stats-forge/github-stats-forge/commit/1fb82faad5e9eb1a0214b055b5d5e2e50df71334) - refactor: have each failure say whether it is retryable, rather than reading it off its code
+### ♻️ Refactors
+
+- Have each failure say whether it is retryable, rather than reading it off its code ([#401](https://github.com/stats-forge/github-stats-forge/pull/401) by [@marcalexiei](https://github.com/marcalexiei))
 
 ## 0.13.3
 
-### Patch Changes
+### 🐛 Fixes
 
-- [#393](https://github.com/stats-forge/github-stats-forge/pull/393) [`a3440c2`](https://github.com/stats-forge/github-stats-forge/commit/a3440c29174da179fe3b06925799a516da56e51e) - fix: accept a GitHub login with a leading, trailing or doubled hyphen, as older accounts have
+- Accept a GitHub login with a leading, trailing or doubled hyphen, as older accounts have ([#393](https://github.com/stats-forge/github-stats-forge/pull/393) by [@marcalexiei](https://github.com/marcalexiei))
 
-- [#392](https://github.com/stats-forge/github-stats-forge/pull/392) [`dd48220`](https://github.com/stats-forge/github-stats-forge/commit/dd48220bf41ef671040df8c641766cb450294332) - fix: write each top-languages slice's share as `data-size`, a valid attribute, rather than `size`
+- Write each top-languages slice's share as `data-size`, a valid attribute, rather than `size` ([#392](https://github.com/stats-forge/github-stats-forge/pull/392) by [@marcalexiei](https://github.com/marcalexiei))
 
 ## 0.13.2
 
-### Patch Changes
+### 🐛 Fixes
 
-- [#390](https://github.com/stats-forge/github-stats-forge/pull/390) [`efe1c3c`](https://github.com/stats-forge/github-stats-forge/commit/efe1c3c1d1aa8ebc5c34368698bb96e37c1b5d4b) - fix: keep the stats card's rank ring and the bars' glowing tips sharp in Safari on a retina screen, over a fainter glow
+- Keep the stats card's rank ring and the bars' glowing tips sharp in Safari on a retina screen, over a fainter glow ([#390](https://github.com/stats-forge/github-stats-forge/pull/390) by [@marcalexiei](https://github.com/marcalexiei))
 
 ## 0.13.1
 
-### Patch Changes
+### 🐛 Fixes
 
-- [#386](https://github.com/stats-forge/github-stats-forge/pull/386) [`05d0264`](https://github.com/stats-forge/github-stats-forge/commit/05d02642503c20ed3d1e295309810fa2d5e7aad7) - fix: calm the cards, with a fainter corner glow and title band and a tighter glow on the rank ring
+- Calm the cards, with a fainter corner glow and title band and a tighter glow on the rank ring ([#386](https://github.com/stats-forge/github-stats-forge/pull/386) by [@marcalexiei](https://github.com/marcalexiei))
 
-- [#385](https://github.com/stats-forge/github-stats-forge/pull/385) [`e9937c6`](https://github.com/stats-forge/github-stats-forge/commit/e9937c6f793c004c583183ac6d7775b31641a699) - fix: keep a card's title, rank and totals sharp in Safari on a retina screen, drawing them in one color
+- Keep a card's title, rank and totals sharp in Safari on a retina screen, drawing them in one color ([#385](https://github.com/stats-forge/github-stats-forge/pull/385) by [@marcalexiei](https://github.com/marcalexiei))
 
 ## 0.13.0
 
-### Minor Changes
+### 💥 Breaking changes
 
-- [#364](https://github.com/stats-forge/github-stats-forge/pull/364) [`cf8d0fc`](https://github.com/stats-forge/github-stats-forge/commit/cf8d0fc91b38bc87e3e1d78598b7be07b119dd18) - feat!: give every card the forge look: a heat-gradient title and trail, a corner glow and a 14px radius
+- Give every card the forge look: a heat-gradient title and trail, a corner glow and a 14px radius ([#364](https://github.com/stats-forge/github-stats-forge/pull/364) by [@marcalexiei](https://github.com/marcalexiei))
 
   The themes are replaced by `ember`, `cobalt`, `verdigris`, `magma` and `brass`, each `_light` and `_dark`, plus `transparent`.
 
-- [#372](https://github.com/stats-forge/github-stats-forge/pull/372) [`4483168`](https://github.com/stats-forge/github-stats-forge/commit/4483168f9d1c4b22794e53f975ef0bbb1fbd1146) - feat: draw the organization activity card's pull requests and issues as one row each, over a bar comparing what was done with what was opened
-
-- [#373](https://github.com/stats-forge/github-stats-forge/pull/373) [`073f306`](https://github.com/stats-forge/github-stats-forge/commit/073f306a273a0520c0c5e7667ea083240531294e) - feat: add the organization calendar card, an organization's weeks as a row of heat, at `/api/org-calendar`
-
-- [#370](https://github.com/stats-forge/github-stats-forge/pull/370) [`83e9051`](https://github.com/stats-forge/github-stats-forge/commit/83e9051a52b44aed5f839898d834daa6750efb4b) - feat: bring back seven of the original palettes as quiet themes, with no corner glow and a fainter band
-
-  `default` returns as `classic`, and `solarized-light` and `solarized-dark` as `solarized_light` and `solarized_dark`; the other four keep their names.
-
-- [#367](https://github.com/stats-forge/github-stats-forge/pull/367) [`bf43ee1`](https://github.com/stats-forge/github-stats-forge/commit/bf43ee145a9f49ad09f07cf60be901ac4bed4d38) - feat: narrow every card's side padding to 18px, and keep 12px above a card whose title is hidden
-
-- [#366](https://github.com/stats-forge/github-stats-forge/pull/366) [`8505a70`](https://github.com/stats-forge/github-stats-forge/commit/8505a7032c39c7ddc9a4c693ae077b0a80c45229) - feat!: take one theme, or a `light,dark` pair, as the only color option
+- Take one theme, or a `light,dark` pair, as the only color option ([#366](https://github.com/stats-forge/github-stats-forge/pull/366) by [@marcalexiei](https://github.com/marcalexiei))
 
   The color params and `theme_light`/`theme_dark` are gone: a pair such as `theme=ember_light,ember_dark`, the default, follows the viewer's color scheme. Adds `github_light`, `github_dark` and `github_dark_dimmed`.
 
-- [#367](https://github.com/stats-forge/github-stats-forge/pull/367) [`bf43ee1`](https://github.com/stats-forge/github-stats-forge/commit/bf43ee145a9f49ad09f07cf60be901ac4bed4d38) - feat: draw a heat band behind every title, and keep the same air above the title as below the last row
+### ✨ Features
 
-- [#370](https://github.com/stats-forge/github-stats-forge/pull/370) [`83e9051`](https://github.com/stats-forge/github-stats-forge/commit/83e9051a52b44aed5f839898d834daa6750efb4b) - feat: lead the WakaTime card with the range's total time and daily average, and draw its bar tracks in the theme's track color
+- Draw the organization activity card's pull requests and issues as one row each, over a bar comparing what was done with what was opened ([#372](https://github.com/stats-forge/github-stats-forge/pull/372) by [@marcalexiei](https://github.com/marcalexiei))
 
-### Patch Changes
+- Add the organization calendar card, an organization's weeks as a row of heat, at `/api/org-calendar` ([#373](https://github.com/stats-forge/github-stats-forge/pull/373) by [@marcalexiei](https://github.com/marcalexiei))
 
-- [#376](https://github.com/stats-forge/github-stats-forge/pull/376) [`6ca61f0`](https://github.com/stats-forge/github-stats-forge/commit/6ca61f02a547aa61ce0dc0b2896a5abf1ab65db7) - fix: leave the "file an issue" line off a card for a user, organization, repository or gist that does not exist
+- Bring back seven of the original palettes as quiet themes, with no corner glow and a fainter band ([#370](https://github.com/stats-forge/github-stats-forge/pull/370) by [@marcalexiei](https://github.com/marcalexiei))
 
-- [#367](https://github.com/stats-forge/github-stats-forge/pull/367) [`bf43ee1`](https://github.com/stats-forge/github-stats-forge/commit/bf43ee145a9f49ad09f07cf60be901ac4bed4d38) - fix: centre the stats card's rank ring on its rows
+  `default` returns as `classic`, and `solarized-light` and `solarized-dark` as `solarized_light` and `solarized_dark`; the other four keep their names.
 
-- [#378](https://github.com/stats-forge/github-stats-forge/pull/378) [`202c1c9`](https://github.com/stats-forge/github-stats-forge/commit/202c1c9f55ed0ebe1c1248fa21487212adb10b00) - fix: draw an upstream error card, not a crash, when GitHub answers a GraphQL request with something other than JSON
+- Narrow every card's side padding to 18px, and keep 12px above a card whose title is hidden ([#367](https://github.com/stats-forge/github-stats-forge/pull/367) by [@marcalexiei](https://github.com/marcalexiei))
+
+- Draw a heat band behind every title, and keep the same air above the title as below the last row ([#367](https://github.com/stats-forge/github-stats-forge/pull/367) by [@marcalexiei](https://github.com/marcalexiei))
+
+- Lead the WakaTime card with the range's total time and daily average, and draw its bar tracks in the theme's track color ([#370](https://github.com/stats-forge/github-stats-forge/pull/370) by [@marcalexiei](https://github.com/marcalexiei))
+
+### 🐛 Fixes
+
+- Leave the "file an issue" line off a card for a user, organization, repository or gist that does not exist ([#376](https://github.com/stats-forge/github-stats-forge/pull/376) by [@marcalexiei](https://github.com/marcalexiei))
+
+- Centre the stats card's rank ring on its rows ([#367](https://github.com/stats-forge/github-stats-forge/pull/367) by [@marcalexiei](https://github.com/marcalexiei))
+
+- Draw an upstream error card, not a crash, when GitHub answers a GraphQL request with something other than JSON ([#378](https://github.com/stats-forge/github-stats-forge/pull/378) by [@marcalexiei](https://github.com/marcalexiei))
 
 ## 0.12.0
 
-### Minor Changes
+### 💥 Breaking changes
 
-- [#354](https://github.com/stats-forge/github-stats-forge/pull/354) [`5800e80`](https://github.com/stats-forge/github-stats-forge/commit/5800e800cf67c2581c0714ae78e482fe1dbf5eb3) - feat: accept `1`/`0` and `on`/`off` for boolean params, beside `true`/`false`
-
-- [#340](https://github.com/stats-forge/github-stats-forge/pull/340) [`2b679cd`](https://github.com/stats-forge/github-stats-forge/commit/2b679cda913442276971a6d6e95171e3b6261602) - feat: add `CardConfig`'s `requestTimeoutMs`, failing a request still waiting after that many milliseconds
-
-- [#351](https://github.com/stats-forge/github-stats-forge/pull/351) [`a9e2d2c`](https://github.com/stats-forge/github-stats-forge/commit/a9e2d2cf2e2b2c50e854c767c5d88f0f6ca8d449) - refactor!: ask the fetchers for search counts with one `searches` list
+- Ask the fetchers for search counts with one `searches` list ([#351](https://github.com/stats-forge/github-stats-forge/pull/351) by [@marcalexiei](https://github.com/marcalexiei))
   `fetchStats`, `fetchRepo` and `fetchRepoUserStats` take `searches: ['prs_opened', …]` in place of the five `include_prs_*`/`include_issues_*` flags; `ownerAffiliations` takes `RepositoryAffiliation` values only.
 
-### Patch Changes
+### ✨ Features
 
-- [#348](https://github.com/stats-forge/github-stats-forge/pull/348) [`15b4c78`](https://github.com/stats-forge/github-stats-forge/commit/15b4c7871a5853e8555e05104c77b56d94a9f7c5) - refactor: write a card's dark color scheme as only the declarations that differ from its light one
+- Accept `1`/`0` and `on`/`off` for boolean params, beside `true`/`false` ([#354](https://github.com/stats-forge/github-stats-forge/pull/354) by [@marcalexiei](https://github.com/marcalexiei))
 
-- [#346](https://github.com/stats-forge/github-stats-forge/pull/346) [`83ad9d9`](https://github.com/stats-forge/github-stats-forge/commit/83ad9d93bdc3f9384480b48e3a437c8494af924d) - fix: refuse a gradient in any color but the background as `invalid_param`, rather than failing the whole request
+- Add `CardConfig`'s `requestTimeoutMs`, failing a request still waiting after that many milliseconds ([#340](https://github.com/stats-forge/github-stats-forge/pull/340) by [@marcalexiei](https://github.com/marcalexiei))
 
-- [#334](https://github.com/stats-forge/github-stats-forge/pull/334) [`c04009c`](https://github.com/stats-forge/github-stats-forge/commit/c04009cbc7bb3baa8ea3d20e390e42cb75e4e219) - feat: update emoji map
+- Update emoji map ([#334](https://github.com/stats-forge/github-stats-forge/pull/334) by [@stats-forge-helper](https://github.com/apps/stats-forge-helper))
 
   Regenerated from the [GitHub shortcode preset in emojibase](https://github.com/milesj/emojibase/blob/master/packages/data/en/shortcodes/github.raw.json).
 
-- [#355](https://github.com/stats-forge/github-stats-forge/pull/355) [`4fd23e9`](https://github.com/stats-forge/github-stats-forge/commit/4fd23e960a081974c268d4c558044c40a5a78bb4) - feat: export `readBoolean` from `./api`, reading one boolean value as a card does
+- Export `readBoolean` from `./api`, reading one boolean value as a card does ([#355](https://github.com/stats-forge/github-stats-forge/pull/355) by [@marcalexiei](https://github.com/marcalexiei))
 
-- [#349](https://github.com/stats-forge/github-stats-forge/pull/349) [`7be6561`](https://github.com/stats-forge/github-stats-forge/commit/7be65615da0d7aecc673a0aca286663597becdbe) - refactor: hand each card's renderer the parsed params whole
+### 🐛 Fixes
 
-- [#356](https://github.com/stats-forge/github-stats-forge/pull/356) [`29b5df9`](https://github.com/stats-forge/github-stats-forge/commit/29b5df94e4ede7cf99748cc94df1b4515bded9d3) - refactor: check `scope` against the fetcher's own search list
+- Refuse a gradient in any color but the background as `invalid_param`, rather than failing the whole request ([#346](https://github.com/stats-forge/github-stats-forge/pull/346) by [@marcalexiei](https://github.com/marcalexiei))
+
+### ♻️ Refactors
+
+- Write a card's dark color scheme as only the declarations that differ from its light one ([#348](https://github.com/stats-forge/github-stats-forge/pull/348) by [@marcalexiei](https://github.com/marcalexiei))
+
+- Hand each card's renderer the parsed params whole ([#349](https://github.com/stats-forge/github-stats-forge/pull/349) by [@marcalexiei](https://github.com/marcalexiei))
+
+- Check `scope` against the fetcher's own search list ([#356](https://github.com/stats-forge/github-stats-forge/pull/356) by [@marcalexiei](https://github.com/marcalexiei))
 
 ## 0.11.1
 
-### Patch Changes
+### 🐛 Fixes
 
-- [#311](https://github.com/stats-forge/github-stats-forge/pull/311) [`04216e9`](https://github.com/stats-forge/github-stats-forge/commit/04216e9f12ea5eb2f40b6970bd542f0851b58f06) - fix: draw every row, bar and rank ring where CSS animations do not run
+- Draw every row, bar and rank ring where CSS animations do not run ([#311](https://github.com/stats-forge/github-stats-forge/pull/311) by [@marcalexiei](https://github.com/marcalexiei))
 
-- [#312](https://github.com/stats-forge/github-stats-forge/pull/312) [`b89961a`](https://github.com/stats-forge/github-stats-forge/commit/b89961a1e0d0f81d860106b44184790c19501f76) - fix: follow the background for a progress bar's empty track, so a dark card no longer gets a light one
+- Follow the background for a progress bar's empty track, so a dark card no longer gets a light one ([#312](https://github.com/stats-forge/github-stats-forge/pull/312) by [@marcalexiei](https://github.com/marcalexiei))
 
 ## 0.11.0
 
-### Minor Changes
+### ✨ Features
 
-- [#295](https://github.com/stats-forge/github-stats-forge/pull/295) [`20ec447`](https://github.com/stats-forge/github-stats-forge/commit/20ec447ab6537555b853d48cd9ddb041d45d7dbf) - feat: add `notebooks=code` to the top-languages card, counting notebooks' code cells as their kernel's language
+- Add `notebooks=code` to the top-languages card, counting notebooks' code cells as their kernel's language ([#295](https://github.com/stats-forge/github-stats-forge/pull/295) by [@marcalexiei](https://github.com/marcalexiei))
 
 ## 0.10.0
 
-### Minor Changes
+### 💥 Breaking changes
 
-- [#270](https://github.com/stats-forge/github-stats-forge/pull/270) [`2e48bfd`](https://github.com/stats-forge/github-stats-forge/commit/2e48bfd7d8056c7e6f9440c8e9c3e9f87ad5676e) - refactor!: throw every failure by name, through `CardError.because`
+- Throw every failure by name, through `CardError.because` ([#270](https://github.com/stats-forge/github-stats-forge/pull/270) by [@marcalexiei](https://github.com/marcalexiei))
 
   `CardError.forbidden`, `notAllowed`, `invalidParam` and `missingParam` are gone; call `CardError.because(reason, data)`.
   A missing repository now always says "Repository not found".
 
-- [#292](https://github.com/stats-forge/github-stats-forge/pull/292) [`002e2bc`](https://github.com/stats-forge/github-stats-forge/commit/002e2bce4e4b8fff8a2f62a6d327e45e1de620a5) - feat: draw a repository's topics on the pin card with `show=topics`
+### ✨ Features
+
+- Draw a repository's topics on the pin card with `show=topics` ([#292](https://github.com/stats-forge/github-stats-forge/pull/292) by [@marcalexiei](https://github.com/marcalexiei))
 
   `fetchRepo` takes `include_topics` and returns them as `topics`.
 
-- [#293](https://github.com/stats-forge/github-stats-forge/pull/293) [`de87c16`](https://github.com/stats-forge/github-stats-forge/commit/de87c16f5b83d1aabd1c435392bf59481548a0df) - feat: fold the languages `langs_count` cuts into an Other row on the top-languages card
+- Fold the languages `langs_count` cuts into an Other row on the top-languages card ([#293](https://github.com/stats-forge/github-stats-forge/pull/293) by [@marcalexiei](https://github.com/marcalexiei))
 
   Shares stay a share of every language. `trimTopLanguages` now takes the Other row's name.
 
-### Patch Changes
+### 🐛 Fixes
 
-- [#280](https://github.com/stats-forge/github-stats-forge/pull/280) [`27d572d`](https://github.com/stats-forge/github-stats-forge/commit/27d572df10b7a92ddc05ebd653cf6e9ca4ca9e2f) - fix: widen the compact top-languages card to fit its longest label
+- Widen the compact top-languages card to fit its longest label ([#280](https://github.com/stats-forge/github-stats-forge/pull/280) by [@marcalexiei](https://github.com/marcalexiei))
 
   A name such as "Jupyter Notebook" no longer runs past the card's edge.
 
-- [#260](https://github.com/stats-forge/github-stats-forge/pull/260) [`6de4809`](https://github.com/stats-forge/github-stats-forge/commit/6de4809d0ff10b8db279b228327fca606abf9664) - fix: point the error card's report line at https://tinyurl.com/github-stats-forge-bug
+- Point the error card's report line at https://tinyurl.com/github-stats-forge-bug ([#260](https://github.com/stats-forge/github-stats-forge/pull/260) by [@marcalexiei](https://github.com/marcalexiei))
 
-- [#284](https://github.com/stats-forge/github-stats-forge/pull/284) [`52a093b`](https://github.com/stats-forge/github-stats-forge/commit/52a093b7e05f926593b432d8c671f974c235f160) - fix: shrink a card title too long for its card instead of cropping it
+- Shrink a card title too long for its card instead of cropping it ([#284](https://github.com/stats-forge/github-stats-forge/pull/284) by [@marcalexiei](https://github.com/marcalexiei))
 
-- [#283](https://github.com/stats-forge/github-stats-forge/pull/283) [`c4f3f00`](https://github.com/stats-forge/github-stats-forge/commit/c4f3f007cc1e30e770828f4af7cca462baf8d482) - fix: widen the top-languages pie and vertical donut to fit their longest label
+- Widen the top-languages pie and vertical donut to fit their longest label ([#283](https://github.com/stats-forge/github-stats-forge/pull/283) by [@marcalexiei](https://github.com/marcalexiei))
 
   Both now centre on the card's width, so a `card_width` wider than 300 moves the chart to the middle.
 
-- [#269](https://github.com/stats-forge/github-stats-forge/pull/269) [`8a23daf`](https://github.com/stats-forge/github-stats-forge/commit/8a23daf3e805b1ed0c456267db262aa4bd918f01) - fix: report every token GitHub rejected as `no_tokens`, not a rate limit
+- Report every token GitHub rejected as `no_tokens`, not a rate limit ([#269](https://github.com/stats-forge/github-stats-forge/pull/269) by [@marcalexiei](https://github.com/marcalexiei))
 
   An expired or revoked token now asks to be replaced instead of to be waited out.
 
-- [#294](https://github.com/stats-forge/github-stats-forge/pull/294) [`73db019`](https://github.com/stats-forge/github-stats-forge/commit/73db01923b9ded6c13fd422d5ff13c77dede1e21) - fix: count 0 for a search GitHub will not run for the user, instead of failing the stats card
+- Count 0 for a search GitHub will not run for the user, instead of failing the stats card ([#294](https://github.com/stats-forge/github-stats-forge/pull/294) by [@marcalexiei](https://github.com/marcalexiei))
 
-- [#285](https://github.com/stats-forge/github-stats-forge/pull/285) [`941efec`](https://github.com/stats-forge/github-stats-forge/commit/941efec1e355dd95fe27fca99f8a6443cf65d736) - fix: keep long language names in the compact WakaTime card from running into each other
+- Keep long language names in the compact WakaTime card from running into each other ([#285](https://github.com/stats-forge/github-stats-forge/pull/285) by [@marcalexiei](https://github.com/marcalexiei))
 
   A compact `card_width` too narrow for the labels is widened to fit them, and the card no longer rewrites the percentages of the data it is given.
 
 ## 0.9.0
 
-### Minor Changes
+### 💥 Breaking changes
 
-- [#240](https://github.com/stats-forge/github-stats-forge/pull/240) [`9510a7e`](https://github.com/stats-forge/github-stats-forge/commit/9510a7eaeb1729f854d30721134c8a3f49d4472d) - feat!: stricter, more consistent card params
+- Stricter, more consistent card params ([#240](https://github.com/stats-forge/github-stats-forge/pull/240) by [@marcalexiei](https://github.com/marcalexiei))
 
   - A malformed or unknown value is an `invalid_param` instead of being ignored: booleans,
     `number_format`, theme names, whole numbers, and `show`, `hide` and `role` entries.
@@ -341,84 +367,92 @@
 
 ## 0.8.5
 
-### Patch Changes
+### 🐛 Fixes
 
-- [#222](https://github.com/stats-forge/github-stats-forge/pull/222) [`734c926`](https://github.com/stats-forge/github-stats-forge/commit/734c926ae292b285e62bf5f372e2243c82957428) - fix: keep the repo card's `show` stats clear of their values
+- Keep the repo card's `show` stats clear of their values ([#222](https://github.com/stats-forge/github-stats-forge/pull/222) by [@marcalexiei](https://github.com/marcalexiei))
 
   Each column now places its values after its widest label, so a long label no longer runs into its
   number. A card drawing two columns defaults to the 500px width step instead of 430px.
 
 ## 0.8.4
 
-### Patch Changes
+### 🐛 Fixes
 
-- [#210](https://github.com/stats-forge/github-stats-forge/pull/210) [`e6c0c83`](https://github.com/stats-forge/github-stats-forge/commit/e6c0c831827453db3dac57e7d3008edb772eb203) - build: regenerate the GraphQL documents with graphql 17
-
-  Input objects in the query text gain inner spaces; what GitHub is asked is unchanged.
-
-- [#219](https://github.com/stats-forge/github-stats-forge/pull/219) [`9700951`](https://github.com/stats-forge/github-stats-forge/commit/97009515dbb147ad55c435b2525b599162815717) - fix: keep the top-languages donut inside the card and centred on its list
+- Keep the top-languages donut inside the card and centred on its list ([#219](https://github.com/stats-forge/github-stats-forge/pull/219) by [@marcalexiei](https://github.com/marcalexiei))
 
   The ring no longer grows with `card_width`, and the card's height now fits whichever of the ring and the list is taller.
 
+### 🔨 Build
+
+- Regenerate the GraphQL documents with graphql 17 ([#210](https://github.com/stats-forge/github-stats-forge/pull/210) by [@marcalexiei](https://github.com/marcalexiei))
+
+  Input objects in the query text gain inner spaces; what GitHub is asked is unchanged.
+
 ## 0.8.3
 
-### Patch Changes
+### ✨ Features
 
-- [#191](https://github.com/stats-forge/github-stats-forge/pull/191) [`c6b11a7`](https://github.com/stats-forge/github-stats-forge/commit/c6b11a7c72768fef8131852bcc2e585dc536b26a) - feat: let the gist card's animation be turned off
+- Let the gist card's animation be turned off ([#191](https://github.com/stats-forge/github-stats-forge/pull/191) by [@marcalexiei](https://github.com/marcalexiei))
 
   `disable_animations=true` stops the fade-in, as it already does on the other cards.
   The card animates by default, which is what it did before.
 
-- [#202](https://github.com/stats-forge/github-stats-forge/pull/202) [`3221247`](https://github.com/stats-forge/github-stats-forge/commit/322124755f4950ef0e9517f907e8f6bc89d3a7e8) - build: update zod to 4.6.5
-
-- [#189](https://github.com/stats-forge/github-stats-forge/pull/189) [`d88e40e`](https://github.com/stats-forge/github-stats-forge/commit/d88e40ee2c2fe5de24e5aa8b4df69d2769882e33) - feat: animate the repository pin card, and let disable_animations stop it
+- Animate the repository pin card, and let disable_animations stop it ([#189](https://github.com/stats-forge/github-stats-forge/pull/189) by [@marcalexiei](https://github.com/marcalexiei))
 
   The card was drawn without animation and nothing could change that. It now behaves like
   every other card: the fade-in plays by default, and `disable_animations=true` turns it off.
 
+### 🔨 Build
+
+- Update zod to 4.6.5 ([#202](https://github.com/stats-forge/github-stats-forge/pull/202) by [@marcalexiei](https://github.com/marcalexiei))
+
 ## 0.8.2
 
-### Patch Changes
+### ✨ Features
 
-- [#169](https://github.com/stats-forge/github-stats-forge/pull/169) [`c056ec3`](https://github.com/stats-forge/github-stats-forge/commit/c056ec32b2bbc6983f07eb0111fbe52e98f5a61f) - fix: resolve a language's color whatever its case
+- **core:** Update language colors ([#157](https://github.com/stats-forge/github-stats-forge/pull/157) by [@stats-forge-helper](https://github.com/apps/stats-forge-helper))
+
+  Regenerated from the [upstream linguist languages file](https://github.com/github/linguist/blob/master/lib/linguist/languages.yml).
+
+### 🐛 Fixes
+
+- Resolve a language's color whatever its case ([#169](https://github.com/stats-forge/github-stats-forge/pull/169) by [@marcalexiei](https://github.com/marcalexiei))
 
   WakaTime and gist languages are not always spelled the way linguist spells them,
   and a casing difference drew the default gray instead of the language's brand color.
 
-- [#157](https://github.com/stats-forge/github-stats-forge/pull/157) [`33daaa2`](https://github.com/stats-forge/github-stats-forge/commit/33daaa2482b8e7069c09d1f6e121797b8afd37fd) - feat(core): update language colors
-
-  Regenerated from the [upstream linguist languages file](https://github.com/github/linguist/blob/master/lib/linguist/languages.yml).
-
 ## 0.8.1
 
-### Patch Changes
+### 🐛 Fixes
 
-- [#150](https://github.com/stats-forge/github-stats-forge/pull/150) [`eb463cd`](https://github.com/stats-forge/github-stats-forge/commit/eb463cdbc0b72cd79404561342dea40b8a606ce5) - docs: cut each README to a front door and link the documentation site
-
-- [#149](https://github.com/stats-forge/github-stats-forge/pull/149) [`9eefeaa`](https://github.com/stats-forge/github-stats-forge/commit/9eefeaaec3e9c6e68c94ccac117e13331c97a75d) - fix: retry a transport failure with the same token, after a backoff
+- Retry a transport failure with the same token, after a backoff ([#149](https://github.com/stats-forge/github-stats-forge/pull/149) by [@marcalexiei](https://github.com/marcalexiei))
 
   A network error used to fail the card at once. The retryer now retries it with the same token
   after 100ms, 1s and 3s, and only then throws — as `upstream`, carrying the original as `cause`,
   rather than letting the runtime's own wording reach the card. A request the host's transport
   aborted is not retried, so a `fetch` timeout still means what it says.
 
-- [#146](https://github.com/stats-forge/github-stats-forge/pull/146) [`a6cca30`](https://github.com/stats-forge/github-stats-forge/commit/a6cca30771fdcd57e701a3ea79981f8c5944120d) - fix: center the stats card's rank ring in the space around it
+- Center the stats card's rank ring in the space around it ([#146](https://github.com/stats-forge/github-stats-forge/pull/146) by [@marcalexiei](https://github.com/marcalexiei))
 
   The ring was centred in the gutter reserved for it,
   which left 20px between it and the stat values but 45px between it and the card's edge.
   It now sits halfway between the two.
 
-- [#145](https://github.com/stats-forge/github-stats-forge/pull/145) [`c16f58e`](https://github.com/stats-forge/github-stats-forge/commit/c16f58ef75b929ab9a190a38a05ef815bfe6e423) - fix: center the wakatime compact layout's progress bar
+- Center the wakatime compact layout's progress bar ([#145](https://github.com/stats-forge/github-stats-forge/pull/145) by [@marcalexiei](https://github.com/marcalexiei))
 
   The track was 5px narrower than the card's own padding allowed and the stacked
   segments were drawn from the card's edge rather than from the track's, so the bar
   sat off centre and its first language lost 25px to the mask.
 
+### 📝 Docs
+
+- Cut each README to a front door and link the documentation site ([#150](https://github.com/stats-forge/github-stats-forge/pull/150) by [@marcalexiei](https://github.com/marcalexiei))
+
 ## 0.8.0
 
-### Minor Changes
+### 💥 Breaking changes
 
-- [#123](https://github.com/stats-forge/github-stats-forge/pull/123) [`30d12da`](https://github.com/stats-forge/github-stats-forge/commit/30d12da3d4c0de6b7e02d246a335ae81036e1839) - fix!: hold the padding under a card's last row at 18px
+- Hold the padding under a card's last row at 18px ([#123](https://github.com/stats-forge/github-stats-forge/pull/123) by [@marcalexiei](https://github.com/marcalexiei))
 
   Six cards sized themselves as `45 + (n + 1) * lheight`, so the spare row landed under the
   last one as bottom padding and grew with `line_height` — 24px on the stats, organization
@@ -426,9 +460,9 @@
   above the title. Height is now content plus `CARD_STYLE.padding.bottom`, and the measures
   `brand.ts` exports are one `CARD_STYLE` const read with dot notation.
 
-### Patch Changes
+### 🐛 Fixes
 
-- [#121](https://github.com/stats-forge/github-stats-forge/pull/121) [`1cfce65`](https://github.com/stats-forge/github-stats-forge/commit/1cfce655777e387bbbff8751f25cc23e1c26a5e5) - fix: recover from the transient errors the all-time contributions walk provokes
+- Recover from the transient errors the all-time contributions walk provokes ([#121](https://github.com/stats-forge/github-stats-forge/pull/121) by [@marcalexiei](https://github.com/marcalexiei))
 
   A gateway timeout or `RESOURCE_LIMITS_EXCEEDED` now halves the request instead of failing the
   card, an empty body is retried rather than read through — which threw a `TypeError` — and a
@@ -436,9 +470,9 @@
 
 ## 0.7.1
 
-### Patch Changes
+### 💥 Breaking changes
 
-- [#113](https://github.com/stats-forge/github-stats-forge/pull/113) [`218932a`](https://github.com/stats-forge/github-stats-forge/commit/218932ab922c6f41a337ca2ede926530ebbc968a) - fix!: refuse a card asking for a stat the token may not read
+- Refuse a card asking for a stat the token may not read ([#113](https://github.com/stats-forge/github-stats-forge/pull/113) by [@marcalexiei](https://github.com/marcalexiei))
 
   GitHub answers a token refused issues with pull requests rather than an error, so the
   organization activity card drew the pull request count under both issue labels. It now checks
@@ -448,26 +482,26 @@
 
 ## 0.7.0
 
-### Minor Changes
+### ✨ Features
 
-- [#106](https://github.com/stats-forge/github-stats-forge/pull/106) [`10ac5b6`](https://github.com/stats-forge/github-stats-forge/commit/10ac5b6a2b08e20446f2dd08f73325bd4a14f12a) - feat: add the organization activity card
+- Add the organization activity card ([#106](https://github.com/stats-forge/github-stats-forge/pull/106) by [@marcalexiei](https://github.com/marcalexiei))
 
   What an organization did over a window:
   pull requests opened and merged, issues opened and closed,
   and — behind `show` — discussions opened and commits authored.
   `days` sets the window, which ends today and defaults to 30.
 
-### Patch Changes
+### 🐛 Fixes
 
-- [#108](https://github.com/stats-forge/github-stats-forge/pull/108) [`c2bf350`](https://github.com/stats-forge/github-stats-forge/commit/c2bf350a566d83def0a9d1c25c79aeda7c9f6ea8) - fix: only read PAT_1, PAT_2, ... as tokens, in name order
+- Only read PAT_1, PAT_2, ... as tokens, in name order ([#108](https://github.com/stats-forge/github-stats-forge/pull/108) by [@marcalexiei](https://github.com/marcalexiei))
 
   The pattern was unanchored, so any variable ending in `PAT_` and digits (e.g., `AZURE_PAT_1`) in a shared env file or a compose stack was picked up and sent to GitHub as a bearer token.
 
 ## 0.6.0
 
-### Minor Changes
+### 💥 Breaking changes
 
-- [#79](https://github.com/stats-forge/github-stats-forge/pull/79) [`0ca9fe1`](https://github.com/stats-forge/github-stats-forge/commit/0ca9fe1b723313d233b2556c8c699b810e08c21d) - fix(core)!: enforce the allowlists, which were parsed and never checked
+- **core:** Enforce the allowlists, which were parsed and never checked ([#79](https://github.com/stats-forge/github-stats-forge/pull/79) by [@marcalexiei](https://github.com/marcalexiei))
 
   `ALLOWLIST` and `GIST_ALLOWLIST` are read into `CardConfig` and now enforced: the api handlers
   refuse an identity the deployment does not name, before anything is fetched,
@@ -489,9 +523,9 @@
 
 ## 0.5.0
 
-### Minor Changes
+### 💥 Breaking changes
 
-- [#68](https://github.com/stats-forge/github-stats-forge/pull/68) [`a6bfe27`](https://github.com/stats-forge/github-stats-forge/commit/a6bfe27deebfe5ceaaf38e2d566a5cf2fa8016a7) - fix(core)!: keep the organization card when the token may not read members
+- **core:** Keep the organization card when the token may not read members ([#68](https://github.com/stats-forge/github-stats-forge/pull/68) by [@marcalexiei](https://github.com/marcalexiei))
 
   `membersWithRole` needs the organization `Members` permission,
   which a GitHub App installation token does not carry by default.
@@ -504,17 +538,17 @@
 
   `OrganizationData.publicMembers` is therefore `number | null`.
 
-### Patch Changes
+### ✨ Features
 
-- [#75](https://github.com/stats-forge/github-stats-forge/pull/75) [`cdc67b5`](https://github.com/stats-forge/github-stats-forge/commit/cdc67b510419bb2bf364dfe63057d38c16c04e6c) - feat(core): update language colors
+- **core:** Update language colors ([#75](https://github.com/stats-forge/github-stats-forge/pull/75) by [@stats-forge-helper](https://github.com/apps/stats-forge-helper))
 
   Regenerated from the [upstream linguist languages file](https://github.com/github/linguist/blob/master/lib/linguist/languages.yml).
 
 ## 0.4.0
 
-### Minor Changes
+### ✨ Features
 
-- [#64](https://github.com/stats-forge/github-stats-forge/pull/64) [`e647e18`](https://github.com/stats-forge/github-stats-forge/commit/e647e18ac26fbbfc04823d1d01fa3b5419e3b3f1) - feat(core): add an organization card
+- **core:** Add an organization card ([#64](https://github.com/stats-forge/github-stats-forge/pull/64) by [@marcalexiei](https://github.com/marcalexiei))
 
   `org` draws an organization's description and what its public repositories add up to:
   how many there are, the stars, forks and watchers they hold between them,
@@ -525,7 +559,7 @@
   It reads public, non-fork repositories most-starred first and walks at most five pages of 100,
   so `truncated` says when the totals it summed are a lower bound.
 
-- [#61](https://github.com/stats-forge/github-stats-forge/pull/61) [`f9c9d38`](https://github.com/stats-forge/github-stats-forge/commit/f9c9d38a9eff1f8fa1ffc8786b4cc671eb71c4ae) - feat(core): interpolate translations, and give each card its own locale table
+- **core:** Interpolate translations, and give each card its own locale table ([#61](https://github.com/stats-forge/github-stats-forge/pull/61) by [@marcalexiei](https://github.com/marcalexiei))
 
   A wording carries the values drawn into it as `{name}` placeholders,
   so word order and the possessive belong to the translation rather than to the card.
@@ -536,9 +570,9 @@
   `src/translations.ts` is gone: each card is now a folder holding its renderer and its
   `locales.ts`, and the tables are plain data instead of functions rebuilt on every render.
 
-### Patch Changes
+### ♻️ Refactors
 
-- [#65](https://github.com/stats-forge/github-stats-forge/pull/65) [`3116862`](https://github.com/stats-forge/github-stats-forge/commit/3116862292b652a16d665003009e2e3f3a9aea17) - refactor(core): draw a card's text through `localize`
+- **core:** Draw a card's text through `localize` ([#65](https://github.com/stats-forge/github-stats-forge/pull/65) by [@marcalexiei](https://github.com/marcalexiei))
 
   A card binds its locale table to the requested locale once and then names each wording
   where it draws it — `t.title({ name, apostrophe })`, one function per key, taking exactly
@@ -549,9 +583,9 @@
 
 ## 0.3.0
 
-### Minor Changes
+### 🐛 Fixes
 
-- [#58](https://github.com/stats-forge/github-stats-forge/pull/58) [`5fa21c7`](https://github.com/stats-forge/github-stats-forge/commit/5fa21c777c5c95cf24173e6ccad01ffcb0114175) - fix(core): point the error card's report link at this project
+- **core:** Point the error card's report link at this project ([#58](https://github.com/stats-forge/github-stats-forge/pull/58) by [@marcalexiei](https://github.com/marcalexiei))
 
   The inherited text pointed at a shortener that redirects to the upstream project,
   so every reported bug went to the wrong repository.
@@ -560,9 +594,9 @@
 
 ## 0.2.0
 
-### Minor Changes
+### 💥 Breaking changes
 
-- [#51](https://github.com/stats-forge/github-stats-forge/pull/51) [`e4dfa0c`](https://github.com/stats-forge/github-stats-forge/commit/e4dfa0cbbad709b9034151c4dfb6c2570ec2d33b) - feat(core)!: draw every card from one type scale, with a title icon and a banded header
+- **core:** Draw every card from one type scale, with a title icon and a banded header ([#51](https://github.com/stats-forge/github-stats-forge/pull/51) by [@marcalexiei](https://github.com/marcalexiei))
 
   `common/brand.ts` owns the font stack, the type scale, the weights and the widths,
   so a card composes from it rather than writing a `font` shorthand of its own.
@@ -579,7 +613,7 @@
   - `donut` layout from 350 to 400.
     Pass `card_width` to keep a card at the size it is.
 
-- [#47](https://github.com/stats-forge/github-stats-forge/pull/47) [`3af493a`](https://github.com/stats-forge/github-stats-forge/commit/3af493a737a8b4ac901149b0a240b3d5e81a3ff8) - feat(core)!: count the `stats` and `contributedTo` cards within a date range
+- **core:** Count the `stats` and `contributedTo` cards within a date range ([#47](https://github.com/stats-forge/github-stats-forge/pull/47) by [@marcalexiei](https://github.com/marcalexiei))
 
   `from` and `to` replace `commits_year`, and give the `contributedTo` card the same pair.
   Each accepts `2024`, `2024-03` or `2024-03-15` and covers the whole of what it names,
@@ -591,7 +625,7 @@
   GitHub reads an omitted `to` as a year after `from`,
   so `?commits_year=2024` included the 1st of January 2025.
 
-- [#46](https://github.com/stats-forge/github-stats-forge/pull/46) [`e9c9eeb`](https://github.com/stats-forge/github-stats-forge/commit/e9c9eeb69d846b2db40b1dc2a4be653a6df8fed5) - feat(core)!: gather each card's accepted option values into one `OPTIONS` object
+- **core:** Gather each card's accepted option values into one `OPTIONS` object ([#46](https://github.com/stats-forge/github-stats-forge/pull/46) by [@marcalexiei](https://github.com/marcalexiei))
 
   Every handler now carries `OPTIONS`, keyed by the query param each set governs:
   `stats.OPTIONS.rank_icon`, `topLangs.OPTIONS.layout`, `wakatime.OPTIONS.display_format`.
@@ -604,7 +638,9 @@
   The values live on the render function that draws them and the handler forwards them,
   so what renders, what validates and what a UI offers cannot drift apart.
 
-- [#49](https://github.com/stats-forge/github-stats-forge/pull/49) [`dc8ba26`](https://github.com/stats-forge/github-stats-forge/commit/dc8ba26207819cfe8bd2e2fb2cbec3d3332df8f3) - feat(core): put every card's remaining English text through `I18n`
+### ✨ Features
+
+- **core:** Put every card's remaining English text through `I18n` ([#49](https://github.com/stats-forge/github-stats-forge/pull/49) by [@marcalexiei](https://github.com/marcalexiei))
 
   The `contributedTo` and gist cards read their words from a locale table now
   and accept `locale`, as do the stats card's `Rank` label
@@ -614,7 +650,7 @@
   so a key can be written in English and translated later —
   before, such a key threw and failed the whole card.
 
-- [#44](https://github.com/stats-forge/github-stats-forge/pull/44) [`bf6a552`](https://github.com/stats-forge/github-stats-forge/commit/bf6a552a76bc7d62c198529c379a5e071de32309) - feat(core): add the `contributedTo` card
+- **core:** Add the `contributedTo` card ([#44](https://github.com/stats-forge/github-stats-forge/pull/44) by [@marcalexiei](https://github.com/marcalexiei))
 
   The repositories a user has contributed to, all-time, ranked, with a mark per
   contribution year showing which ones each repository got. It reuses the walk `stats`
@@ -623,9 +659,9 @@
   `contributions` counts commit-days, not commits: GitHub groups commit contributions by
   day.
 
-### Patch Changes
+### ♻️ Refactors
 
-- [#48](https://github.com/stats-forge/github-stats-forge/pull/48) [`05d7a7d`](https://github.com/stats-forge/github-stats-forge/commit/05d7a7deb9bd80ab8c95f046ca6b325d63590950) - refactor(core): share one handler shape across the api endpoints
+- **core:** Share one handler shape across the api endpoints ([#48](https://github.com/stats-forge/github-stats-forge/pull/48) by [@marcalexiei](https://github.com/marcalexiei))
 
   Every endpoint is now `cardHandler(schema, render)`,
   so the color pass, the query parse and the error card are written once rather than in each handler.
@@ -635,9 +671,9 @@
 
 ## 0.1.0
 
-### Minor Changes
+### 💥 Breaking changes
 
-- [#30](https://github.com/stats-forge/github-stats-forge/pull/30) [`91950e3`](https://github.com/stats-forge/github-stats-forge/commit/91950e3aecb7a335b730b768ba82c37e12dff313) - refactor(core)!: build cards from a node model instead of template literals
+- **core:** Build cards from a node model instead of template literals ([#30](https://github.com/stats-forge/github-stats-forge/pull/30) by [@marcalexiei](https://github.com/marcalexiei))
 
   A card is assembled as a tree, then serialized once at the end:
   `el(tag, attributes, ...children)` for elements, `rule` and `atRule` for the stylesheet.
@@ -656,7 +692,7 @@
   And rendering costs 1.5x to 2.6x what string concatenation did, 12-18us per card,
   which sits behind a GitHub API call either way.
 
-- [#32](https://github.com/stats-forge/github-stats-forge/pull/32) [`5a959a2`](https://github.com/stats-forge/github-stats-forge/commit/5a959a2db3b8251fde8ad793a6989d7cfb3b8abe) - feat(core)!: generate the emoji map from GitHub's own shortcodes
+- **core:** Generate the emoji map from GitHub's own shortcodes ([#32](https://github.com/stats-forge/github-stats-forge/pull/32) by [@marcalexiei](https://github.com/marcalexiei))
 
   `emoji-name-map` is gone,
   replaced by a table generated from `emojibase-data` that matches GitHub's own list exactly.
@@ -664,7 +700,7 @@
   and 158 gain the presentation selector they were missing: `:coffee:` is `☕️`, not `☕`.
   `:+1:` and `:-1:` render for the first time.
 
-- [#15](https://github.com/stats-forge/github-stats-forge/pull/15) [`c3e8731`](https://github.com/stats-forge/github-stats-forge/commit/c3e8731d4d5fbffd004886ae8713cabf25f217be) - refactor(core)!: remove the package root entry point
+- **core:** Remove the package root entry point ([#15](https://github.com/stats-forge/github-stats-forge/pull/15) by [@marcalexiei](https://github.com/marcalexiei))
 
   `@stats-forge/github-stats-forge-core` no longer resolves —
   every export it carried was already reachable from a subpath, so the subpath is now the only way in:
@@ -673,7 +709,7 @@
     `ApiResult`, `ApiError`, `themes`, `ThemeName` → `@stats-forge/github-stats-forge-core/api`
   - `fetchWakatimeStats`, `retryer` → `@stats-forge/github-stats-forge-core/fetchers`
 
-- [#15](https://github.com/stats-forge/github-stats-forge/pull/15) [`c3e8731`](https://github.com/stats-forge/github-stats-forge/commit/c3e8731d4d5fbffd004886ae8713cabf25f217be) - refactor(core)!: remove the `/cards` entry point
+- **core:** Remove the `/cards` entry point ([#15](https://github.com/stats-forge/github-stats-forge/pull/15) by [@marcalexiei](https://github.com/marcalexiei))
 
   `@stats-forge/github-stats-forge-core/cards` no longer resolves. Nothing consumed it —
   the api handlers render internally, and a host that wants a card asks the handler for one.
@@ -685,7 +721,7 @@
   `wakatime.DISPLAY_FORMATS`). The render functions themselves, `renderError`,
   and the `CardOptions` / `CommonCardOptions` types are now internal.
 
-- [#29](https://github.com/stats-forge/github-stats-forge/pull/29) [`6e2958e`](https://github.com/stats-forge/github-stats-forge/commit/6e2958e723ba56c4b7a40dce5fc6eaa376edd32f) - feat(core)!: modernize card style
+- **core:** Modernize card style ([#29](https://github.com/stats-forge/github-stats-forge/pull/29) by [@marcalexiei](https://github.com/marcalexiei))
 
   - The default `border_radius` is `8`, up from `4.5`.
   - A theme that names no `border_color` derives one from its own background,
@@ -695,7 +731,7 @@
 
   `border_radius=4.5` and `border_color=e4e2e2` bring the old style back.
 
-- [#17](https://github.com/stats-forge/github-stats-forge/pull/17) [`e08dbc7`](https://github.com/stats-forge/github-stats-forge/commit/e08dbc76e120a8c4c69c2cd6675316e9887d6860) - chore!: narrow the supported Node range to `^24 || >=26`
+- Narrow the supported Node range to `^24 || >=26` ([#17](https://github.com/stats-forge/github-stats-forge/pull/17) by [@marcalexiei](https://github.com/marcalexiei))
 
   `engines.node` was `>=24`, so Node 25 no longer qualifies.
   It is an odd-numbered line that never reaches LTS,
@@ -704,13 +740,15 @@
   Runtime dependencies move too: `zod` to `^4.5.4` in core,
   and `@inquirer/prompts` to `8.7.0` in the CLI.
 
-### Patch Changes
+### ✨ Features
 
-- [#27](https://github.com/stats-forge/github-stats-forge/pull/27) [`bfe4d1e`](https://github.com/stats-forge/github-stats-forge/commit/bfe4d1ee32d253fac00d1fe5038b9955e41ebdbc) - feat(core): update language colors
+- **core:** Update language colors ([#27](https://github.com/stats-forge/github-stats-forge/pull/27) by [@stats-forge-helper](https://github.com/apps/stats-forge-helper))
 
   Regenerated from the [upstream linguist languages file](https://github.com/github/linguist/blob/master/lib/linguist/languages.yml).
 
-- [#33](https://github.com/stats-forge/github-stats-forge/pull/33) [`d38ebdd`](https://github.com/stats-forge/github-stats-forge/commit/d38ebdd63c0f125d8d4578b41a777577dbedf238) - fix(core): count the repositories a language appears in correctly
+### 🐛 Fixes
+
+- **core:** Count the repositories a language appears in correctly ([#33](https://github.com/stats-forge/github-stats-forge/pull/33) by [@marcalexiei](https://github.com/marcalexiei))
 
   `fetchTopLanguages` accumulated `count` in one variable shared by every language,
   so a repeat only counted correctly while a language's repositories arrived together. Interleaved —
@@ -726,7 +764,7 @@
 
   Ported from upstream `github-stats-extended` 92e0185d ([#546](https://github.com/stats-forge/github-stats-forge/issues/546)), which fixes [#544](https://github.com/stats-forge/github-stats-forge/issues/544).
 
-- [#31](https://github.com/stats-forge/github-stats-forge/pull/31) [`a9b179d`](https://github.com/stats-forge/github-stats-forge/commit/a9b179d6fda0bbb5a34353d70083f4e15c4af5f7) - fix(core): reject malformed GitHub usernames at the api boundary
+- **core:** Reject malformed GitHub usernames at the api boundary ([#31](https://github.com/stats-forge/github-stats-forge/pull/31) by [@marcalexiei](https://github.com/marcalexiei))
 
   `username` was only checked against the safe character set,
   so a login GitHub could never issue still reached the fetchers: `-user`, `a--b`,
@@ -738,13 +776,15 @@
   the package's whole contents were the one regex literal now in `common/constants.ts`,
   shared with the guard in `totalItemsFetcher`.
 
-- [#42](https://github.com/stats-forge/github-stats-forge/pull/42) [`198c552`](https://github.com/stats-forge/github-stats-forge/commit/198c55280083d8ed9090b879048ca24407db8ad0) - refactor: import relative modules with their real `.ts` extension
+### ♻️ Refactors
+
+- Import relative modules with their real `.ts` extension ([#42](https://github.com/stats-forge/github-stats-forge/pull/42) by [@marcalexiei](https://github.com/marcalexiei))
 
   A relative specifier now names the file that exists, and `tsc` rewrites it to `.js` on emit,
   so the published JavaScript is unchanged. The declarations keep the `.ts` specifier,
   which TypeScript resolves to the sibling `.d.ts`; `attw` and `publint` check it on every CI run.
 
-- [#34](https://github.com/stats-forge/github-stats-forge/pull/34) [`4c1f8ac`](https://github.com/stats-forge/github-stats-forge/commit/4c1f8acc50df08ca982481d166aff4b20357f498) - refactor(core): break the `fmt` ↔ `render` import cycle
+- **core:** Break the `fmt` ↔ `render` import cycle ([#34](https://github.com/stats-forge/github-stats-forge/pull/34) by [@marcalexiei](https://github.com/marcalexiei))
 
   `wrapTextMultiline` wraps text through `splitWrappedText`,
   so it belongs next to it in `common/render.ts` rather than in `common/fmt.ts`.
@@ -753,9 +793,9 @@
 
 ## 0.0.2
 
-### Patch Changes
+### 👷 CI
 
-- [`b04612a`](https://github.com/stats-forge/github-stats-forge/commit/b04612ac2c951bbaf82d446bf1826d58f63e27fb) - ci: publish with npm trusted publishing (OIDC)
+- Publish with npm trusted publishing (OIDC) ([`b04612a`](https://github.com/stats-forge/github-stats-forge/commit/b04612ac2c951bbaf82d446bf1826d58f63e27fb) by [@marcalexiei](https://github.com/marcalexiei))
 
   Releases mint their npm credentials from the workflow's OIDC token, so they carry
   provenance and there is no publish token to rotate. Neither package's API changes.
