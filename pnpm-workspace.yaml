@@ -11,6 +11,13 @@ overrides:
   '@octokit/graphql-schema>graphql': ^17.0.0
   # Its types-only cap lags Node's; webawesome's server rendering, the one user, never runs here.
   '@lit-labs/ssr>@types/node:peer': '26'
+  # svgo, under astro, still asks for 7; three advisories are fixed only in 8.1.0.
+  # Drop it once svgo asks for 8.
+  css-what: ^8.1.0
+  # oxfmt's optional peer for .astro files asks for ^0.5, astro's own is 0.6: one compiler,
+  # which formats the same. Drop it once oxfmt asks for 0.6, as
+  # https://github.com/oxc-project/oxc/pull/31298 has it do.
+  'oxfmt>@astrojs/compiler-rs': 0.6.0
 
 allowBuilds:
   lefthook: true
