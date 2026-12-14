@@ -71,8 +71,8 @@ accepts, a CLI, an HTTP server, and the documentation site.
 ## Changesets
 
 - **The first line is a conventional commit with no scope** (`feat: …`, `fix!: …`): it lands in the
-  changelog under the package's name ([#78]). The body is one or two lines a consumer must act on,
-  or none.
+  changelog under its type's section, as `pnpm lint:changesets` checks ([#78]). The body is one or
+  two lines a consumer must act on, or none.
 - **Pre-1.0, a breaking change is `minor`** ([#15]). A dependent package needs no entry of its own.
 - **A visitor-visible `apps/docs` change is a server changeset** ([#86]): the image ships the site.
 - **An internal change carries none**: a refactor, test, comment or tooling change that leaves the

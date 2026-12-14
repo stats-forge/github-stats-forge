@@ -78,6 +78,9 @@ jobs:
       - name: Format
         run: pnpm run format:check
 
+      - name: Lint (changesets)
+        run: pnpm run lint:changesets
+
       # `astro:content` is a virtual module, so the type-aware rules see an error type
       # in `content.config.ts` until astro has written `.astro/types.d.ts`.
       - name: Sync the docs site's generated types

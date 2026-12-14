@@ -41,6 +41,7 @@
       matchPackageNames: [
         '@marcalexiei/oxfmt-config',
         '@marcalexiei/oxlint-config',
+        'changesets-changelog-github-conventional',
         '@stats-forge/card-kit',
       ],
       minimumReleaseAge: null,
@@ -54,7 +55,10 @@
       groupName: 'graphql',
     },
     { matchPackageNames: ['@testing-library/*'], groupName: 'testing-library' },
-    { matchPackageNames: ['@changesets/*'], groupName: 'changesets' },
+    {
+      matchPackageNames: ['@changesets/*', 'changesets-changelog-github-conventional'],
+      groupName: 'changesets',
+    },
     // A lone bump can leave two copies of the `@inquirer/core` the five share.
     { matchPackageNames: ['@inquirer/*'], groupName: 'inquirer' },
     { matchPackageNames: ['oxfmt', '@marcalexiei/oxfmt-config'], groupName: 'oxfmt' },

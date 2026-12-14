@@ -1,8 +1,8 @@
 {
   "$schema": "https://unpkg.com/@changesets/config@4/schema.json",
   "changelog": [
-    "@changesets/changelog-github",
-    { "repo": "stats-forge/github-stats-forge", "disableThanks": true }
+    "changesets-changelog-github-conventional",
+    { "repo": "stats-forge/github-stats-forge" }
   ],
   "commit": false,
   "fixed": [],

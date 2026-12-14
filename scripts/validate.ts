@@ -15,6 +15,7 @@ const CHECKS: Record<string, Array<string>> = {
   // `astro:content` has no types until sync writes them, and the type-aware lint rules read them.
   'docs types': ['run', 'docs:sync'],
   format: ['run', 'format:check'],
+  changesets: ['run', 'lint:changesets'],
   lint: ['run', 'lint'],
   typecheck: ['run', 'typecheck'],
   publish: ['run', 'lint:publish'],
