@@ -1,5 +1,15 @@
 # @stats-forge/github-stats-server
 
+## 0.12.0
+
+### ✨ Features
+
+- Document the WakaTime card's `breakdown`, with a preview split by language and by editor ([#599](https://github.com/stats-forge/github-stats-forge/pull/599) by [@marcalexiei](https://github.com/marcalexiei))
+
+### 📦 Dependencies
+
+- [`@stats-forge/github-stats-forge-core@0.20.0`](https://github.com/stats-forge/github-stats-forge/releases/tag/%40stats-forge%2Fgithub-stats-forge-core%400.20.0)
+
 ## 0.11.0
 
 ### 💥 Breaking changes

@@ -1,5 +1,12 @@
 # @stats-forge/github-stats-forge-cli
 
+## 0.9.2
+
+### 📦 Dependencies
+
+- [`@stats-forge/github-stats-forge-core@0.20.0`](https://github.com/stats-forge/github-stats-forge/releases/tag/%40stats-forge%2Fgithub-stats-forge-core%400.20.0)
+- [`@stats-forge/github-stats-forge-catalog@0.8.0`](https://github.com/stats-forge/github-stats-forge/releases/tag/%40stats-forge%2Fgithub-stats-forge-catalog%400.8.0)
+
 ## 0.9.1
 
 ### 🔨 Build
