@@ -73,6 +73,8 @@ jobs:
           commit-message: 'chore: release'
           pr-title: 'chore: release'
           pr-base-branch: main
+          # `changeset version`, then sorting the new CHANGELOG entries into sections.
+          version-script: pnpm run release:version
           publish-script: 'pnpm release'
 
   # One release, three channels: npm above, the image here, the site below.
