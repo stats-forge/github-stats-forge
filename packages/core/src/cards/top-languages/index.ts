@@ -5,6 +5,7 @@ import {
   clampValue,
   el,
   firefoxFontSize,
+  fitWidth,
   font,
   getLightDarkColors,
   localize,
@@ -129,19 +130,6 @@ const getDefaultLanguagesCountByLayout = ({
 };
 
 /**
- * Widens the card to what its content needs: a default width takes the narrowest step that
- * holds it, an explicit `card_width` grows only as far as it must.
- *
- * @returns The card's width.
- */
-const fitWidth = (asked: number | undefined, needed: number): number => {
-  if (asked !== undefined) {
-    return Math.max(asked, Math.ceil(needed));
-  }
-  return Object.values(CARD_STYLE.width).find((step) => step >= needed) ?? Math.ceil(needed);
-};
-
-/**
  * Renders card that display user's most frequently used programming languages.
  *
  * @returns Language card SVG object.
@@ -201,11 +189,11 @@ const renderCard = (topLangs: TopLangData, options: CardOptions<TopLangOptions> 
     });
   } else if (layout === 'pie') {
     height = calculatePieLayoutHeight(langs.length);
-    width = fitWidth(askedWidth, compactListWidth(false));
+    width = fitWidth({ asked: askedWidth, needed: compactListWidth(false) });
     finalLayout = renderPieLayout(langs, width, totalLanguageSize, formatValue, hide_values);
   } else if (layout === 'donut-vertical') {
     height = calculateDonutVerticalLayoutHeight(langs.length);
-    width = fitWidth(askedWidth, compactListWidth(false));
+    width = fitWidth({ asked: askedWidth, needed: compactListWidth(false) });
     finalLayout = renderDonutVerticalLayout(
       langs,
       width,
@@ -215,7 +203,7 @@ const renderCard = (topLangs: TopLangData, options: CardOptions<TopLangOptions> 
     );
   } else if (layout === 'compact' || hide_progress === true) {
     height = calculateCompactLayoutHeight(langs.length) + (hide_progress ? -25 : 0);
-    width = fitWidth(askedWidth, compactListWidth(hide_progress));
+    width = fitWidth({ asked: askedWidth, needed: compactListWidth(hide_progress) });
 
     finalLayout = renderCompactLayout(
       langs,
