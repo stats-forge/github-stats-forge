@@ -1,5 +1,21 @@
 # @stats-forge/github-stats-forge-core
 
+## 0.20.0
+
+### ✨ Features
+
+- Add `breakdown` to the WakaTime card, splitting the time by language, editor, operating system or category, several at once as sections ([#599](https://github.com/stats-forge/github-stats-forge/pull/599) by [@marcalexiei](https://github.com/marcalexiei))
+
+### 🐛 Fixes
+
+- Describe an empty WakaTime card with the message it draws, not always "No coding activity this week" ([#599](https://github.com/stats-forge/github-stats-forge/pull/599) by [@marcalexiei](https://github.com/marcalexiei))
+
+- Move the WakaTime card's bars right of a name too long for their column, and widen a card too narrow for its rows rather than draw a negative bar or clip a value ([#599](https://github.com/stats-forge/github-stats-forge/pull/599) by [@marcalexiei](https://github.com/marcalexiei))
+
+### 🔨 Build
+
+- Update @stats-forge/card-kit to ^0.3.0 ([#600](https://github.com/stats-forge/github-stats-forge/pull/600) by [@marcalexiei](https://github.com/marcalexiei))
+
 ## 0.19.0
 
 ### 💥 Breaking changes

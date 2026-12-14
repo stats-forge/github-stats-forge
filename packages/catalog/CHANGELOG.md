@@ -1,5 +1,15 @@
 # @stats-forge/github-stats-forge-catalog
 
+## 0.8.0
+
+### ✨ Features
+
+- Add `breakdown` to the WakaTime card, splitting the time by language, editor, operating system or category, several at once as sections ([#599](https://github.com/stats-forge/github-stats-forge/pull/599) by [@marcalexiei](https://github.com/marcalexiei))
+
+### 📦 Dependencies
+
+- [`@stats-forge/github-stats-forge-core@0.20.0`](https://github.com/stats-forge/github-stats-forge/releases/tag/%40stats-forge%2Fgithub-stats-forge-core%400.20.0)
+
 ## 0.7.0
 
 ### ✨ Features
