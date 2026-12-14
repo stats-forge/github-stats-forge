@@ -7,6 +7,7 @@ import {
   createProgressNode,
   el,
   firefoxFontSize,
+  fitWidth,
   flexLayout,
   font,
   formatDecimal,
@@ -40,10 +41,6 @@ const LINE_HEIGHT = 25;
 const COMPACT_LAYOUT_INK = 10;
 /** Where a normal row's bar starts, unless a label is too wide for it. */
 const LABEL_COLUMN = 110;
-/** How far a section's label pushes its bar or rows down, on a card drawing several breakdowns. */
-const SECTION_LABEL_HEIGHT = 20;
-/** Air between one breakdown's section and the label of the next. */
-const SECTION_GAP = 15;
 /** Where the value starts past the bar's end, from the label column. */
 const PROGRESSBAR_PADDING = LABEL_COLUMN + 20;
 const HIDDEN_PROGRESSBAR_PADDING = 170;
@@ -182,9 +179,6 @@ interface SegmentPaint extends Partial<RankPaint> {
   class?: string;
 }
 
-/** How faint the last rank grows, once the heat's stops have repeated. */
-const FAINTEST_RANK = 0.35;
-
 /**
  * The heat's distinct stops in rank order, fading each time they repeat: a theme whose stops are
  * one color still tells its ranks apart.
@@ -196,7 +190,7 @@ const rankPaints = (heat: ReadonlyArray<string>, ranks: number): Array<RankPaint
   const rounds = Math.ceil(ranks / stops.length);
   return Array.from({ length: ranks }, (_, index) => {
     const round = Math.floor(index / stops.length);
-    const fade = rounds > 1 ? 1 - (round * (1 - FAINTEST_RANK)) / (rounds - 1) : 1;
+    const fade = rounds > 1 ? 1 - (round * (1 - CARD_STYLE.faintestRank)) / (rounds - 1) : 1;
     return { fill: stops[index % stops.length] ?? '', 'fill-opacity': Number(fade.toFixed(2)) };
   });
 };
@@ -383,20 +377,6 @@ const normalizeCardWidth = ({
 };
 
 /**
- * Widens the card to what its rows need: a default width takes the narrowest step holding them,
- * an explicit `card_width` grows only as far as it must.
- *
- * @returns The card's width.
- */
-const fitWidth = (width: number, asked: number | undefined, needed: number): number => {
-  if (asked !== undefined) {
-    return Math.max(width, Math.ceil(needed));
-  }
-  const step = Object.values(CARD_STYLE.width).find((candidate) => candidate >= needed);
-  return Math.max(width, step ?? Math.ceil(needed));
-};
-
-/**
  * Renders WakaTime card.
  *
  * @returns WakaTime card SVG.
@@ -504,13 +484,14 @@ const renderCard = (
   let offset = 0;
   let above = 0;
   for (const section of sections) {
-    const top = offset + (sectioned ? SECTION_LABEL_HEIGHT : 0);
+    const top = offset + (sectioned ? CARD_STYLE.section.labelHeight : 0);
     placed.push({ ...section, top, above });
-    offset = top + bodyHeight(section.entries.length) + SECTION_GAP;
+    offset = top + bodyHeight(section.entries.length) + CARD_STYLE.section.gap;
     above += section.entries.length;
   }
   // an empty card keeps one row's ink, for its message
-  const content = sections.length > 0 ? offset - SECTION_GAP : bodyHeight(isCompact ? 0 : 1);
+  const content =
+    sections.length > 0 ? offset - CARD_STYLE.section.gap : bodyHeight(isCompact ? 0 : 1);
 
   /** @returns A section's body, drawn at its own top, under its label on a card drawing several. */
   const placeSection = ({ name, top }: (typeof placed)[number], body: Child): Child => {
@@ -524,7 +505,7 @@ const renderCard = (
           'data-testid': `section-${name}`,
           class: 'section-label',
           x: CARD_STYLE.padding.x,
-          y: top - SECTION_LABEL_HEIGHT + 12,
+          y: top - CARD_STYLE.section.labelHeight + CARD_STYLE.section.labelBaseline,
         },
         BREAKDOWN[name].section(t),
       ),
@@ -628,7 +609,11 @@ const renderCard = (
       const needed = hide_progress
         ? hiddenValueX + widestValue + 2 * CARD_STYLE.padding.x
         : TOTAL_TEXT_WIDTH + shift + MIN_BAR_WIDTH;
-      width = fitWidth(width, card_width, needed);
+      width = fitWidth({
+        asked: card_width === undefined ? undefined : width,
+        needed,
+        defaultWidth: DEFAULT_CARD_WIDTH,
+      });
     }
     const bar = hide_progress
       ? undefined
