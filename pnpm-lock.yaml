@@ -229,8 +229,8 @@ importers:
         specifier: catalog:default
         version: 5.1.2(vitest@5.1.2)
       changesets-changelog-github-conventional:
-        specifier: 0.1.0
-        version: 0.1.0(@changesets/cli@3.1.0)
+        specifier: 0.2.0
+        version: 0.2.0(@changesets/cli@3.1.0)
       knip:
         specifier: 6.55.0
         version: 6.55.0(@clack/prompts@1.9.0)
@@ -2342,8 +2342,8 @@ packages:
   change-case@5.4.4:
     resolution: {integrity: sha512-HRQyTk2/YPEkt9TnUPbOpr64Uw3KOicFWPVBb+xiHvd6eBx/qPr9xqfBFDT8P2vWsvvz4jbEkfDe71W3VyNu2w==}
 
-  changesets-changelog-github-conventional@0.1.0:
-    resolution: {integrity: sha512-h1Tdczso5hcMnqIMy9VVvTrwgglWxa/ClQJbgwuJvtLBHtdxqIJOmZmefjvVF77K+cr/jWIvCEgNhLZQYf33dw==}
+  changesets-changelog-github-conventional@0.2.0:
+    resolution: {integrity: sha512-i7xFyYdwCrqVOSiOwEdOX8g1XmeNLoX+krb19RvFcLDU2dNJM4mdaXEczu19Qmeu7u7HWdjQs7pQd6jAdHxe2w==}
     engines: {node: ^22.11 || ^24 || >=26}
     hasBin: true
     peerDependencies:
@@ -5944,7 +5944,7 @@ snapshots:
 
   change-case@5.4.4: {}
 
-  changesets-changelog-github-conventional@0.1.0(@changesets/cli@3.1.0):
+  changesets-changelog-github-conventional@0.2.0(@changesets/cli@3.1.0):
     dependencies:
       '@changesets/changelog-github': 2.0.1
       '@changesets/cli': 3.1.0
