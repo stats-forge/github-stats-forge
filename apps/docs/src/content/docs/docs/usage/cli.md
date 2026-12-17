@@ -125,7 +125,7 @@ npx @stats-forge/github-stats-forge-cli --config card.json --print-query
 Paste that into the action and it draws the card you just tuned:
 
 ```yaml
-- uses: stats-forge/github-stats-forge-action@7bed01281707010a9ea3d49d3bca36929f255af4 # v0.18.0
+- uses: stats-forge/github-stats-forge-action@b65ba660041396e7db92228606e6b4d79db3aca7 # v0.19.0
   with:
     card: stats
     options: '?username=octocat&show_icons=true&theme=cobalt_dark'
