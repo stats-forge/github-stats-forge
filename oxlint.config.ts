@@ -60,12 +60,6 @@ export default defineConfig({
     // An empty string is no value: an empty query param, env var or upstream field falls back with `||`.
     'typescript/prefer-nullish-coalescing': ['error', { ignorePrimitives: { string: true } }],
 
-    // A `default` case is what covers the rest — the wakatime range is a plain `string`.
-    'typescript/switch-exhaustiveness-check': [
-      'error',
-      { allowDefaultCaseForExhaustiveSwitch: true, considerDefaultExhaustiveForUnions: true },
-    ],
-
     // ---------------------------------------------------------------------------
     // Off, each for a reason this repository owns
     // ---------------------------------------------------------------------------
@@ -186,18 +180,6 @@ export default defineConfig({
       // compiler rather than declared.
       files: ['**/*.astro'],
       globals: { Astro: 'readonly' },
-      rules: {
-        // A stylesheet import is how a page asks for its own CSS, and there is nothing to assign.
-        'import/no-unassigned-import': 'off',
-      },
-    },
-    {
-      // Importing a custom element registers it; the side effect *is* the import, and Web Awesome
-      // exports nothing else from those modules.
-      files: ['apps/docs/src/anvil/controls.ts'],
-      rules: {
-        'import/no-unassigned-import': 'off',
-      },
     },
     {
       // Only these run on Node alone; core's sources also run in the browser.
@@ -234,27 +216,6 @@ export default defineConfig({
       files: ['packages/core/src/common/log.ts'],
       rules: {
         'no-console': 'off',
-      },
-    },
-    {
-      // An ambient declaration file states a module's shape; it imports nothing itself.
-      files: ['**/*.d.ts'],
-      rules: {
-        'import/unambiguous': 'off',
-      },
-    },
-    {
-      // Registering the jest-dom matchers is what this import is for.
-      files: ['packages/core/tests/_setup.ts'],
-      rules: {
-        'import/no-unassigned-import': 'off',
-      },
-    },
-    {
-      // Running the built entry point is all the bin shim does.
-      files: ['packages/cli/bin.js'],
-      rules: {
-        'import/no-unassigned-import': 'off',
       },
     },
   ],
