@@ -1,5 +1,11 @@
 # @stats-forge/github-stats-server
 
+## 0.12.1
+
+### 📝 Docs
+
+- Pin the stats-forge/github-stats-forge-action example to v0.19.0 ([#612](https://github.com/stats-forge/github-stats-forge/pull/612) by [@stats-forge-helper](https://github.com/apps/stats-forge-helper))
+
 ## 0.12.0
 
 ### ✨ Features
