@@ -34,7 +34,7 @@
     "@arethetypeswrong/cli": "0.18.5",
     "@changesets/cli": "3.2.0",
     "@marcalexiei/oxfmt-config": "2.0.1",
-    "@marcalexiei/oxlint-config": "1.13.2",
+    "@marcalexiei/oxlint-config": "1.13.3",
     "@types/node": "26.6.12",
     "@vitest/coverage-v8": "catalog:default",
     "changesets-changelog-github-conventional": "0.2.0",
