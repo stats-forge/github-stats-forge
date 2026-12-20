@@ -64,9 +64,6 @@ export default defineConfig({
     // Off, each for a reason this repository owns
     // ---------------------------------------------------------------------------
 
-    // A module exports next to what it defines, so its shape reads top to bottom.
-    'import/exports-last': 'off',
-
     // `import * as z from 'zod/mini'` is how the library documents itself.
     'import/no-namespace': 'off',
 
