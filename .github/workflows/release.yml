@@ -22,35 +22,63 @@ env:
   LEFTHOOK: 0
 
 jobs:
-  release:
-    name: Release
+  # No app token and no `id-token`: everything that gets published is built here.
+  prepare:
+    name: Prepare
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
 
-    environment: release-npm
+    permissions:
+      contents: read # required to check out the repository
+
+    outputs:
+      mode: ${{ steps.mode.outputs.mode }}
+      tarballs: ${{ steps.pack.outputs.pack-dir-artifact-id }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Dependencies
+        uses: marcalexiei/github-actions/setup-node-and-pnpm@ca12eedd13dfae68453cddabb907892cc76994a7 # v4.2.2
+        with:
+          cache: false
+          ignore-scripts: true
+
+      # `version` with changesets pending, `publish` with a version not yet released, or `none`.
+      - name: Select mode
+        id: mode
+        uses: changesets/action/select-mode@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
+
+      - name: Build
+        if: ${{ steps.mode.outputs.mode == 'publish' }}
+        run: pnpm run build:packages
+
+      - name: Pack
+        id: pack
+        if: ${{ steps.mode.outputs.mode == 'publish' }}
+        uses: changesets/action/pack@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
+        env:
+          pnpm_config_ignore_scripts: 'true' # packing in parallel, each `prepack` would rebuild what another reads
+
+  version:
+    name: Version
+    needs: prepare
+    if: ${{ needs.prepare.outputs.mode == 'version' }}
+
+    environment:
+      name: release-npm # where the release helper's credentials live
+      deployment: false
 
     runs-on: ubuntu-26.04
     timeout-minutes: 10
 
     permissions:
-      contents: read # the app token, not GITHUB_TOKEN, pushes the release and opens the PR
-      id-token: write # required for npm OIDC trusted publishing
-
-    outputs:
-      published: ${{ steps.changesets.outputs.published }}
-      # `[]` when the action sets no list, so the image job's `fromJSON` still parses.
-      publishedPackages: ${{ steps.changesets.outputs['published-packages'] || '[]' }}
+      contents: read # the app token, not GITHUB_TOKEN, pushes the release branch and opens the PR
 
     steps:
-      # A GitHub App token, not GITHUB_TOKEN: events from the default token do not
-      # start other workflows, so CI would never run on the release PR.
-      - name: Create release helper token
-        id: release-helper
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
-        with:
-          client-id: ${{ vars.RELEASE_HELPER_APP_ID }}
-          private-key: ${{ secrets.RELEASE_HELPER_PRIVATE_KEY }}
-          permission-contents: write # pushes the release branch, tags and releases
-          permission-pull-requests: write # opens and updates the release PR
-
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -63,26 +91,80 @@ jobs:
           cache: false
           ignore-scripts: true
 
-      # `pnpm release` builds, then `changeset publish` publishes every package whose
-      # version is not yet on npm, in dependency order.
-      - name: Create Release Pull Request or Publish to npm
-        id: changesets
-        uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
+      # A GitHub App token, not GITHUB_TOKEN: events from the default token do not
+      # start other workflows, so CI would never run on the release PR.
+      - name: Create release helper token
+        id: release-helper
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.RELEASE_HELPER_APP_ID }}
+          private-key: ${{ secrets.RELEASE_HELPER_PRIVATE_KEY }}
+          permission-contents: write # pushes the release branch
+          permission-pull-requests: write # opens and updates the release PR
+
+      - name: Create or update the release pull request
+        uses: changesets/action/version@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
         with:
           github-token: ${{ steps.release-helper.outputs.token }}
+          # `changeset version`, then sorting the new CHANGELOG entries into sections.
+          script: pnpm run release:version
           commit-message: 'chore: release'
           pr-title: 'chore: release'
           pr-base-branch: main
-          # `changeset version`, then sorting the new CHANGELOG entries into sections.
-          version-script: pnpm run release:version
-          publish-script: 'pnpm release'
+
+  publish:
+    name: Publish
+    needs: prepare
+    if: ${{ needs.prepare.outputs.mode == 'publish' }}
+
+    environment: release-npm
+
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+
+    permissions:
+      contents: read # the app token, not GITHUB_TOKEN, pushes the tags and releases
+      id-token: write # required for npm OIDC trusted publishing
+
+    outputs:
+      published: ${{ steps.changesets.outputs.published }}
+      # `[]` when the action sets no list, so the image job's `fromJSON` still parses.
+      publishedPackages: ${{ steps.changesets.outputs['published-packages'] || '[]' }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Dependencies
+        uses: marcalexiei/github-actions/setup-node-and-pnpm@ca12eedd13dfae68453cddabb907892cc76994a7 # v4.2.2
+        with:
+          cache: false
+          ignore-scripts: true
+
+      - name: Create release helper token
+        id: release-helper
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.RELEASE_HELPER_APP_ID }}
+          private-key: ${{ secrets.RELEASE_HELPER_PRIVATE_KEY }}
+          permission-contents: write # pushes the tags and releases
+
+      # The tarballs as `prepare` packed them: nothing is built here.
+      - name: Publish to npm
+        id: changesets
+        uses: changesets/action/publish@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
+        with:
+          github-token: ${{ steps.release-helper.outputs.token }}
+          pack-dir-artifact-id: ${{ needs.prepare.outputs.tarballs }}
 
   # One release, three channels: npm above, the image here, the site below.
   image:
     name: Image
-    needs: release
+    needs: publish
     # The server is tagged like any other package, so its own entry is the gate.
-    if: ${{ contains(fromJSON(needs.release.outputs.publishedPackages).*.name, '@stats-forge/github-stats-server') }}
+    if: ${{ contains(fromJSON(needs.publish.outputs.publishedPackages || '[]').*.name, '@stats-forge/github-stats-server') }}
     uses: $/.github/workflows/publish-image.yml
     permissions:
       contents: read # to check out the repository
@@ -94,7 +176,7 @@ jobs:
   # it is. Runs after the push, so the reference it adds is one that already resolves.
   annotate:
     name: Annotate
-    needs: [release, image]
+    needs: [publish, image]
     runs-on: ubuntu-26.04
     timeout-minutes: 5
 
@@ -106,7 +188,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
-          PACKAGES: ${{ needs.release.outputs.publishedPackages }}
+          PACKAGES: ${{ needs.publish.outputs.publishedPackages }}
           IMAGE: ghcr.io/${{ github.repository }}-server
           PACKAGE: '@stats-forge/github-stats-server'
         run: |
@@ -144,8 +226,8 @@ jobs:
   # The site documents every released package, the server included, so it goes out with a release.
   docs:
     name: Docs
-    needs: release
-    if: ${{ needs.release.outputs.published == 'true' }}
+    needs: publish
+    if: ${{ needs.publish.outputs.published == 'true' }}
     uses: $/.github/workflows/deploy-docs.yml
     permissions:
       contents: read # to check out repo (actions/checkout)
@@ -158,8 +240,8 @@ jobs:
   # inside a green release: the packages are already on npm by the time it runs.
   comment:
     name: Comment
-    needs: release
-    if: ${{ needs.release.outputs.published == 'true' }}
+    needs: publish
+    if: ${{ needs.publish.outputs.published == 'true' }}
     runs-on: ubuntu-26.04
     timeout-minutes: 5
 
@@ -193,4 +275,4 @@ jobs:
         uses: marcalexiei/changesets-release-commenter@05af9622283286a660465ac50f552b7f4151377e # v0.4.0
         with:
           github-token: ${{ steps.release-helper.outputs.token }}
-          published-packages: ${{ needs.release.outputs.publishedPackages }}
+          published-packages: ${{ needs.publish.outputs.publishedPackages }}
