@@ -36,7 +36,9 @@ jobs:
     runs-on: ubuntu-26.04
     timeout-minutes: 5
 
-    environment: update-meta-files # where HELPER_APP_ID and HELPER_PRIVATE_KEY live
+    environment:
+      name: update-meta-files # where HELPER_APP_ID and HELPER_PRIVATE_KEY live
+      deployment: false
 
     permissions:
       contents: read # the app token, not GITHUB_TOKEN, pushes the branch and opens the PR
