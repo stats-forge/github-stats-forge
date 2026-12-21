@@ -49,12 +49,12 @@
     "typecheck": "tsc -p tsconfig.typecheck.json"
   },
   "dependencies": {
-    "@inquirer/checkbox": "^5.3.1",
-    "@inquirer/confirm": "^6.4.1",
-    "@inquirer/input": "^5.2.1",
-    "@inquirer/number": "^4.3.1",
-    "@inquirer/password": "^5.3.1",
-    "@inquirer/select": "^5.3.1",
+    "@inquirer/checkbox": "^7.0.0",
+    "@inquirer/confirm": "^8.0.0",
+    "@inquirer/input": "^7.0.0",
+    "@inquirer/number": "^6.0.0",
+    "@inquirer/password": "^7.0.0",
+    "@inquirer/select": "^7.0.0",
     "@stats-forge/github-stats-forge-catalog": "workspace:^",
     "@stats-forge/github-stats-forge-core": "workspace:^"
   },
