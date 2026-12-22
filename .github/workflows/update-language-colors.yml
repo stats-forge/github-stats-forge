@@ -79,7 +79,7 @@ jobs:
           Regenerated from the [upstream linguist languages file](https://github.com/github/linguist/blob/master/lib/linguist/languages.yml).'
 
       # The action also commits and pushes the branch, not only opens the PR.
-      # jactionlint ignore=superfluous-actions
+      # arbitre ignore=superfluous-actions
       - name: Create Pull Request if upstream language file is changed
         id: create_pr
         uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
