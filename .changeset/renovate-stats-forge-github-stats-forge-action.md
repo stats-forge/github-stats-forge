@@ -2,4 +2,4 @@
 '@stats-forge/github-stats-server': patch
 ---
 
-docs: pin the stats-forge/github-stats-forge-action example to v0.19.0
+docs: pin the stats-forge/github-stats-forge-action example to v0.20.0
