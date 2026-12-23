@@ -80,7 +80,7 @@ jobs:
           Regenerated from the [GitHub shortcode preset in emojibase](https://github.com/milesj/emojibase/blob/master/packages/data/en/shortcodes/github.raw.json).'
 
       # The action also commits and pushes the branch, not only opens the PR.
-      # jactionlint ignore=superfluous-actions
+      # arbitre ignore=superfluous-actions
       - name: Create Pull Request if the upstream shortcodes changed
         id: create_pr
         uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4

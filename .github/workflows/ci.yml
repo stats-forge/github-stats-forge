@@ -207,32 +207,8 @@ jobs:
     permissions:
       contents: read # required to check out the repository
     steps:
-      - name: Checkout code
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-          fetch-depth: 2 # the parent the changed-paths step diffs against
-      - name: Check changed paths
-        id: changes
-        env:
-          EVENT_NAME: ${{ github.event_name }}
-        # a pull request checks out its merge commit, whose first parent is the base branch
-        run: |
-          if [ "${EVENT_NAME}" != pull_request ] || [ -n "$(git diff --name-only HEAD^1 HEAD -- .github)" ]; then
-            echo "github=true" >> "${GITHUB_OUTPUT}"
-          fi
-      - name: Run zizmor
-        if: ${{ steps.changes.outputs.github == 'true' }}
-        uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
-        with:
-          advanced-security: false
-          annotations: true
-      - name: Run jactionlint
-        # still runs when zizmor fails, so one run reports both
-        if: ${{ !cancelled() && steps.changes.outputs.github == 'true' }}
-        uses: jdx/jactionlint@a802612e0846e690cda57bfdd3113b53cf4683a2 # v2.7.2
-        with:
-          online: strict # a lookup it cannot make fails the job instead of being skipped
+      - name: Audit GitHub Actions
+        uses: marcalexiei/github-actions/audit-github-actions@f19f1e45598d20d762f7b3f1d2df341989616897 # v5.2.0
 
   ci-ok:
     name: CI OK
