@@ -31,7 +31,7 @@
     "release:version": "changeset version && changesets-changelog-github-conventional format"
   },
   "devDependencies": {
-    "@arethetypeswrong/cli": "0.18.5",
+    "@arethetypeswrong/cli": "0.18.6",
     "@changesets/cli": "3.2.0",
     "@marcalexiei/oxfmt-config": "2.0.1",
     "@marcalexiei/oxlint-config": "1.13.3",
