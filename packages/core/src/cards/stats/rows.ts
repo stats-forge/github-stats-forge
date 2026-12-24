@@ -153,7 +153,7 @@ const statRows = (
   };
 
   if (shows('contributions')) {
-    STATS['contributions'] = {
+    STATS.contributions = {
       icon: icons.contributions,
       label: contributionsRange
         ? `${t.contributions()} (${formatRange(contributionsRange)})`
@@ -162,7 +162,7 @@ const statRows = (
     };
   }
 
-  STATS['commits'] = {
+  STATS.commits = {
     icon: icons.commits,
     // counted by search only when it is all commits, which is when a scope reaches it
     label: include_all_commits
@@ -170,14 +170,14 @@ const statRows = (
       : `${t.commits()}${getTotalCommitsRangeLabel(commitsRange, commonT)}`,
     value: totalCommits,
   };
-  STATS['prs'] = {
+  STATS.prs = {
     icon: icons.prs,
     label: t.prs(),
     value: totalPRs,
   };
 
   if (shows('prs_merged')) {
-    STATS['prs_merged'] = {
+    STATS.prs_merged = {
       icon: icons.prs_merged,
       label: t.prsMerged(),
       value: totalPRsMerged,
@@ -185,7 +185,7 @@ const statRows = (
   }
 
   if (shows('prs_merged_percentage')) {
-    STATS['prs_merged_percentage'] = {
+    STATS.prs_merged_percentage = {
       icon: icons.prs_merged_percentage,
       label: t.prsMergedPercentage(),
       value: formatPercent(mergedPRsPercentage),
@@ -194,28 +194,28 @@ const statRows = (
   }
 
   if (shows('reviews')) {
-    STATS['reviews'] = {
+    STATS.reviews = {
       icon: icons.reviews,
       label: reviewsRange ? `${t.reviews()} (${formatRange(reviewsRange)})` : t.reviews(),
       value: totalReviews,
     };
   }
 
-  STATS['issues'] = {
+  STATS.issues = {
     icon: icons.issues,
     label: t.issues(),
     value: totalIssues,
   };
 
   if (shows('discussions_started')) {
-    STATS['discussions_started'] = {
+    STATS.discussions_started = {
       icon: icons.discussions_started,
       label: t.discussionsStarted(),
       value: totalDiscussionsStarted,
     };
   }
   if (shows('discussions_answered')) {
-    STATS['discussions_answered'] = {
+    STATS.discussions_answered = {
       icon: icons.discussions_answered,
       label: t.discussionsAnswered(),
       value: totalDiscussionsAnswered,
@@ -223,7 +223,7 @@ const statRows = (
   }
 
   if (shows('prs_opened')) {
-    STATS['prs_opened'] = {
+    STATS.prs_opened = {
       icon: icons.prs,
       label: scoped(t.prsOpened()),
       value: totalPRsAuthored,
@@ -231,7 +231,7 @@ const statRows = (
     };
   }
   if (shows('prs_commented')) {
-    STATS['prs_commented'] = {
+    STATS.prs_commented = {
       icon: icons.comments,
       label: scoped(t.prsCommented()),
       value: totalPRsCommented,
@@ -239,7 +239,7 @@ const statRows = (
     };
   }
   if (shows('prs_reviewed')) {
-    STATS['prs_reviewed'] = {
+    STATS.prs_reviewed = {
       icon: icons.reviews,
       label: scoped(t.prsReviewed()),
       value: totalPRsReviewed,
@@ -247,7 +247,7 @@ const statRows = (
     };
   }
   if (shows('issues_opened')) {
-    STATS['issues_opened'] = {
+    STATS.issues_opened = {
       icon: icons.issues,
       label: scoped(t.issuesOpened()),
       value: totalIssuesAuthored,
@@ -255,7 +255,7 @@ const statRows = (
     };
   }
   if (shows('issues_commented')) {
-    STATS['issues_commented'] = {
+    STATS.issues_commented = {
       icon: icons.discussions_started,
       label: scoped(t.issuesCommented()),
       value: totalIssuesCommented,
@@ -263,14 +263,14 @@ const statRows = (
     };
   }
 
-  STATS['contributed_to'] = {
+  STATS.contributed_to = {
     icon: icons.repo,
     label: t.contributedTo(),
     value: contributedTo,
   };
 
   if (shows('contributed_to_all_time')) {
-    STATS['contributed_to_all_time'] = {
+    STATS.contributed_to_all_time = {
       icon: icons.repo,
       label: t.contributedToAllTime(),
       value: allTimeContributedTo,

@@ -66,7 +66,7 @@ carries a server changeset.
   hiding the dark copy with `aria-hidden`. It **throws when the pair is missing**. A theme sample is
   one image; `SAMPLE_THEMES` in `src/constants.ts` feeds both generators.
 - **Each fetcher has its own page, and `<!-- api: fetchStats -->` becomes its reference at build
-  time** ([#50]), read through the TypeScript checker on `typescript/unstable/sync` (TypeDoc's peer
+  time** ([#50]), read through the TypeScript checker on `typescript/sync` (TypeDoc's peer
   range excludes TypeScript 7). **A fetcher with no page fails the build.** `astro dev` needs a
   restart to see a doc-comment edit, live refresh having cost more than restarts. Weigh the cost
   before extending this to the cards: a hand-written table with real prose beats a generated one

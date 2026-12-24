@@ -188,14 +188,14 @@ const renderCard = (
 
   // `null` is a total the fetch was not asked for, which the api always asks for when drawn.
   if (shows('releases') && totalReleases !== null) {
-    STATS['releases'] = {
+    STATS.releases = {
       icon: icons.tag,
       label: t.releases(),
       value: total(totalReleases),
     };
   }
   if (shows('commits') && totalCommits !== null) {
-    STATS['commits'] = {
+    STATS.commits = {
       icon: icons.commits,
       label: t.commits(),
       value: total(totalCommits),
@@ -204,14 +204,14 @@ const renderCard = (
 
   // A refused member count is `null`, and no row is better than a row reading "0".
   if (shows('members') && publicMembers !== null) {
-    STATS['members'] = {
+    STATS.members = {
       icon: icons.people,
       label: t.members(),
       value: publicMembers,
     };
   }
   if (shows('top_language')) {
-    STATS['top_language'] = {
+    STATS.top_language = {
       icon: icons.code,
       label: t.topLanguage(),
       value: topLanguage?.name ?? t.unspecifiedLanguage(),
@@ -219,7 +219,7 @@ const renderCard = (
   }
   if (shows('created')) {
     const year = new Date(createdAt).getUTCFullYear();
-    STATS['created'] = {
+    STATS.created = {
       icon: icons.calendar,
       label: t.created(),
       value: Number.isNaN(year) ? '—' : String(year),

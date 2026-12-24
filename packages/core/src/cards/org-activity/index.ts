@@ -211,7 +211,7 @@ const renderCard = (
 
   // A refused issue count is `null`, and no row is better than one carrying the PR count.
   if (issuesOpened !== null) {
-    STATS['issues_opened'] = {
+    STATS.issues_opened = {
       icon: icons.issues,
       label: t.issuesOpened(),
       value: issuesOpened,
@@ -220,7 +220,7 @@ const renderCard = (
   }
 
   if (issuesClosed !== null) {
-    STATS['issues_closed'] = {
+    STATS.issues_closed = {
       icon: icons.discussions_answered,
       label: t.issuesClosed(),
       value: issuesClosed,
@@ -229,7 +229,7 @@ const renderCard = (
   }
 
   if (shows('discussions_started')) {
-    STATS['discussions_started'] = {
+    STATS.discussions_started = {
       icon: icons.discussions_started,
       label: t.discussions(),
       value: discussionsOpened,
@@ -239,7 +239,7 @@ const renderCard = (
 
   // A commit count nobody asked the fetcher for is `null`, and no row is better than one reading "0".
   if (shows('commits') && commits !== null) {
-    STATS['commits'] = {
+    STATS.commits = {
       icon: icons.commits,
       label: t.commits(),
       value: commits,
