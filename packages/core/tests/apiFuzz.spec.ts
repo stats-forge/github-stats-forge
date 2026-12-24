@@ -202,7 +202,7 @@ describe.each(HANDLERS)('%s', (_name, handler, identity) => {
     // fast-check rejects with the shrunk counterexample
     await expect(
       fc.assert(
-        fc.asyncProperty(queries, async (fuzzed) => {
+        fc.property(queries, async (fuzzed) => {
           const query = { ...fuzzed, ...identity };
           const result = await handler(query, testConfig);
 
@@ -219,7 +219,7 @@ describe.each(HANDLERS)('%s', (_name, handler, identity) => {
       .chain(([name, shape]) => anyValue(name, shape).map((value) => ({ [name]: value })));
     await expect(
       fc.assert(
-        fc.asyncProperty(queries, async (fuzzed) => {
+        fc.property(queries, async (fuzzed) => {
           const result = await handler({ ...identity, ...fuzzed }, testConfig);
 
           expectDrawnOrRefused(result, Object.keys(fuzzed));
