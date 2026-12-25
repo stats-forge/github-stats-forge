@@ -9,7 +9,7 @@
 # Pinned by digest, because `26-alpine` is a moving tag; Renovate maintains it.
 # `$BUILDPLATFORM`: the install and the site build produce the same bytes on every architecture,
 # so they run natively once rather than under QEMU per target; only `runtime` is multi-arch.
-FROM --platform=$BUILDPLATFORM node:26-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS base
+FROM --platform=$BUILDPLATFORM node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS base
 
 WORKDIR /repo
 ENV PNPM_HOME=/pnpm
@@ -60,7 +60,7 @@ ENV SITE_BASE=/
 ENV SITE_SERVER=true
 RUN pnpm run docs:build
 
-FROM node:26-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5 AS runtime
+FROM node:26-alpine@sha256:5f34ae846dc28d3666d2929d94301a3cf79ca946c36f467525ee869dfb171e33 AS runtime
 
 LABEL org.opencontainers.image.title="github-stats-forge server"
 LABEL org.opencontainers.image.description="Serves the GitHub stats cards as SVG"
