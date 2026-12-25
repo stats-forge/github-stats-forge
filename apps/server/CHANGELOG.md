@@ -1,5 +1,15 @@
 # @stats-forge/github-stats-server
 
+## 0.12.1
+
+### 📝 Docs
+
+- Pin the stats-forge/github-stats-forge-action example to v0.20.0 ([#612](https://github.com/stats-forge/github-stats-forge/pull/612) by [@stats-forge-helper](https://github.com/apps/stats-forge-helper))
+
+### 🔨 Build
+
+- Update the node:26-alpine base image ([#633](https://github.com/stats-forge/github-stats-forge/pull/633) by [@marcalexiei](https://github.com/marcalexiei))
+
 ## 0.12.0
 
 ### ✨ Features
