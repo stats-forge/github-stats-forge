@@ -7,11 +7,17 @@ overrides:
   # no code of either package runs here, the site importing webawesome's components and
   # never the @lit-labs/ssr behind them.
   node-fetch: npm:node-fetch-native@^1.6.7
+  # The same @lit-labs/ssr asks for 7; an advisory is fixed only in 8.1.1.
+  '@lit-labs/ssr>parse5': ^8.1.1
+  '@parse5/tools>parse5': ^8.1.1
   # It asks for ^16 on behalf of a `validate` nothing here calls; the generator reads only its SDL.
   '@octokit/graphql-schema>graphql': ^17.0.0
   # svgo, under astro, still asks for 7; three advisories are fixed only in 8.1.0.
   # Drop it once svgo asks for 8.
   css-what: ^8.1.0
+  # svgo asks for 6, whose domutils 3 has six advisories; 7 takes the fixed 4.1.
+  # Drop it once svgo asks for 7.
+  'svgo>css-select': ^7.0.0
   # oxfmt's optional peer for .astro files asks for ^0.5, astro's own is 0.6: one compiler,
   # which formats the same. Drop it once oxfmt asks for 0.6, as
   # https://github.com/oxc-project/oxc/pull/31298 has it do.
