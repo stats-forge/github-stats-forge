@@ -30,7 +30,7 @@ const isRelative = (url: string): boolean =>
  * @returns The route, or nothing when the file is not a docs page.
  */
 const routeOf = (path: string | undefined): string | undefined => {
-  if (path === undefined || !path.startsWith(CONTENT_DIR)) {
+  if (!path?.startsWith(CONTENT_DIR)) {
     return undefined;
   }
   // An `index` page is served at its directory, at any depth.

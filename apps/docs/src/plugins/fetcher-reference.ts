@@ -3,16 +3,14 @@
  *
  * Nothing is written to disk, so it cannot be stale. Opening core's project costs ~110ms and each
  * fetcher then reads in single-digit ms, so it happens once per build behind the cache below.
- *
- * Rides `typescript/unstable/sync`, unstable by name: the docs build is what notices it moving.
  */
 
 import { readdirSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { API, SignatureKind, SymbolFlags } from 'typescript/unstable/sync';
-import type { Checker, Symbol as TsSymbol } from 'typescript/unstable/sync';
+import { API, SignatureKind, SymbolFlags } from 'typescript/sync';
+import type { Checker, Symbol as TsSymbol } from 'typescript/sync';
 
 const REPO_ROOT = fileURLToPath(new URL('../../../../', import.meta.url));
 const CORE_CONFIG = resolve(REPO_ROOT, 'packages/core/tsconfig.json');
@@ -50,38 +48,30 @@ const pageFor = (name: string): string =>
 const read = (checker: Checker, exported: TsSymbol): Fetcher => {
   // The entry point re-exports, so the doc comment hangs off the aliased symbol.
   const symbol = checker.getAliasedSymbol(exported);
-  const type = checker.getTypeOfSymbol(symbol);
-  const [signature] =
-    type === undefined ? [] : checker.getSignaturesOfType(type, SignatureKind.Call);
+  const [signature] = checker.getSignaturesOfType(
+    checker.getTypeOfSymbol(symbol),
+    SignatureKind.Call,
+  );
   if (!signature) {
     throw new Error(`${exported.name} is exported but is not callable`);
   }
 
-  /** @returns How the page prints a type, or `unknown` when the checker has none. */
-  const typeOf = (of: TsSymbol): string => {
-    const resolved = checker.getTypeOfSymbol(of);
-    return resolved === undefined ? 'unknown' : checker.typeToString(resolved);
-  };
-
   // A destructured parameter carries no names, so the options are its type's properties —
   // which is also where the `/** */` on each declaration ends up.
-  const optionsType = checker.getParameterType(signature, 0);
-  const options = (optionsType === undefined ? [] : checker.getPropertiesOfType(optionsType)).map(
-    (property): Option => ({
+  const options = checker
+    .getPropertiesOfType(checker.getParameterType(signature, 0))
+    .map((property): Option => ({
       name: property.name,
-      type: typeOf(property),
+      type: checker.typeToString(checker.getTypeOfSymbol(property)),
       optional: hasFlag(property.flags, SymbolFlags.Optional),
       doc: property.getDocumentationComment(checker),
-    }),
-  );
-
-  const returnType = checker.getReturnTypeOfSignature(signature);
+    }));
 
   return {
     name: exported.name,
     summary: symbol.getDocumentationComment(checker),
     options,
-    returnType: returnType === undefined ? 'unknown' : checker.typeToString(returnType),
+    returnType: checker.typeToString(checker.getReturnTypeOfSignature(signature)),
     returns:
       symbol
         .getJsDocTags(checker)
@@ -100,7 +90,7 @@ const read = (checker: Checker, exported: TsSymbol): Fetcher => {
 const readAll = (): Map<string, Fetcher> => {
   const api = new API({ cwd: REPO_ROOT });
   try {
-    const snapshot = api.updateSnapshot({ openProjects: [CORE_CONFIG] });
+    const snapshot = api.createSnapshot({ openProjects: [CORE_CONFIG] });
     const [project] = snapshot.getProjects();
     if (!project) {
       throw new Error(`No project opened for ${CORE_CONFIG}`);

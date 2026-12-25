@@ -31,7 +31,7 @@
     "@types/node": "26.6.12",
     "oxfmt": "catalog:default",
     "starlight-links-validator": "0.27.2",
-    "typescript": "7.0.2"
+    "typescript": "7.1.2"
   },
   "engines": {
     "node": "^24 || >=26"
