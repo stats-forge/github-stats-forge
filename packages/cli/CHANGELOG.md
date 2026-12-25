@@ -1,5 +1,11 @@
 # @stats-forge/github-stats-forge-cli
 
+## 0.10.0
+
+### 💥 Breaking changes
+
+- Update the @inquirer prompts, which need Node 24.15 or later ([#634](https://github.com/stats-forge/github-stats-forge/pull/634) by [@marcalexiei](https://github.com/marcalexiei))
+
 ## 0.9.2
 
 ### 📦 Dependencies
