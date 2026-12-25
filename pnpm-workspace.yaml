@@ -22,8 +22,8 @@ allowBuilds:
 
 catalog:
   '@vitest/coverage-v8': 5.1.2
-  jsdom: 31.2.0
-  oxfmt: 0.83.0
+  jsdom: 31.3.0
+  oxfmt: 0.84.0
   vitest: 5.1.2
 
 # Deliberately stricter than pnpm's 1440 default (3 days vs 1)
