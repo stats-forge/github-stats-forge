@@ -94,7 +94,7 @@
     "@testing-library/jest-dom": "8.0.0",
     "@types/node": "26.6.12",
     "@uppercod/css-to-object": "1.1.1",
-    "fast-check": "4.11.0",
+    "fast-check": "5.0.1",
     "graphql": "17.1.0",
     "js-yaml": "5.6.1",
     "jsdom": "catalog:default",
