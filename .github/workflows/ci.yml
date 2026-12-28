@@ -197,7 +197,7 @@ jobs:
           done
           curl -sf http://127.0.0.1:9000/healthz
           # no token, so this draws the `no_tokens` card — route, renderer and headers all the same
-          curl -s -D- -o /dev/null 'http://127.0.0.1:9000/api/stats?username=x' | tee /dev/stderr | grep -q 'card-error-code: no_tokens'
+          curl -s -D- -o /dev/null 'http://127.0.0.1:9000/api/stats?username=x' | tee /dev/stderr | grep 'card-error-code: no_tokens'
           docker rm -f cards
 
   github-actions-audit:
