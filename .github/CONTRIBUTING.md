@@ -2,6 +2,8 @@
 
 ## Local Development
 
+Set up Node.js and pnpm first: <https://marcalexiei.github.io/contribute/setup-pnpm-nvm.html>
+
 ```bash
 pnpm install
 pnpm run build:packages
@@ -69,6 +71,14 @@ pnpm --filter ./packages/core/ run generate-graphql-types
 CI runs `pnpm --filter ./packages/core/ run check-graphql-types`,
 which fails if the committed types no longer match the queries.
 Never edit the generated files by hand — change the `.graphql` file and regenerate.
+
+## Commit Rules
+
+<https://marcalexiei.github.io/contribute/commit-rules.html>
+
+## Changesets and Releases
+
+<https://marcalexiei.github.io/contribute/release-changesets.html>
 
 ## Workflows That Commit
 
