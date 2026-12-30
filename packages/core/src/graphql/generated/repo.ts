@@ -12,7 +12,7 @@ export type RepoInfoFragment = {
   stargazerCount: number;
   description: string | null;
   forkCount: number;
-  primaryLanguage: { color: string | null; id: string; name: string } | null;
+  primaryLanguage: { color: string | null; name: string } | null;
   repositoryTopics?: { nodes: Array<{ topic: { name: string } } | null> | null };
 };
 
@@ -33,7 +33,7 @@ export type GetRepoQuery = {
       stargazerCount: number;
       description: string | null;
       forkCount: number;
-      primaryLanguage: { color: string | null; id: string; name: string } | null;
+      primaryLanguage: { color: string | null; name: string } | null;
       repositoryTopics?: { nodes: Array<{ topic: { name: string } } | null> | null };
     } | null;
   } | null;
@@ -47,7 +47,7 @@ export type GetRepoQuery = {
       stargazerCount: number;
       description: string | null;
       forkCount: number;
-      primaryLanguage: { color: string | null; id: string; name: string } | null;
+      primaryLanguage: { color: string | null; name: string } | null;
       repositoryTopics?: { nodes: Array<{ topic: { name: string } } | null> | null };
     } | null;
   } | null;
@@ -76,7 +76,6 @@ fragment RepoInfo on Repository {
   description
   primaryLanguage {
     color
-    id
     name
   }
   forkCount

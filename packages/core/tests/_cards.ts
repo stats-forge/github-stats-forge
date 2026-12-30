@@ -36,7 +36,7 @@ const repoData: RepositoryData = {
   name: 'convoychat',
   nameWithOwner: 'anuraghazra/convoychat',
   description: 'Help us take over the world!',
-  primaryLanguage: { color: '#2b7489', id: '1', name: 'TypeScript' },
+  primaryLanguage: { color: '#2b7489', name: 'TypeScript' },
   isTemplate: false,
   isArchived: false,
   isPrivate: false,
