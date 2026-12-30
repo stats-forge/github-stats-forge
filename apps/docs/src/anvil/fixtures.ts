@@ -287,7 +287,6 @@ const userInfo = (): Body<UserInfoQuery> => ({
       repositoryDiscussionComments: total(27),
       contributionsCollection: { contributionYears: CONTRIBUTION_YEARS.toReversed() },
       repositories: {
-        totalCount: 58,
         nodes: USER_REPOS.map(({ name, stars }) => ({
           name,
           nameWithOwner: `${SAMPLE.username}/${name}`,
