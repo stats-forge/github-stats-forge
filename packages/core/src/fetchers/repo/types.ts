@@ -8,7 +8,6 @@ import type { RepoUserStats } from '../stats/types.ts';
 type RepoInfo = Omit<RepoInfoFragment, 'primaryLanguage' | 'repositoryTopics'> & {
   primaryLanguage: {
     color: string | null;
-    id?: string;
     name: string | null;
   } | null;
   /** The topics' names, in GitHub's order; only present when `include_topics` is set. */

@@ -17,7 +17,6 @@ describe('repo fetcher types', () => {
       description: 'Help us take over the world!',
       primaryLanguage: {
         color: '#2b7489',
-        id: 'MDg6TGFuZ3VhZ2UyODc=',
         name: 'TypeScript',
       },
       forkCount: 100,

@@ -18,7 +18,7 @@ const repository: RepoInfoFragment = {
   isTemplate: false,
   stargazerCount: 38_000,
   description: 'Help us take over the world! React + TS + GraphQL Chat App',
-  primaryLanguage: { color: '#2b7489', id: 'MDg6TGFuZ3VhZ2UyODc=', name: 'TypeScript' },
+  primaryLanguage: { color: '#2b7489', name: 'TypeScript' },
   forkCount: 100,
 };
 

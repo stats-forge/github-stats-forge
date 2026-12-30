@@ -8,7 +8,6 @@ fragment RepoInfo on Repository {
   description
   primaryLanguage {
     color
-    id
     name
   }
   forkCount

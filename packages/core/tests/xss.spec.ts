@@ -32,7 +32,7 @@ vi.mock(import('../src/fetchers/repo/index.ts'), () => ({
     nameWithOwner: SCRIPT,
     name: SCRIPT,
     description: SCRIPT,
-    primaryLanguage: { color: '#2b7489', id: SCRIPT, name: SCRIPT },
+    primaryLanguage: { color: '#2b7489', name: SCRIPT },
     isPrivate: false,
     isArchived: false,
     isTemplate: false,

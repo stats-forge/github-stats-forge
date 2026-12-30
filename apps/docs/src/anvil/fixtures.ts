@@ -402,7 +402,7 @@ const getRepo = (): Body<GetRepoQuery> => ({
         stargazerCount: 4821,
         description:
           'Tempers flaky test suites :fire: reruns them, quarantines the stubborn ones and reports the tests that only fail on Fridays.',
-        primaryLanguage: { ...language('Rust'), id: 'MDg6TGFuZ3VhZ2UyNTA=' },
+        primaryLanguage: language('Rust'),
         forkCount: 312,
         repositoryTopics: {
           nodes: ['testing', 'ci', 'flaky-tests', 'rust'].map((name) => ({ topic: { name } })),
