@@ -43,9 +43,9 @@ const user_stats: QueryUser<UserInfoQuery> = {
   repositoryDiscussionComments: { totalCount: 40 },
   repositories: {
     nodes: [
-      { name: 'test-repo-1', nameWithOwner: 'anuraghazra/test-repo-1', stargazerCount: 100 },
-      { name: 'test-repo-2', nameWithOwner: 'anuraghazra/test-repo-2', stargazerCount: 100 },
-      { name: 'test-repo-3', nameWithOwner: 'anuraghazra/test-repo-3', stargazerCount: 100 },
+      { nameWithOwner: 'anuraghazra/test-repo-1', stargazerCount: 100 },
+      { nameWithOwner: 'anuraghazra/test-repo-2', stargazerCount: 100 },
+      { nameWithOwner: 'anuraghazra/test-repo-3', stargazerCount: 100 },
     ],
     pageInfo: {
       hasNextPage: true,
@@ -83,8 +83,8 @@ const data_without_pull_requests: GraphQLBody<UserInfoQuery> = {
 
 const repo_page: RepoStarsFragment['repositories'] = {
   nodes: [
-    { name: 'test-repo-4', nameWithOwner: 'anuraghazra/test-repo-4', stargazerCount: 50 },
-    { name: 'test-repo-5', nameWithOwner: 'anuraghazra/test-repo-5', stargazerCount: 50 },
+    { nameWithOwner: 'anuraghazra/test-repo-4', stargazerCount: 50 },
+    { nameWithOwner: 'anuraghazra/test-repo-5', stargazerCount: 50 },
   ],
   pageInfo: {
     hasNextPage: false,
@@ -123,11 +123,11 @@ const data_repo_zero_stars: GraphQLBody<UserReposQuery> = {
     user: {
       repositories: {
         nodes: [
-          { name: 'test-repo-1', nameWithOwner: 'anuraghazra/test-repo-1', stargazerCount: 100 },
-          { name: 'test-repo-2', nameWithOwner: 'anuraghazra/test-repo-2', stargazerCount: 100 },
-          { name: 'test-repo-3', nameWithOwner: 'anuraghazra/test-repo-3', stargazerCount: 100 },
-          { name: 'test-repo-4', nameWithOwner: 'anuraghazra/test-repo-4', stargazerCount: 0 },
-          { name: 'test-repo-5', nameWithOwner: 'anuraghazra/test-repo-5', stargazerCount: 0 },
+          { nameWithOwner: 'anuraghazra/test-repo-1', stargazerCount: 100 },
+          { nameWithOwner: 'anuraghazra/test-repo-2', stargazerCount: 100 },
+          { nameWithOwner: 'anuraghazra/test-repo-3', stargazerCount: 100 },
+          { nameWithOwner: 'anuraghazra/test-repo-4', stargazerCount: 0 },
+          { nameWithOwner: 'anuraghazra/test-repo-5', stargazerCount: 0 },
         ],
         pageInfo: {
           hasNextPage: true,

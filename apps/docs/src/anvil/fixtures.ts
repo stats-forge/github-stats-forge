@@ -288,7 +288,6 @@ const userInfo = (): Body<UserInfoQuery> => ({
       contributionsCollection: { contributionYears: CONTRIBUTION_YEARS.toReversed() },
       repositories: {
         nodes: USER_REPOS.map(({ name, stars }) => ({
-          name,
           nameWithOwner: `${SAMPLE.username}/${name}`,
           stargazerCount: stars,
         })),
