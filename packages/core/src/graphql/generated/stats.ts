@@ -5,11 +5,11 @@ import { graphqlDocument } from '../graphqlDocument.ts';
 import type * as Types from './common.ts';
 /** Internal type. DO NOT USE DIRECTLY. */
 type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
-export type RepoNodeFragment = { name: string; nameWithOwner: string; stargazerCount: number };
+export type RepoNodeFragment = { nameWithOwner: string; stargazerCount: number };
 
 export type RepoStarsFragment = {
   repositories: {
-    nodes: Array<{ name: string; nameWithOwner: string; stargazerCount: number } | null> | null;
+    nodes: Array<{ nameWithOwner: string; stargazerCount: number } | null> | null;
     pageInfo: { hasNextPage: boolean; endCursor: string | null };
   };
 };
@@ -27,7 +27,7 @@ export type UserReposQueryVariables = Exact<{
 export type UserReposQuery = {
   user: {
     repositories: {
-      nodes: Array<{ name: string; nameWithOwner: string; stargazerCount: number } | null> | null;
+      nodes: Array<{ nameWithOwner: string; stargazerCount: number } | null> | null;
       pageInfo: { hasNextPage: boolean; endCursor: string | null };
     };
   } | null;
@@ -64,7 +64,7 @@ export type UserInfoQuery = {
     repositoryDiscussionComments?: { totalCount: number };
     contributionsCollection: { contributionYears: Array<number> };
     repositories: {
-      nodes: Array<{ name: string; nameWithOwner: string; stargazerCount: number } | null> | null;
+      nodes: Array<{ nameWithOwner: string; stargazerCount: number } | null> | null;
       pageInfo: { hasNextPage: boolean; endCursor: string | null };
     };
   } | null;
@@ -117,7 +117,6 @@ fragment RepoStars on User {
   }
 }
 fragment RepoNode on Repository {
-  name
   nameWithOwner
   stargazerCount
 }`);
@@ -182,7 +181,6 @@ fragment RepoStars on User {
   }
 }
 fragment RepoNode on Repository {
-  name
   nameWithOwner
   stargazerCount
 }`);
