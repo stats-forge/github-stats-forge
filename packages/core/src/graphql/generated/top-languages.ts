@@ -8,7 +8,6 @@ type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
 export type TopLanguageFragment = { size: number; node: { color: string | null; name: string } };
 
 export type TopLanguagesRepositoryFragment = {
-  name: string;
   nameWithOwner: string;
   pushedAt: string | null;
   languages: {
@@ -31,7 +30,6 @@ export type TopLanguagesQuery = {
     repositories: {
       pageInfo: { hasNextPage: boolean; endCursor: string | null };
       nodes: Array<{
-        name: string;
         nameWithOwner: string;
         pushedAt: string | null;
         languages: {
@@ -66,7 +64,6 @@ query topLanguages($login: String!, $ownerAffiliations: [RepositoryAffiliation],
   }
 }
 fragment TopLanguagesRepository on Repository {
-  name
   nameWithOwner
   pushedAt
   languages(first: 10, orderBy: { field: SIZE, direction: DESC }) {

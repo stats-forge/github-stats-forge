@@ -24,7 +24,6 @@ const data_langs: GraphQLBody<TopLanguagesQuery> = {
         pageInfo: { hasNextPage: false, endCursor: null },
         nodes: [
           {
-            name: 'test-repo-1',
             nameWithOwner: 'anuraghazra/test-repo-1',
             pushedAt: '2026-01-01T00:00:00Z',
             languages: {
@@ -32,7 +31,6 @@ const data_langs: GraphQLBody<TopLanguagesQuery> = {
             },
           },
           {
-            name: 'test-repo-2',
             nameWithOwner: 'anuraghazra/test-repo-2',
             pushedAt: '2026-01-01T00:00:00Z',
             languages: {
@@ -40,7 +38,6 @@ const data_langs: GraphQLBody<TopLanguagesQuery> = {
             },
           },
           {
-            name: 'test-repo-3',
             nameWithOwner: 'anuraghazra/test-repo-3',
             pushedAt: '2026-01-01T00:00:00Z',
             languages: {
@@ -48,7 +45,6 @@ const data_langs: GraphQLBody<TopLanguagesQuery> = {
             },
           },
           {
-            name: 'test-repo-4',
             nameWithOwner: 'anuraghazra/test-repo-4',
             pushedAt: '2026-01-01T00:00:00Z',
             languages: {
@@ -83,7 +79,6 @@ const repoPage = (
         pageInfo: { hasNextPage: endCursor !== null, endCursor },
         nodes: [
           {
-            name: lang,
             nameWithOwner: `anuraghazra/${lang}`,
             pushedAt,
             languages: { edges: [{ size: 100, node: { color: '#000', name: lang } }] },

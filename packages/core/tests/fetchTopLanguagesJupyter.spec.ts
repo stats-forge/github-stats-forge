@@ -71,7 +71,6 @@ const notebookRepo = (
   jupyterBytes: number,
   ...others: Array<TopLanguageFragment>
 ): TopLanguagesRepositoryFragment => ({
-  name,
   nameWithOwner: `anuraghazra/${name}`,
   pushedAt: '2026-01-01T00:00:00Z',
   languages: {
