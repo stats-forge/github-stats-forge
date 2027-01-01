@@ -52,7 +52,7 @@ describe('CardError.because', () => {
     CardError.because('graphql_failed', { subject: 'stats data' }),
     CardError.because('org_activity_issues_forbidden'),
     CardError.because('org_calendar_issues_forbidden'),
-    CardError.because('org_members_forbidden'),
+    CardError.because('org_members_unavailable'),
     CardError.because('rate_limited'),
     CardError.because('stats_search_count_unavailable'),
     CardError.because('tokens_missing'),

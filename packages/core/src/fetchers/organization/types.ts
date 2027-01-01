@@ -28,7 +28,7 @@ export interface OrganizationData {
   /**
    * Members GitHub shows publicly.
    * Membership is private by default, so this counts fewer people than the organization has.
-   * `null` when the token may not read them, which is the card's cue to leave the stat out.
+   * `null` unless the fetch was asked to count them.
    */
   publicMembers: number | null;
   /** The language most of those repositories name as their primary one, `null` when none do. */

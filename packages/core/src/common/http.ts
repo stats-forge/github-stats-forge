@@ -30,7 +30,7 @@ type GraphQLResponse<TResult> = HttpResponse<{
   errors?: Array<{
     type?: string;
     message?: string;
-    /** The field the error is about, from the operation root: `['organization', 'membersWithRole']`. */
+    /** The field the error is about, from the operation root: `['user', 'repositories']`. */
     path?: Array<string | number>;
   }>;
 }>;

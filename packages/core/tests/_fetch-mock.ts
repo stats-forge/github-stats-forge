@@ -10,8 +10,8 @@ interface MockRequest {
   data: string | undefined;
 }
 
-/** Status and body a handler answers with, in the order `[status, body]`. */
-type ReplyResult = [number, unknown?];
+/** What a handler answers with, in the order `[status, body, headers]`. */
+type ReplyResult = [number, unknown?, (Record<string, string> | undefined)?];
 
 type ReplyFn = (request: MockRequest) => ReplyResult | Promise<ReplyResult>;
 
@@ -40,11 +40,11 @@ const matches = (handler: Handler, request: MockRequest): boolean => {
 /** Registers what one matcher answers with. Every method returns the mock, so calls chain. */
 interface Registrar {
   reply: {
-    (status: number, body?: unknown): FetchMock;
+    (status: number, body?: unknown, headers?: Record<string, string>): FetchMock;
     (fn: ReplyFn): FetchMock;
   };
   replyOnce: {
-    (status: number, body?: unknown): FetchMock;
+    (status: number, body?: unknown, headers?: Record<string, string>): FetchMock;
     (fn: ReplyFn): FetchMock;
   };
   networkError: () => FetchMock;
@@ -52,9 +52,9 @@ interface Registrar {
 
 /** Turns either `reply` form — a status plus a body, or a function — into one reply function. */
 const asReplyFn =
-  (statusOrFn: number | ReplyFn, body: unknown): ReplyFn =>
+  (statusOrFn: number | ReplyFn, body: unknown, headers?: Record<string, string>): ReplyFn =>
   async (request) =>
-    typeof statusOrFn === 'function' ? statusOrFn(request) : [statusOrFn, body];
+    typeof statusOrFn === 'function' ? statusOrFn(request) : [statusOrFn, body, headers];
 
 /**
  * Stands in for the transport a `CardConfig` carries, with the surface
@@ -98,9 +98,10 @@ class FetchMock {
       this.handlers.splice(index, 1);
     }
 
-    const [status, body] = await handler.reply(request);
+    const [status, body, headers] = await handler.reply(request);
     return new Response(body === undefined ? '' : JSON.stringify(body), {
       status,
+      ...(headers && { headers }),
     });
   };
 
@@ -122,10 +123,10 @@ class FetchMock {
     };
 
     return {
-      reply: (statusOrFn: number | ReplyFn, body?: unknown) =>
-        add(asReplyFn(statusOrFn, body), false),
-      replyOnce: (statusOrFn: number | ReplyFn, body?: unknown) =>
-        add(asReplyFn(statusOrFn, body), true),
+      reply: (statusOrFn: number | ReplyFn, body?: unknown, headers?: Record<string, string>) =>
+        add(asReplyFn(statusOrFn, body, headers), false),
+      replyOnce: (statusOrFn: number | ReplyFn, body?: unknown, headers?: Record<string, string>) =>
+        add(asReplyFn(statusOrFn, body, headers), true),
       networkError: () =>
         add(() => {
           throw new TypeError('Network Error');

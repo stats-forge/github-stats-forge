@@ -463,7 +463,6 @@ const getOrganization = (): Body<GetOrganizationQuery> => ({
         })),
       },
     },
-    members: { membersWithRole: total(37) },
   },
 });
 
@@ -652,6 +651,14 @@ const fixtureFetch: FetchLike = async (input, init) => {
 
   if (url.pathname.includes('/git/blobs/')) {
     return Promise.resolve(Response.json(notebook()));
+  }
+
+  if (url.pathname.endsWith('/public_members')) {
+    return Promise.resolve(
+      Response.json([{}], {
+        headers: { link: `<${url.origin}${url.pathname}?per_page=1&page=37>; rel="last"` },
+      }),
+    );
   }
 
   if (url.pathname.startsWith('/search/')) {

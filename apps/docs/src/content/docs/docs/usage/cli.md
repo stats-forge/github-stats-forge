@@ -54,8 +54,7 @@ The WakaTime card reads `wakatime.com` alone unless `WAKATIME_HOSTS` lists the h
 [self-hosted instance](../self-hosting/#pinning-it-to-yourself):
 `WAKATIME_HOSTS=wakatime.com,localhost:3000`.
 
-The `GITHUB_TOKEN` a workflow is given cannot read gists or an organization's members, so the gist
-and organization cards need a token of your own.
+The `GITHUB_TOKEN` a workflow is given cannot read gists, so the gist card needs a token of your own.
 
 A token spelled out on the command line lands in your shell history, so prefer `--pat "$token"`, or
 the prompt, which hides what you type.

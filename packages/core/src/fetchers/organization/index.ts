@@ -10,6 +10,7 @@ import type {
   OrgRepoInfoFragment,
 } from '../../graphql/generated/organization.ts';
 
+import { fetchPublicMembers } from './members.ts';
 import type { OrganizationData } from './types.ts';
 
 const fetcher = createGraphQLFetcher(GetOrganizationDocument);
@@ -62,19 +63,6 @@ const topLanguage = (
 };
 
 /**
- * The member count is the one field here a token can be refused:
- * it needs the organization `Members` permission, which an app installation token rarely carries.
- * The query asks for it under a root of its own, `members`, so the refusal nulls that root alone
- * and the card drops the stat instead of failing whole.
- *
- * @returns Whether the member count is all the response was refused.
- */
-const onlyMembersForbidden = (
-  errors: NonNullable<GraphQLResponse<unknown>['data']['errors']>,
-): boolean =>
-  errors.every((error) => error.type === 'FORBIDDEN' && error.path?.at(-1) === 'membersWithRole');
-
-/**
  * Fetch an organization and the totals of its public repositories.
  *
  * Only public, non-fork repositories are counted, most-starred first: at most 500,
@@ -85,17 +73,13 @@ const onlyMembersForbidden = (
 const fetchOrganization = async (
   {
     org,
-    require_members = false,
+    include_members = false,
     include_releases = false,
     include_commits = false,
   }: {
     org: string | undefined;
-    /**
-     * Whether a refused member count fails the whole fetch rather than dropping the stat.
-     * The card draws the row only under `show=members`, so only that query has anything
-     * to be told; without it a refusal is the operator's business and not the caller's.
-     */
-    require_members?: boolean | undefined;
+    /** Whether to count public members, which takes a REST request. */
+    include_members?: boolean | undefined;
     /** Whether to count releases, which costs GitHub enough to shrink the walk. */
     include_releases?: boolean | undefined;
     /** Whether to count default-branch commits, which costs GitHub enough to shrink the walk. */
@@ -107,9 +91,7 @@ const fetchOrganization = async (
 
   const repos: Array<OrgRepoInfoFragment> = [];
   let organization: Organization | undefined;
-  let publicMembers: number | null;
   let after: string | null = null;
-  let membersForbidden = false;
   const { pageSize, maxRepos } = include_releases || include_commits ? WALK.heavy : WALK.light;
 
   do {
@@ -126,31 +108,23 @@ const fetchOrganization = async (
       config,
     );
     if (res.data.errors) {
-      if (!onlyMembersForbidden(res.data.errors)) {
-        throw fromOrgGraphQL(res.data.errors, res.statusText, 'organization data', config.logger);
-      }
-      if (require_members) {
-        throw CardError.because('org_members_forbidden');
-      }
-      // the walk can page five times, and one refusal is worth saying once
-      if (!membersForbidden) {
-        config.logger.error(
-          `Member count dropped: this token may not read the members of ${org}. Grant it the organization \`Members\` permission to draw that row. GitHub said: ${res.data.errors[0]?.message ?? 'Forbidden'}`,
-        );
-      }
-      membersForbidden = true;
+      throw fromOrgGraphQL(res.data.errors, res.statusText, 'organization data', config.logger);
     }
 
     organization = res.data.data.organization ?? undefined;
     if (!organization) {
       throw CardError.because('org_not_found');
     }
-    publicMembers = res.data.data.members?.membersWithRole.totalCount ?? null;
 
     repos.push(...(organization.repositories.nodes ?? []).filter((node) => node !== null));
     const { hasNextPage, endCursor } = organization.repositories.pageInfo;
     after = hasNextPage ? endCursor : null;
   } while (after !== null && repos.length < maxRepos);
+
+  // GitHub's own spelling, so one typed in another case shares the answer a host kept
+  const publicMembers = include_members
+    ? await fetchPublicMembers(organization.login, config)
+    : null;
 
   const sum = (count: (repo: OrgRepoInfoFragment) => number): number =>
     repos.reduce((total, repo) => total + count(repo), 0);

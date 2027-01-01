@@ -5,11 +5,13 @@
 
 import type { FetchLike } from '@stats-forge/github-stats-forge-core/api';
 
-/** An answer as core reads it: its status and its body, never its headers. */
+/** An answer as core reads it: its status, its body, and the one header it asks for. */
 interface Answer {
   status: number;
   statusText: string;
   body: string;
+  /** What a REST list is counted from. */
+  link: string | null;
 }
 
 interface HeldAnswer {
@@ -138,6 +140,7 @@ const holdingUpstream = (
           status: response.status,
           statusText: response.statusText,
           body: await response.text(),
+          link: response.headers.get('link'),
         };
       };
       entry = { expiresAt: now + ttlSeconds * 1000, answer: ask(), init, size: 0 };
@@ -156,7 +159,11 @@ const holdingUpstream = (
       }
       throw error;
     }
-    return new Response(landed.body, { status: landed.status, statusText: landed.statusText });
+    return new Response(landed.body, {
+      status: landed.status,
+      statusText: landed.statusText,
+      ...(landed.link !== null && { headers: { link: landed.link } }),
+    });
   };
 };
 

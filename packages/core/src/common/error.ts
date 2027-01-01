@@ -87,12 +87,12 @@ const FAILURES = {
     message: 'Invalid organization provided.',
     param: 'org',
   }),
-  org_members_forbidden: (): Failure => ({
-    code: 'forbidden',
+  org_members_unavailable: (): Failure => ({
+    code: 'upstream',
     retryable: true,
-    message: 'Missing token permission',
-    secondaryMessage:
-      'The token needs the organization "Members" permission, or drop "show=members"',
+    message: 'Could not fetch the public members from GitHub.',
+    secondaryMessage: TRY_AGAIN_LATER,
+    reportable: false,
   }),
   /** The card, as "Could not render ___ card." reads. */
   org_no_stats: ({ card }: { card: string }): Failure => ({
