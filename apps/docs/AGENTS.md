@@ -52,7 +52,8 @@ carries a server changeset.
 ## Pages and links
 
 - **Every card page ends with a `## Token security` section**: what the card does with private
-  repositories, which token to use and where it goes. `usage/tokens.md` has the same for every card in
+  repositories, which token to use, where it goes, and a table of what each kind of token gets. Lead
+  with a fine-grained token, never a classic one. `usage/tokens.md` has the same for every card in
   one table; change both.
 - **Every page is markdown except the anvil, an application** ([#58]): `src/pages/anvil.astro`
   renders through `<StarlightPage>` to carry a `<script>`. **Nothing validates its links.**

@@ -156,7 +156,17 @@ percentile, and the percentile the level: `S` is the top 1%, then `A+` 12.5%, `A
   is given [`--include-private`](../../usage/cli/#private-repositories).
 - **Private contributions**: `show=contributions` includes them when your GitHub profile shows them,
   whatever the token.
-- **Token to use**: a [classic token](https://github.com/settings/tokens/new) with no scopes. It
-  draws the whole card and cannot read a private repository, so none is counted.
+- **Token to use**: a [fine-grained token](https://github.com/settings/personal-access-tokens/new)
+  with access to **Public repositories** alone. It draws the whole card and cannot read a private
+  repository.
 - **Where it goes**: a secret or an env file, never a URL, a README or a command you type. See
   [Where it goes](../../usage/tokens/#where-it-goes).
+
+### What each token gets
+
+| Token                                        | What it draws  | Private repositories              |
+| -------------------------------------------- | -------------- | --------------------------------- |
+| Fine-grained, **Public repositories** access | the whole card | cannot be read                    |
+| Fine-grained, private repositories selected  | the whole card | the ones you select are counted   |
+| Classic, no scopes                           | the whole card | cannot be read                    |
+| Classic, `repo` scope                        | the whole card | every one you can read is counted |

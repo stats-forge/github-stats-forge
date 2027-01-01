@@ -30,6 +30,15 @@ Plus the [common options](../../customization/common-options/).
 
 - **Private repositories**: none is read, a gist being no repository. A secret gist is not private:
   anyone who has its id can open it, and a card's URL carries the id.
-- **Token to use**: a [classic token](https://github.com/settings/tokens/new) with no scopes.
+- **Token to use**: a [fine-grained token](https://github.com/settings/personal-access-tokens/new)
+  with access to **Public repositories** alone.
 - **Where it goes**: a secret or an env file, never a URL, a README or a command you type. See
   [Where it goes](../../usage/tokens/#where-it-goes).
+
+### What each token gets
+
+| Token                  | What it draws                    |
+| ---------------------- | -------------------------------- |
+| Fine-grained           | the whole card                   |
+| Classic, no scopes     | the whole card                   |
+| Actions `GITHUB_TOKEN` | nothing: GitHub refuses it gists |

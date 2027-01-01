@@ -41,9 +41,8 @@ Plus the [common options](../../customization/common-options/).
 
 ## The token it needs
 
-A classic token with no scopes draws the public totals; `show=members` needs the organization
-**Members** permission, and draws an error without it. See
-[the organization cards](../../usage/tokens/#the-organization-cards) for each kind of token.
+Any token draws the public totals. `show=members` can need the organization **Members** permission,
+and draws an error without it: see [What each token gets](#what-each-token-gets).
 
 ## What the totals count
 
@@ -71,6 +70,18 @@ Three of them need spelling out:
 
 - **Private repositories**: never counted, even when the token can read them, and no setting changes
   that.
-- **Token to use**: one with no more than [the card needs](#the-token-it-needs).
+- **Token to use**: a [fine-grained token](https://github.com/settings/personal-access-tokens/new)
+  with access to **Public repositories** alone. It draws the whole card and cannot read a private
+  repository.
 - **Where it goes**: a secret or an env file, never a URL, a README or a command you type. See
   [Where it goes](../../usage/tokens/#where-it-goes).
+
+### What each token gets
+
+| Token                                   | What it draws                                                 | Private repositories |
+| --------------------------------------- | ------------------------------------------------------------- | -------------------- |
+| Fine-grained, owned by you              | the whole card                                                | never counted        |
+| Fine-grained, owned by the organization | the whole card; `show=members` needs `Members: Read`          | never counted        |
+| Classic, no scopes                      | everything but `show=members`, which needs `read:org`         | never counted        |
+| GitHub App installation                 | the whole card; `show=members` needs the `Members` permission | never counted        |
+| Actions `GITHUB_TOKEN`                  | everything but `show=members`                                 | never counted        |

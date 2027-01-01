@@ -44,7 +44,17 @@ Plus the [common options](../../customization/common-options/).
 
 - **Private repositories**: never drawn, even when the token can read them, and no setting changes
   that. The card reports one as not found.
-- **Token to use**: a [classic token](https://github.com/settings/tokens/new) with no scopes. It
-  draws the whole card and cannot read a private repository.
+- **Token to use**: a [fine-grained token](https://github.com/settings/personal-access-tokens/new)
+  with access to **Public repositories** alone. It draws the whole card and cannot read a private
+  repository.
 - **Where it goes**: a secret or an env file, never a URL, a README or a command you type. See
   [Where it goes](../../usage/tokens/#where-it-goes).
+
+### What each token gets
+
+| Token                                        | What it draws  | Private repositories |
+| -------------------------------------------- | -------------- | -------------------- |
+| Fine-grained, **Public repositories** access | the whole card | cannot be read       |
+| Fine-grained, private repositories selected  | the whole card | never drawn          |
+| Classic, no scopes                           | the whole card | cannot be read       |
+| Classic, `repo` scope                        | the whole card | never drawn          |

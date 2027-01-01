@@ -3,25 +3,38 @@ title: GitHub tokens
 description: Which token each card needs, where it goes, and how several share the rate limit.
 ---
 
-Every card but [WakaTime](../../cards/wakatime/) reads the GitHub API, which needs a personal
-access token. The cards only read, so a
-[classic token](https://github.com/settings/tokens/new) with no scopes draws every card about a
-user, a repository or a gist.
+Every card but [WakaTime](../../cards/wakatime/) reads the GitHub API, which needs a token. The cards
+only read public data unless you let them read more, so the safest token is one that can do no more:
 
-A workflow's own `GITHUB_TOKEN` is scoped to its repository, so it cannot draw the user or gist
-cards; the organization cards are in the table below.
+1. Open [a new fine-grained token](https://github.com/settings/personal-access-tokens/new).
+2. Under **Repository access**, choose **Public repositories**.
+3. Add no permissions, and give it an expiry date.
+
+That draws every card about a user, a repository or a gist.
+
+## Which kind of token
+
+| Token                       | What it can read                                                                                     | Use it for                                                            |
+| --------------------------- | ---------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| **Fine-grained**            | public data, plus only the repositories and permissions you pick, from one owner                     | everything; GitHub recommends it too                                  |
+| **Classic**                 | public data with no scopes; with `repo`, every repository you can open, **and it can write to them** | a service that takes no fine-grained token, or several owners at once |
+| **GitHub App installation** | the repositories it is installed on, with the permissions it was given                               | an organization that would rather not use a person's token            |
+| **Actions `GITHUB_TOKEN`**  | public data and the workflow's own repository                                                        | a workflow, for any card but the gist one                             |
+
+Each card's page says what it gets from each, under **Token security**.
 
 ## The organization cards
 
 Organization data is granted separately from personal data, so a token that draws your stats card
 need not draw these.
 
-| Token                   | [Organization](../../cards/organization/)                                                     | [Organization activity](../../cards/organization-activity/) |
-| ----------------------- | --------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
-| Classic PAT             | no scopes; `read:org` for `show=members`                                                      | the `repo` scope                                            |
-| Fine-grained PAT        | the **organization** as resource owner, which it approves; `Members: Read` for `show=members` | the same, with `Issues: Read`                               |
-| GitHub App installation | the app installed on the organization; the `Members` permission for `show=members`            | the same, with the `Issues` permission                      |
-| Actions `GITHUB_TOKEN`  | cannot read the member count                                                                  | `issues: read` in the workflow's `permissions:`             |
+| Token                                                                 | [Organization](../../cards/organization/)                 | Issue counts on [activity](../../cards/organization-activity/) and [calendar](../../cards/organization-calendar/) |
+| --------------------------------------------------------------------- | --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| Fine-grained, owned by you                                            | everything                                                | `Issues: Read`                                                                                                    |
+| Fine-grained, owned by the organization, which may have to approve it | everything; `show=members` needs `Members: Read`          | `Issues: Read`                                                                                                    |
+| GitHub App installation                                               | everything; `show=members` needs the `Members` permission | the `Issues` permission                                                                                           |
+| Actions `GITHUB_TOKEN`                                                | everything but `show=members`                             | `issues: read` in the workflow's `permissions:`                                                                   |
+| Classic                                                               | everything; `show=members` needs `read:org`               | the `repo` scope                                                                                                  |
 
 A stat the token cannot read draws an error naming the permission and the option that drops it,
 rather than a card missing the row: drop `members` from the organization card's `show`, or
@@ -46,11 +59,14 @@ With a token that can, this is what each card does:
 
 Which token to use:
 
-- **For the user, repository and gist cards**, a classic token with no scopes. It cannot read private
-  repositories.
-- **For an organization's issue counts**, a fine-grained token, with the private repositories left
-  out of the ones it may read. A classic token needs the `repo` scope for them, which reads every
-  private repository you can.
+- **For the user, repository and gist cards**, a fine-grained token with access to **Public
+  repositories** alone.
+- **For an organization's issue counts**, a fine-grained token with `Issues: Read` on its public
+  repositories alone.
+- **To count some private repositories on purpose**, a fine-grained token with just those selected.
+
+A classic token with no scopes cannot read a private repository either. One with the `repo` scope
+reads every private repository you can, and can write to them, so avoid it for cards.
 
 Your GitHub profile has a setting of its own: when it shows private contributions, the stats
 card's `show=contributions` includes them, whatever the token.
