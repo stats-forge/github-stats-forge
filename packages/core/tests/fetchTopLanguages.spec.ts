@@ -109,6 +109,26 @@ describe('FetchTopLanguages', () => {
     ).toStrictEqual([null, 'c1']);
   });
 
+  it.each([
+    [false, 'PUBLIC'],
+    [true, null],
+  ])(
+    'lists private repositories only for a host that includes them (%s)',
+    async (includePrivateRepositories, privacy) => {
+      mock.onPost(GRAPHQL).replyOnce(200, repoPage('Rust', 'c1'));
+      mock.onPost(GRAPHQL).replyOnce(200, repoPage('Go', null));
+
+      await fetchTopLanguages(
+        { username: 'anuraghazra' },
+        config.with({ includePrivateRepositories }),
+      );
+
+      const asked = mock.history.post.map((request) => graphqlBody(request));
+      expect(asked.map(({ variables }) => variables['privacy'])).toStrictEqual([privacy, privacy]);
+      expect(asked[0]?.query).toContain('privacy: $privacy');
+    },
+  );
+
   it('stops after ten pages, the 1000 most recently pushed', async () => {
     mock.onPost(GRAPHQL).reply(200, repoPage('Rust', 'more'));
 

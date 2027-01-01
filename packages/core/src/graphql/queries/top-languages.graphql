@@ -16,11 +16,17 @@ fragment TopLanguagesRepository on Repository {
   }
 }
 
-query topLanguages($login: String!, $ownerAffiliations: [RepositoryAffiliation], $after: String) {
+query topLanguages(
+  $login: String!
+  $ownerAffiliations: [RepositoryAffiliation]
+  $privacy: RepositoryPrivacy
+  $after: String
+) {
   user(login: $login) {
     # no forks; the most recently pushed first, so the card counts current work
     repositories(
       ownerAffiliations: $ownerAffiliations
+      privacy: $privacy
       isFork: false
       first: 100
       after: $after

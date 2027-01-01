@@ -22,6 +22,9 @@ const REQUEST_TIMEOUT_MS = 30_000;
 /** `EX_TEMPFAIL` from `sysexits.h`: a failure a later run may not repeat, such as a rate limit. */
 const EXIT_RETRYABLE = 75;
 
+/** The cards `--include-private` changes. */
+const COUNTS_PRIVATE: ReadonlySet<string> = new Set(['stats', 'top-langs']);
+
 /** Why a card was not drawn. */
 interface Failed {
   failed: string;
@@ -51,7 +54,7 @@ Options
   -g, --generate        Render what --config holds and exit, without the menu
       --check           As --generate, but fail when --out differs instead of writing it
       --print-query     Print the options as a query string and exit, without rendering
-      --include-private Let a stats card's scope count inside private repositories
+      --include-private Count private repositories on a stats or top-langs card
       --pat <token>     GitHub token; repeat for several
       --env-file <file> Env file to read PAT_1, PAT_2, … and WAKATIME_HOSTS from (default: ${DEFAULT_ENV_FILE})
   -h, --help            Show this
@@ -262,9 +265,9 @@ const main = async (): Promise<void> => {
     );
   }
 
-  if (flags['include-private'] && card.id !== 'stats') {
+  if (flags['include-private'] && !COUNTS_PRIVATE.has(card.id)) {
     throw new Error(
-      `--include-private is for the stats card alone, and this is a ${card.id} card.`,
+      `--include-private is for the ${[...COUNTS_PRIVATE].join(' and ')} cards alone, and this is a ${card.id} card.`,
     );
   }
 

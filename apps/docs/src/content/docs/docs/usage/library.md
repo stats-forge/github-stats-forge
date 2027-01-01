@@ -86,29 +86,30 @@ const config = new CardConfig({
 });
 ```
 
-| Field                        | What it is                                                                         |
-| ---------------------------- | ---------------------------------------------------------------------------------- |
-| `pats`                       | The tokens to spend, each with the name of the variable it came from               |
-| `usernameAllowlist`          | The GitHub logins this deployment draws, case-insensitively; omit for any          |
-| `gistAllowlist`              | The same, for gist ids                                                             |
-| `excludeRepositories`        | Repositories left out of every card                                                |
-| `fetchMultiPageStars`        | How many pages of starred repositories to read; `Infinity` for all                 |
-| `fetch`                      | The transport every request goes through — swap it to cache, mock or proxy         |
-| `requestTimeoutMs`           | How long one request may wait before it fails as `upstream`; omit to wait          |
-| `hints`                      | Your own second line for a failure, by `reason`, on the card and in `text`         |
-| `logger`                     | Where diagnostics go, such as a token hitting its rate limit; `console` by default |
-| `githubApiUrl`               | A GitHub Enterprise Server's REST API; its GraphQL API is found beside it          |
-| `wakatimeHosts`              | The WakaTime hosts `wakatime_host` may name; `wakatime.com` alone unless set       |
-| `includePrivateRepositories` | `true` lets a `stats` `scope` count inside private repositories; off unless set    |
+| Field                        | What it is                                                                              |
+| ---------------------------- | --------------------------------------------------------------------------------------- |
+| `pats`                       | The tokens to spend, each with the name of the variable it came from                    |
+| `usernameAllowlist`          | The GitHub logins this deployment draws, case-insensitively; omit for any               |
+| `gistAllowlist`              | The same, for gist ids                                                                  |
+| `excludeRepositories`        | Repositories left out of every card                                                     |
+| `fetchMultiPageStars`        | How many pages of starred repositories to read; `Infinity` for all                      |
+| `fetch`                      | The transport every request goes through — swap it to cache, mock or proxy              |
+| `requestTimeoutMs`           | How long one request may wait before it fails as `upstream`; omit to wait               |
+| `hints`                      | Your own second line for a failure, by `reason`, on the card and in `text`              |
+| `logger`                     | Where diagnostics go, such as a token hitting its rate limit; `console` by default      |
+| `githubApiUrl`               | A GitHub Enterprise Server's REST API; its GraphQL API is found beside it               |
+| `wakatimeHosts`              | The WakaTime hosts `wakatime_host` may name; `wakatime.com` alone unless set            |
+| `includePrivateRepositories` | `true` counts private repositories on the `stats` and `top-langs` cards; off unless set |
 
 `CardConfig.fromEnv(process.env)` builds the same thing from `PAT_1`…, `ALLOWLIST`,
 `GIST_ALLOWLIST`, `EXCLUDE_REPO`, `FETCH_MULTI_PAGE_STARS`, `GITHUB_API_URL` and `WAKATIME_HOSTS`, for a host that would rather
 configure through the environment. A `PAT_` variable set to nothing is skipped.
 
-`includePrivateRepositories` has no variable, so nothing in the environment turns it on. It lets a
-`stats` card's `scope` count inside private repositories: set it only where you choose who sees the
-result, never on a host that draws for anyone who asks. The `contributed-to` and `pin` cards never
-show a private repository either way.
+`includePrivateRepositories` has no variable, so nothing in the environment turns it on. It counts
+private repositories in the `top-langs` card, and in the `stats` card's stars,
+`contributed_to_all_time` and `scope`: set it only where you choose who sees the result, never on a
+host that draws for anyone who asks. The `contributed-to` and `pin` cards never show a private
+repository either way.
 
 The library's own advice assumes nothing about where a token comes from. A host that knows, such
 as the server with its `PAT_` variables, says so through `hints`: `tokens_missing`,

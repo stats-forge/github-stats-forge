@@ -257,13 +257,15 @@ describe('the command line', () => {
   });
 
   it.each([
-    [[], false],
-    [['--include-private'], true],
+    ['stats', [], false],
+    ['stats', ['--include-private'], true],
+    ['top-langs', [], false],
+    ['top-langs', ['--include-private'], true],
   ])(
-    'leaves private repositories out of a stats card unless asked: %j',
-    async (flags, included) => {
+    'leaves private repositories out of a %s card unless asked: %j',
+    async (id, flags, included) => {
       render.mockResolvedValue(DRAWN);
-      const config = await saveCard('stats', { username: 'octocat' });
+      const config = await saveCard(id, { username: 'octocat' });
       const out = join(dir, 'a.svg');
 
       await run('--config', config, '--generate', '--pat', 'ghp_x', '--out', out, ...flags);
@@ -272,7 +274,7 @@ describe('the command line', () => {
     },
   );
 
-  it.each(cards.map(({ id }) => id).filter((id) => id !== 'stats'))(
+  it.each(cards.map(({ id }) => id).filter((id) => id !== 'stats' && id !== 'top-langs'))(
     'refuses --include-private on a %s card',
     async (id) => {
       const config = await saveCard(id, {});
@@ -287,7 +289,7 @@ describe('the command line', () => {
       );
 
       expect(result.err).toBe(
-        `--include-private is for the stats card alone, and this is a ${id} card.\n`,
+        `--include-private is for the stats and top-langs cards alone, and this is a ${id} card.\n`,
       );
       expect(result.code).toBe(1);
       expect(render).not.toHaveBeenCalled();

@@ -22,6 +22,7 @@ export type UserReposQueryVariables = Exact<{
     | Types.RepositoryAffiliation
     | null
     | undefined;
+  privacy?: Types.RepositoryPrivacy | null | undefined;
 }>;
 
 export type UserReposQuery = {
@@ -46,6 +47,7 @@ export type UserInfoQueryVariables = Exact<{
     | Types.RepositoryAffiliation
     | null
     | undefined;
+  privacy?: Types.RepositoryPrivacy | null | undefined;
   includeUserRepositories: boolean;
 }>;
 
@@ -95,7 +97,7 @@ export type RangeContributionsByRepoFragment = {
 };
 
 export const UserReposDocument = graphqlDocument<UserReposQuery, UserReposQueryVariables>(`
-query userRepos($login: String!, $after: String, $ownerAffiliations: [RepositoryAffiliation]) {
+query userRepos($login: String!, $after: String, $ownerAffiliations: [RepositoryAffiliation], $privacy: RepositoryPrivacy) {
   user(login: $login) {
     ...RepoStars
   }
@@ -105,6 +107,7 @@ fragment RepoStars on User {
     first: 100
     after: $after
     ownerAffiliations: $ownerAffiliations
+    privacy: $privacy
     orderBy: { direction: DESC, field: STARGAZERS }
   ) {
     nodes {
@@ -122,7 +125,7 @@ fragment RepoNode on Repository {
 }`);
 
 export const UserInfoDocument = graphqlDocument<UserInfoQuery, UserInfoQueryVariables>(`
-query userInfo($login: String!, $after: String, $includeMergedPullRequests: Boolean!, $includeDiscussions: Boolean!, $includeDiscussionsAnswers: Boolean!, $startTime: DateTime = null, $endTime: DateTime = null, $ownerAffiliations: [RepositoryAffiliation], $includeUserRepositories: Boolean!) {
+query userInfo($login: String!, $after: String, $includeMergedPullRequests: Boolean!, $includeDiscussions: Boolean!, $includeDiscussionsAnswers: Boolean!, $startTime: DateTime = null, $endTime: DateTime = null, $ownerAffiliations: [RepositoryAffiliation], $privacy: RepositoryPrivacy, $includeUserRepositories: Boolean!) {
   user(login: $login) {
     name
     login
@@ -169,6 +172,7 @@ fragment RepoStars on User {
     first: 100
     after: $after
     ownerAffiliations: $ownerAffiliations
+    privacy: $privacy
     orderBy: { direction: DESC, field: STARGAZERS }
   ) {
     nodes {

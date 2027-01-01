@@ -3,7 +3,7 @@ import { affiliationsOrOwner } from '../../common/constants.ts';
 import { CardError, fromGraphQL } from '../../common/error.ts';
 import { createGraphQLFetcher } from '../../common/http.ts';
 import type { GraphQLResponse } from '../../common/http.ts';
-import { excludes } from '../../common/ops.ts';
+import { excludes, listedPrivacy } from '../../common/ops.ts';
 import { retryer } from '../../common/retryer.ts';
 import type { RepositoryAffiliation } from '../../graphql/generated/common.ts';
 import { TopLanguagesDocument } from '../../graphql/generated/top-languages.ts';
@@ -84,7 +84,12 @@ const fetchTopLanguages = async (
     // annotated: the cursor fed back in reads as circular
     const res: GraphQLResponse<TopLanguagesQuery> = await retryer(
       fetcher,
-      { login: username, ownerAffiliations: affiliations, after },
+      {
+        login: username,
+        ownerAffiliations: affiliations,
+        privacy: listedPrivacy(config),
+        after,
+      },
       config,
     );
     if (res.data.errors) {

@@ -8,6 +8,7 @@ fragment RepoStars on User {
     first: 100
     after: $after
     ownerAffiliations: $ownerAffiliations
+    privacy: $privacy
     orderBy: { direction: DESC, field: STARGAZERS }
   ) {
     nodes {
@@ -20,7 +21,12 @@ fragment RepoStars on User {
   }
 }
 
-query userRepos($login: String!, $after: String, $ownerAffiliations: [RepositoryAffiliation]) {
+query userRepos(
+  $login: String!
+  $after: String
+  $ownerAffiliations: [RepositoryAffiliation]
+  $privacy: RepositoryPrivacy
+) {
   user(login: $login) {
     ...RepoStars
   }
@@ -35,6 +41,7 @@ query userInfo(
   $startTime: DateTime = null
   $endTime: DateTime = null
   $ownerAffiliations: [RepositoryAffiliation]
+  $privacy: RepositoryPrivacy
   $includeUserRepositories: Boolean!
 ) {
   user(login: $login) {
