@@ -22,8 +22,8 @@ error. The calendar stops at two months to keep well clear of it.
 
 ## What a search can see
 
-A search answers what its token is allowed to find, so a token with access to the organization's
-private repositories counts those too.
+Each search asks for public repositories alone. With `includePrivateRepositories` set on the
+`CardConfig`, it also counts the private ones its token can read.
 
 A token that may not read issues is answered with pull requests rather than an error. Each week asks
 for the first thing it matched, and an issue count that matched a pull request is refused as

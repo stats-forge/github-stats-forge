@@ -12,8 +12,9 @@ It counts merged pull requests unless told otherwise.
 ```
 
 :::note[Private repositories]
-**The card counts what happened in the organization's if the token can read them**, without naming
-any. See [Token security](#token-security).
+The card leaves out the organization's, unless the CLI is given
+[`--include-private`](../../usage/cli/#private-repositories). The `internal` ones of GitHub Enterprise are left out with
+them. See [Token security](#token-security).
 :::
 
 ## Required
@@ -60,11 +61,11 @@ with pull requests, and the card draws an error rather than counting them as iss
 
 [GitHub tokens](../../usage/tokens/) says how to create one and where to keep it.
 
-| Token                                                             | What it draws                               | Private repositories                      |
-| ----------------------------------------------------------------- | ------------------------------------------- | ----------------------------------------- |
-| Fine-grained, `Issues: Read` on public repositories (recommended) | the whole card                              | cannot be read                            |
-| Fine-grained, `Issues: Read`, private ones selected too           | the whole card                              | the ones you select are counted           |
-| Classic, no scopes                                                | the pull request counts, not the issue ones | cannot be read                            |
-| Classic, `repo` scope                                             | the whole card                              | every one you can read is counted         |
-| GitHub App installation, `Issues` permission                      | the whole card                              | the ones it is installed on are counted   |
-| Actions `GITHUB_TOKEN`, `issues: read`                            | the whole card                              | only the workflow's own repository can be |
+| Token                                                             | What it draws                               | Private repositories                                     |
+| ----------------------------------------------------------------- | ------------------------------------------- | -------------------------------------------------------- |
+| Fine-grained, `Issues: Read` on public repositories (recommended) | the whole card                              | cannot be read                                           |
+| Fine-grained, `Issues: Read`, private ones selected too           | the whole card                              | not counted, unless the CLI is given `--include-private` |
+| Classic, no scopes                                                | the pull request counts, not the issue ones | cannot be read                                           |
+| Classic, `repo` scope                                             | the whole card                              | not counted, unless the CLI is given `--include-private` |
+| GitHub App installation, `Issues` permission                      | the whole card                              | not counted, unless the CLI is given `--include-private` |
+| Actions `GITHUB_TOKEN`, `issues: read`                            | the whole card                              | not counted                                              |

@@ -4,6 +4,7 @@
 
 import type { Logger } from '@stats-forge/card-kit';
 
+import type { CardConfig } from './config.ts';
 import { GITHUB_USERNAME_PATTERN } from './constants.ts';
 import { CardError, fromGraphQL } from './error.ts';
 import type { GraphQLResponse } from './http.ts';
@@ -22,6 +23,12 @@ function assertOrgLogin(
     throw CardError.because('org_invalid');
   }
 }
+
+/** @returns The qualifiers keeping a search to the organization, its public repositories alone unless the host says. */
+const orgScope = (
+  org: string,
+  { includePrivateRepositories }: Pick<CardConfig, 'includePrivateRepositories'>,
+): string => (includePrivateRepositories ? `org:${org}` : `org:${org} is:public`);
 
 /**
  * The failure an organization query answered with.
@@ -63,4 +70,4 @@ const issuesRefused = (searches: ReadonlyArray<IssueSearch>): boolean =>
     (search) => (search?.issueCount ?? 0) > 0 && search?.nodes?.[0]?.__typename !== 'Issue',
   );
 
-export { assertOrgLogin, fromOrgGraphQL, issuesRefused };
+export { assertOrgLogin, fromOrgGraphQL, issuesRefused, orgScope };

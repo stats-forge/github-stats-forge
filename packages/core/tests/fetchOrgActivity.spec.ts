@@ -107,11 +107,11 @@ describe(fetchOrgActivity, () => {
 
     expect(sentSearches()).toMatchObject({
       login: 'vitest-dev',
-      prsOpened: 'org:vitest-dev is:pr created:2026-08-14..2026-09-12',
-      prsMerged: 'org:vitest-dev is:pr merged:2026-08-14..2026-09-12',
-      issuesOpened: 'org:vitest-dev is:issue created:2026-08-14..2026-09-12',
-      issuesClosed: 'org:vitest-dev is:issue closed:2026-08-14..2026-09-12',
-      discussions: 'org:vitest-dev created:2026-08-14..2026-09-12',
+      prsOpened: 'org:vitest-dev is:public is:pr created:2026-08-14..2026-09-12',
+      prsMerged: 'org:vitest-dev is:public is:pr merged:2026-08-14..2026-09-12',
+      issuesOpened: 'org:vitest-dev is:public is:issue created:2026-08-14..2026-09-12',
+      issuesClosed: 'org:vitest-dev is:public is:issue closed:2026-08-14..2026-09-12',
+      discussions: 'org:vitest-dev is:public created:2026-08-14..2026-09-12',
     });
   });
 
@@ -173,8 +173,21 @@ describe(fetchOrgActivity, () => {
 
     expect(data.commits).toBe(204);
     expect(mock.history.get[0]?.url).toContain(
-      'q=org:vitest-dev+author-date:2026-08-14..2026-09-12',
+      'q=org:vitest-dev+is:public+author-date:2026-08-14..2026-09-12',
     );
+  });
+
+  it('counts private repositories when the host includes them', async () => {
+    mock.onPost(GRAPHQL).reply(200, answer());
+    mock.onGet(COMMIT_SEARCH).reply(200, { total_count: 204 } satisfies SearchBody);
+
+    await fetchOrgActivity(
+      { org: 'vitest-dev', include_commits: true },
+      config.with({ includePrivateRepositories: true }),
+    );
+
+    expect(sentSearches()['prsOpened']).toBe('org:vitest-dev is:pr created:2026-08-14..2026-09-12');
+    expect(mock.history.get[0]?.url).toContain('q=org:vitest-dev+author-date:');
   });
 
   it('drops the commit count rather than the card when that search is refused', async () => {

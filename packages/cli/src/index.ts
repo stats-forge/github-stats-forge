@@ -23,7 +23,12 @@ const REQUEST_TIMEOUT_MS = 30_000;
 const EXIT_RETRYABLE = 75;
 
 /** The cards `--include-private` changes. */
-const COUNTS_PRIVATE: ReadonlySet<string> = new Set(['stats', 'top-langs']);
+const COUNTS_PRIVATE: ReadonlySet<string> = new Set([
+  'stats',
+  'top-langs',
+  'org-activity',
+  'org-calendar',
+]);
 
 /** Why a card was not drawn. */
 interface Failed {
@@ -54,7 +59,7 @@ Options
   -g, --generate        Render what --config holds and exit, without the menu
       --check           As --generate, but fail when --out differs instead of writing it
       --print-query     Print the options as a query string and exit, without rendering
-      --include-private Count private repositories on a stats or top-langs card
+      --include-private Count private repositories on a stats, top-langs, org-activity or org-calendar card
       --pat <token>     GitHub token; repeat for several
       --env-file <file> Env file to read PAT_1, PAT_2, … and WAKATIME_HOSTS from (default: ${DEFAULT_ENV_FILE})
   -h, --help            Show this
@@ -268,7 +273,7 @@ const main = async (): Promise<void> => {
 
   if (flags['include-private'] && !COUNTS_PRIVATE.has(card.id)) {
     throw new Error(
-      `--include-private is for the ${[...COUNTS_PRIVATE].join(' and ')} cards alone, and this is a ${card.id} card.`,
+      `--include-private is for the ${new Intl.ListFormat('en').format(COUNTS_PRIVATE)} cards alone, and this is a ${card.id} card.`,
     );
   }
 

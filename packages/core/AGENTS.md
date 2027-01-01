@@ -29,7 +29,7 @@ every default to the renderer (a card's default width, which only the card knows
   - **A card never names a private repository, nor counts inside one a query names**: a host's token
     may read some, and anyone can ask. `pin` and `contributed-to` drop them on `isPrivate`, and a
     `scope` searches with `is:public`. Top languages, stars and the all-time contributed-to count
-    list public repositories alone. `includePrivateRepositories` lifts the `scope`'s and these, for
+    list public repositories alone, and `orgScope` searches an organization with `is:public`. `includePrivateRepositories` lifts the `scope`'s and these, for
     a host that chooses who sees the card: it is never a query param, and `fromEnv` never reads it.
     `pin` and `contributed-to` ignore it, since a repository nobody else can open is not worth
     showing.

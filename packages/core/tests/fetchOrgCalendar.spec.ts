@@ -74,8 +74,8 @@ describe(fetchOrgCalendar, () => {
     expect(mock.history.post).toHaveLength(1);
     expect(sentVariables()).toMatchObject({
       login: 'vitest-dev',
-      week_0: 'org:vitest-dev is:pr merged:2026-07-12..2026-07-18',
-      week_8: 'org:vitest-dev is:pr merged:2026-09-06..2026-09-12',
+      week_0: 'org:vitest-dev is:public is:pr merged:2026-07-12..2026-07-18',
+      week_8: 'org:vitest-dev is:public is:pr merged:2026-09-06..2026-09-12',
     });
   });
 
@@ -88,7 +88,20 @@ describe(fetchOrgCalendar, () => {
 
     await fetchOrgCalendar({ org: 'vitest-dev', count, weeks: 1 }, config);
 
-    expect(sentVariables()['week_0']).toBe(`org:vitest-dev ${qualifier}:2026-09-06..2026-09-12`);
+    expect(sentVariables()['week_0']).toBe(
+      `org:vitest-dev is:public ${qualifier}:2026-09-06..2026-09-12`,
+    );
+  });
+
+  it('counts private repositories when the host includes them', async () => {
+    mock.onPost(GRAPHQL).reply(200, answer([1]));
+
+    await fetchOrgCalendar(
+      { org: 'vitest-dev', weeks: 1 },
+      config.with({ includePrivateRepositories: true }),
+    );
+
+    expect(sentVariables()['week_0']).toBe('org:vitest-dev is:pr merged:2026-09-06..2026-09-12');
   });
 
   it('clamps the weeks to two months, and takes the default for an unparsed number', async () => {

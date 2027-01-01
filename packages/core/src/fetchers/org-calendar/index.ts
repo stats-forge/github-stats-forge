@@ -5,7 +5,7 @@ import { MS_PER_DAY, toSearchDate, utcToday } from '../../common/date.ts';
 import { CardError } from '../../common/error.ts';
 import { createGraphQLFetcher } from '../../common/http.ts';
 import { clampOr } from '../../common/ops.ts';
-import { assertOrgLogin, fromOrgGraphQL, issuesRefused } from '../../common/org.ts';
+import { assertOrgLogin, fromOrgGraphQL, issuesRefused, orgScope } from '../../common/org.ts';
 import { retryer } from '../../common/retryer.ts';
 import { buildOrgCalendarDocument } from '../../graphql/buildOrgCalendarDocument.ts';
 import type { OrgCalendarQueryVariables } from '../../graphql/buildOrgCalendarDocument.ts';
@@ -43,8 +43,8 @@ const lastWeeks = (weeks: number): Array<OrgCalendarWeek> => {
  * An organization's weeks, each counting one kind of activity: pull requests merged by default.
  *
  * Every week is an aliased `search` in one GraphQL request, which costs a single rate-limit
- * point for all of them. Like any search, a week counts what its token can find, private
- * repositories included where the token reads them.
+ * point for all of them. A week counts public repositories, and the private ones its token can read
+ * when `includePrivateRepositories` is set.
  *
  * @returns The weeks, oldest first.
  */
@@ -66,10 +66,11 @@ const fetchOrgCalendar = async (
   const span = clampOr(weeks, 1, ORG_CALENDAR_MAX_WEEKS, ORG_CALENDAR_MAX_WEEKS);
   const calendar = lastWeeks(span);
 
+  const scope = orgScope(org, config);
   const variables: OrgCalendarQueryVariables = { login: org };
   for (const [index, week] of calendar.entries()) {
     variables[weekKey(index)] =
-      `org:${org} ${QUALIFIERS[count]}:${toSearchDate(week.from)}..${toSearchDate(week.to)}`;
+      `${scope} ${QUALIFIERS[count]}:${toSearchDate(week.from)}..${toSearchDate(week.to)}`;
   }
 
   const res = await retryer(

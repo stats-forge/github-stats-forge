@@ -7,7 +7,7 @@ import { CardError } from '../../common/error.ts';
 import { createGraphQLFetcher, searchTotal } from '../../common/http.ts';
 import type { FetcherContext } from '../../common/http.ts';
 import { clampOr } from '../../common/ops.ts';
-import { assertOrgLogin, fromOrgGraphQL, issuesRefused } from '../../common/org.ts';
+import { assertOrgLogin, fromOrgGraphQL, issuesRefused, orgScope } from '../../common/org.ts';
 import { retryer } from '../../common/retryer.ts';
 import { GetOrganizationActivityDocument } from '../../graphql/generated/org-activity.ts';
 
@@ -60,7 +60,7 @@ const windowOf = (
  * @returns The REST search response, carrying `total_count`.
  */
 const fetchCommitCount = async (
-  { org, range }: { org: string; range: GitHubDateRange },
+  { scope, range }: { scope: string; range: GitHubDateRange },
   token: string,
   context: FetcherContext,
 ): Promise<HttpResponse<{ total_count?: number }>> =>
@@ -68,7 +68,7 @@ const fetchCommitCount = async (
     context,
     token,
     'commits',
-    `org:${org}+author-date:${toSearchDate(range.from)}..${toSearchDate(range.to)}`,
+    `${scope.replaceAll(' ', '+')}+author-date:${toSearchDate(range.from)}..${toSearchDate(range.to)}`,
   );
 
 /**
@@ -79,8 +79,8 @@ const fetchCommitCount = async (
  * which costs a single rate-limit point however many of them the card ends up drawing.
  * The commits are a REST search of their own, so they are only fetched when asked for.
  *
- * A count covers the organization's public repositories, plus whatever private ones the
- * token can see: a search answers what its token is allowed to find.
+ * A count covers the organization's public repositories, and the private ones its token can read
+ * when `includePrivateRepositories` is set.
  *
  * @returns The counts, and the window they cover.
  */
@@ -114,7 +114,7 @@ const fetchOrgActivity = async (
 
   const { range, days: window } = windowOf(days, from, to);
   const within = `${toSearchDate(range.from)}..${toSearchDate(range.to)}`;
-  const scope = `org:${org}`;
+  const scope = orgScope(org, config);
 
   const res = await retryer(
     fetcher,
@@ -150,7 +150,7 @@ const fetchOrgActivity = async (
 
   let commits: number | null = null;
   if (include_commits) {
-    const commitRes = await retryer(fetchCommitCount, { org, range }, config);
+    const commitRes = await retryer(fetchCommitCount, { scope, range }, config);
     const total = commitRes.data.total_count;
     if (typeof total === 'number') {
       commits = total;
