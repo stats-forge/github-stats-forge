@@ -110,7 +110,8 @@ export class CardConfig {
     this.fetch = withTimeout(init.fetch ?? defaultFetch, this.requestTimeoutMs);
     this.hints = init.hints ?? {};
     this.logger = init.logger ?? consoleLogger;
-    this.githubApiUrl = (init.githubApiUrl ?? GITHUB_API_URL).replace(/\/+$/, '');
+    // the lookbehind keeps a long run of slashes from backtracking quadratically
+    this.githubApiUrl = (init.githubApiUrl ?? GITHUB_API_URL).replace(/(?<!\/)\/+$/, '');
     this.wakatimeHosts = init.wakatimeHosts ?? DEFAULT_WAKATIME_HOSTS;
     this.includePrivateRepositories = init.includePrivateRepositories ?? false;
   }
