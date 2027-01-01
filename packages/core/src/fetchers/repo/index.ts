@@ -75,7 +75,7 @@ const fetchRepo = async (
   const { data } = res.data;
   // a login is a user or an organization, never both
   const repository = (data.user ?? data.organization)?.repository;
-  if (!repository || (repository.isPrivate && !config.includePrivateRepositories)) {
+  if (!repository || repository.isPrivate) {
     throw CardError.because('repo_not_found');
   }
 

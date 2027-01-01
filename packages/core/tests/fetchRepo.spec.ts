@@ -133,7 +133,7 @@ describe('Test fetchRepo', () => {
     },
   );
 
-  it('should answer with a private repository when the host includes them', async () => {
+  it('should refuse a private repository even when the host includes them', async () => {
     const data: GetRepoQuery = {
       user: { repository: { ...repository, isPrivate: true } },
       organization: null,
@@ -145,7 +145,7 @@ describe('Test fetchRepo', () => {
         { username: 'anuraghazra', reponame: 'convoychat' },
         config.with({ includePrivateRepositories: true }),
       ),
-    ).resolves.toMatchObject({ name: 'convoychat', isPrivate: true });
+    ).rejects.toMatchObject({ reason: 'repo_not_found' });
   });
 });
 

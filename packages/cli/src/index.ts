@@ -51,7 +51,7 @@ Options
   -g, --generate        Render what --config holds and exit, without the menu
       --check           As --generate, but fail when --out differs instead of writing it
       --print-query     Print the options as a query string and exit, without rendering
-      --include-private Draw the private repositories the token can read
+      --include-private Count and list the private repositories the token can read
       --pat <token>     GitHub token; repeat for several
       --env-file <file> Env file to read PAT_1, PAT_2, … and WAKATIME_HOSTS from (default: ${DEFAULT_ENV_FILE})
   -h, --help            Show this
