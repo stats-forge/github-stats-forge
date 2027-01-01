@@ -1,5 +1,11 @@
 # @stats-forge/github-stats-forge-catalog
 
+## 0.8.1
+
+### 📦 Dependencies
+
+- [`@stats-forge/github-stats-forge-core@0.21.0`](https://github.com/stats-forge/github-stats-forge/releases/tag/%40stats-forge%2Fgithub-stats-forge-core%400.21.0)
+
 ## 0.8.0
 
 ### ✨ Features
