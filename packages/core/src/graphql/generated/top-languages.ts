@@ -22,6 +22,7 @@ export type TopLanguagesQueryVariables = Exact<{
     | Types.RepositoryAffiliation
     | null
     | undefined;
+  privacy?: Types.RepositoryPrivacy | null | undefined;
   after?: string | null | undefined;
 }>;
 
@@ -44,10 +45,11 @@ export type TopLanguagesQuery = {
 };
 
 export const TopLanguagesDocument = graphqlDocument<TopLanguagesQuery, TopLanguagesQueryVariables>(`
-query topLanguages($login: String!, $ownerAffiliations: [RepositoryAffiliation], $after: String) {
+query topLanguages($login: String!, $ownerAffiliations: [RepositoryAffiliation], $privacy: RepositoryPrivacy, $after: String) {
   user(login: $login) {
     repositories(
       ownerAffiliations: $ownerAffiliations
+      privacy: $privacy
       isFork: false
       first: 100
       after: $after

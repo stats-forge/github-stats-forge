@@ -46,9 +46,9 @@ With a token that can, this is what each card does:
 | ------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------- |
 | [Contributed to](../../cards/contributed-to/), [Repository pin](../../cards/repo-pin/)                                   | never shown, and no setting changes that                                                 |
 | [Organization](../../cards/organization/)                                                                                | never counted                                                                            |
-| [Stats](../../cards/stats/) with a `scope`                                                                               | not counted, unless the CLI is given [`--include-private`](../cli/#private-repositories) |
+| [Stats](../../cards/stats/): stars, `contributed_to_all_time` and a `scope`                                              | not counted, unless the CLI is given [`--include-private`](../cli/#private-repositories) |
 | [Stats](../../cards/stats/), every other total                                                                           | counted, never named                                                                     |
-| [Top languages](../../cards/top-languages/)                                                                              | their languages are counted, the repositories never named                                |
+| [Top languages](../../cards/top-languages/)                                                                              | not counted, unless the CLI is given `--include-private`                                 |
 | [Organization activity](../../cards/organization-activity/), [Organization calendar](../../cards/organization-calendar/) | counted, never named                                                                     |
 | [Gist pin](../../cards/gist-pin/), [WakaTime](../../cards/wakatime/)                                                     | not read: neither card is about repositories                                             |
 
@@ -58,7 +58,8 @@ Which token to use:
   repositories** alone.
 - **For an organization's issue counts**, a fine-grained token with `Issues: Read` on its public
   repositories alone.
-- **To count some private repositories on purpose**, a fine-grained token with just those selected.
+- **To count some private repositories on purpose**, a fine-grained token with just those selected,
+  and the CLI's `--include-private` for the numbers that leave them out.
 
 A classic token with no scopes cannot read a private repository either. One with the `repo` scope
 reads every private repository you can, and can write to them, so avoid it for cards.

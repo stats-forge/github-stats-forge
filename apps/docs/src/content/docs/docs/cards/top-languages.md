@@ -18,8 +18,8 @@ When you have more languages than `langs_count`, the rest are drawn as one last 
 so each share is a share of all your code rather than of the languages shown.
 
 :::note[Private repositories]
-**The card counts the languages of yours if the token can read them**, without naming any. See
-[Token security](#token-security).
+The card leaves yours out, even when the token can read them, unless the CLI is given
+[`--include-private`](../../usage/cli/#private-repositories). See [Token security](#token-security).
 :::
 
 ## Required
@@ -124,9 +124,9 @@ Plus the [common options](../../customization/common-options/).
 
 [GitHub tokens](../../usage/tokens/) says how to create one and where to keep it.
 
-| Token                                                      | What it draws  | Private repositories                                |
-| ---------------------------------------------------------- | -------------- | --------------------------------------------------- |
-| Fine-grained, **Public repositories** access (recommended) | the whole card | cannot be read                                      |
-| Fine-grained, private repositories selected                | the whole card | the languages of the ones you select are counted    |
-| Classic, no scopes                                         | the whole card | cannot be read                                      |
-| Classic, `repo` scope                                      | the whole card | the languages of every one you can read are counted |
+| Token                                                      | What it draws  | Private repositories                                     |
+| ---------------------------------------------------------- | -------------- | -------------------------------------------------------- |
+| Fine-grained, **Public repositories** access (recommended) | the whole card | cannot be read                                           |
+| Fine-grained, private repositories selected                | the whole card | not counted, unless the CLI is given `--include-private` |
+| Classic, no scopes                                         | the whole card | cannot be read                                           |
+| Classic, `repo` scope                                      | the whole card | not counted, unless the CLI is given `--include-private` |

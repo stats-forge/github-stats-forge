@@ -69,7 +69,7 @@ the prompt, which hides what you type.
 | `-g, --generate`    | Render what `--config` holds and exit, without opening the menu                                                 |
 | `--check`           | As `--generate`, but exit 1 when the file at `--out` differs, writing nothing                                   |
 | `--print-query`     | Print the options as a query string and exit, without rendering                                                 |
-| `--include-private` | Let a `stats` card's `scope` count inside [private repositories](#private-repositories)                         |
+| `--include-private` | Count [private repositories](#private-repositories) on a `stats` or `top-langs` card                            |
 | `--pat <token>`     | A GitHub token; repeat the flag for several                                                                     |
 | `--env-file <file>` | Which env file to read `PAT_1`, `PAT_2`, … and `WAKATIME_HOSTS` from                                            |
 | `-h, --help`        | The same list, from the tool                                                                                    |
@@ -77,9 +77,13 @@ the prompt, which hides what you type.
 ## Private repositories
 
 The `contributed-to` and `pin` cards never show a private repository, even when your token can read
-it. A `stats` card's `scope` leaves them out too, until `--include-private` lets it count inside
-them. The card then shows those counts, and the scope's name, to whoever can open the SVG, so check
-where you publish it. Any other card refuses the flag.
+it. `--include-private` counts them where a card leaves them out by default:
+
+- on `top-langs`, in the languages;
+- on `stats`, in the stars, in `contributed_to_all_time` and inside a `scope`.
+
+The card then shows those numbers, and the scope's name, to whoever can open the SVG, so check where
+you publish it. Any other card refuses the flag.
 
 The flag is not a card option: no query string or saved card carries it, and a
 [server](../self-hosting/) has no such setting, since it answers anyone who asks.

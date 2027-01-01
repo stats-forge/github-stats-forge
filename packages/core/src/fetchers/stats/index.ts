@@ -12,7 +12,7 @@ import {
 import { CardError, fromGraphQL } from '../../common/error.ts';
 import { createGraphQLFetcher, searchTotal } from '../../common/http.ts';
 import type { FetcherContext, GraphQLResponse } from '../../common/http.ts';
-import { buildSearchFilter, excludes } from '../../common/ops.ts';
+import { buildSearchFilter, excludes, listedPrivacy } from '../../common/ops.ts';
 import { retryer } from '../../common/retryer.ts';
 import type { FetcherResponse } from '../../common/retryer.ts';
 import { buildContributionsDocument } from '../../graphql/contributionsDocument.ts';
@@ -80,6 +80,7 @@ const statsFetcher = async (
       startTime: commitsRange && toGitHubDateTime(commitsRange.from),
       endTime: commitsRange && toGitHubDateTime(commitsRange.to),
       ownerAffiliations,
+      privacy: listedPrivacy(config),
       includeUserRepositories,
     },
     config,
@@ -107,7 +108,11 @@ const statsFetcher = async (
     }
     previousCursor = after;
 
-    const page = await retryer(reposFetcher, { login: username, after, ownerAffiliations }, config);
+    const page = await retryer(
+      reposFetcher,
+      { login: username, after, ownerAffiliations, privacy: listedPrivacy(config) },
+      config,
+    );
     if (page.data.errors) {
       return {
         data: { ...stats.data, errors: page.data.errors },
@@ -501,8 +506,9 @@ const fetchStats = async (
       include_own_repos,
       config,
     );
-    stats.allTimeContributedTo = [...reposContributedTo.keys()].filter(
-      (nameWithOwner) => !isExcluded(nameWithOwner),
+    stats.allTimeContributedTo = [...reposContributedTo].filter(
+      ([nameWithOwner, { isPrivate }]) =>
+        (config.includePrivateRepositories || !isPrivate) && !isExcluded(nameWithOwner),
     ).length;
   }
 

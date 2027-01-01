@@ -242,6 +242,15 @@ const hidden_committer: SearchBody = {
   ],
 };
 
+/** One day of commits to a repository. */
+const contributed = (
+  nameWithOwner: string,
+  isPrivate: boolean,
+): RangeContributionsByRepoFragment['commitContributionsByRepository'][number] => ({
+  repository: { nameWithOwner, isPrivate },
+  contributions: { totalCount: 1 },
+});
+
 const mock = new FetchMock();
 const baseConfig = testConfig.with({ fetch: mock.fetch });
 
@@ -774,6 +783,66 @@ describe('Test fetchStats', () => {
     // org/repo1, org/repo2 and org/repo4; both anuraghazra/* repos are filtered out
     expect(stats.allTimeContributedTo).toBe(3);
   });
+
+  it.each([
+    [false, 2],
+    [true, 3],
+  ])(
+    'should count a private repository in the all-time count only for a host that includes them (%s)',
+    async (includePrivateRepositories, count) => {
+      const body: GraphQLBody<ReposContributedToQuery> = {
+        data: {
+          user: {
+            range_0: {
+              commitContributionsByRepository: [
+                contributed('org/repo1', false),
+                contributed('org/repo2', false),
+                contributed('org/secret', true),
+              ],
+              issueContributionsByRepository: [],
+              pullRequestContributionsByRepository: [],
+            },
+            range_1: {
+              commitContributionsByRepository: [],
+              issueContributionsByRepository: [],
+              pullRequestContributionsByRepository: [],
+            },
+          },
+        },
+      };
+      mock.reset();
+      mock
+        .onPost(GRAPHQL)
+        .reply((request) => [
+          200,
+          graphqlBody(request).query.includes('userReposContributedTo') ? body : data_stats,
+        ]);
+      config = baseConfig.with({ includePrivateRepositories });
+
+      const stats = await fetchStatsWith({ include_all_time_contribs: true });
+
+      expect(stats.allTimeContributedTo).toBe(count);
+    },
+  );
+
+  it.each([
+    [false, 'PUBLIC'],
+    [true, null],
+  ])(
+    'should list private repositories on every page of stars only for a host that includes them (%s)',
+    async (includePrivateRepositories, privacy) => {
+      config = baseConfig.with({ fetchMultiPageStars: Infinity, includePrivateRepositories });
+
+      await fetchStats({ username: 'anuraghazra' }, config);
+
+      const asked = mock.history.post.map((request) => graphqlBody(request));
+      expect(asked.length).toBeGreaterThan(1);
+      expect(asked.map(({ variables }) => variables['privacy'])).toStrictEqual(
+        asked.map(() => privacy),
+      );
+      expect(asked.every(({ query }) => query.includes('privacy: $privacy'))).toBe(true);
+    },
+  );
 
   it('should include own repos in all-time contributed-to count when include_own_repos is true', async () => {
     const stats = await fetchStatsWith({

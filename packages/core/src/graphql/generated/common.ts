@@ -24,3 +24,10 @@ export type RepositoryAffiliation =
   | 'ORGANIZATION_MEMBER'
   /** Repositories that are owned by the authenticated user. */
   | 'OWNER';
+
+/** The privacy of a repository */
+export type RepositoryPrivacy =
+  /** Private */
+  | 'PRIVATE'
+  /** Public */
+  | 'PUBLIC';

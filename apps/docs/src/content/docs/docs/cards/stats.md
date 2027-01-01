@@ -15,8 +15,8 @@ Anything else it can show is opt-in through [`show`](#showing-more-stats).
 ```
 
 :::note[Private repositories]
-**The totals count yours if the token can read them**, without naming any. See [Token
-security](#token-security).
+**Totals such as commits and pull requests count yours if the token can read them**, without naming
+any. See [Token security](#token-security).
 :::
 
 ## Required
@@ -101,8 +101,8 @@ everything an owner holds, up to ten entries.
 
 Each scoped line names its scope, `PRs Created (vitest-dev/*)` or `PRs Created (2 scopes)`. A bare
 name is an error, being a repository or an owner with nothing to say which, and so is a `scope`
-when nothing on the card is counted by search. A scoped count covers public
-repositories alone, unless the CLI is given [`--include-private`](../../usage/cli/#private-repositories).
+when nothing on the card is counted by search. A scoped count covers public repositories alone,
+unless the CLI is given [`--include-private`](../../usage/cli/#private-repositories).
 
 ## What `affiliation` covers
 
@@ -153,14 +153,17 @@ percentile, and the percentile the level: `S` is the top 1%, then `A+` 12.5%, `A
 
 [GitHub tokens](../../usage/tokens/) says how to create one and where to keep it.
 
-| Token                                                      | What it draws  | Private repositories              |
-| ---------------------------------------------------------- | -------------- | --------------------------------- |
-| Fine-grained, **Public repositories** access (recommended) | the whole card | cannot be read                    |
-| Fine-grained, private repositories selected                | the whole card | the ones you select are counted   |
-| Classic, no scopes                                         | the whole card | cannot be read                    |
-| Classic, `repo` scope                                      | the whole card | every one you can read is counted |
+| Token                                                      | What it draws  | Private repositories                            |
+| ---------------------------------------------------------- | -------------- | ----------------------------------------------- |
+| Fine-grained, **Public repositories** access (recommended) | the whole card | cannot be read                                  |
+| Fine-grained, private repositories selected                | the whole card | the ones you select are counted in its totals   |
+| Classic, no scopes                                         | the whole card | cannot be read                                  |
+| Classic, `repo` scope                                      | the whole card | every one you can read is counted in its totals |
 
-No private repository is named, save in a `scope` you typed. A [`scope`](#scoping-the-search-stats)
-counts none either, unless the CLI is given
-[`--include-private`](../../usage/cli/#private-repositories). `show=contributions` includes your
-private contributions when your GitHub profile shows them, whatever the token.
+No private repository is named, save in a `scope` you typed. Stars, `contributed_to_all_time` and a
+[`scope`](#scoping-the-search-stats) never count one, unless the CLI is given
+[`--include-private`](../../usage/cli/#private-repositories).
+
+With a fine-grained token, the default commit count can miss private commits;
+`include_all_commits=true` finds them. `show=contributions` includes your private contributions when
+your GitHub profile shows them, whatever the token.

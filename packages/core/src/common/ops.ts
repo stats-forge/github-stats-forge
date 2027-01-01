@@ -18,6 +18,13 @@ const excludes = (entries: Array<string>): ((nameWithOwner: string) => boolean) 
   };
 };
 
+/** @returns The privacy a repository listing is narrowed to; `null` lists private ones too. */
+const listedPrivacy = ({
+  includePrivateRepositories,
+}: {
+  includePrivateRepositories: boolean;
+}): 'PUBLIC' | null => (includePrivateRepositories ? null : 'PUBLIC');
+
 /**
  * Lowercase and trim string.
  *
@@ -75,4 +82,12 @@ const clampOr = (value: number | undefined, min: number, max: number, fallback: 
   return clampValue(value, min, max);
 };
 
-export { buildSearchFilter, chunkArray, clampOr, excludes, lowercaseTrim, parseEmojis };
+export {
+  buildSearchFilter,
+  chunkArray,
+  clampOr,
+  excludes,
+  listedPrivacy,
+  lowercaseTrim,
+  parseEmojis,
+};
