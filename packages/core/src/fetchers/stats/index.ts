@@ -135,6 +135,9 @@ interface SearchVariables {
   scope: ReadonlyArray<string>;
 }
 
+/** Keeps a scope from answering about a private repository it names, which the token may read. */
+const PUBLIC_ONLY = 'is:public+';
+
 /**
  * Fetch total items count using the REST search API.
  *
@@ -180,7 +183,9 @@ const totalItemsFetcher = async (
     throw CardError.because('invalid_username');
   }
 
-  const res = await retryer(fetchTotalItems, search, config);
+  const publicOnly = search.scope.length > 0 && !config.includePrivateRepositories;
+  const filter = `${publicOnly ? PUBLIC_ONLY : ''}${search.filter}`;
+  const res = await retryer(fetchTotalItems, { ...search, filter }, config);
 
   // a user GraphQL resolved can still be one search refuses, and one count should not fail the card
   if (isUnsearchableUser(res)) {

@@ -132,6 +132,21 @@ describe('Test fetchRepo', () => {
       ).rejects.toMatchObject({ reason: 'repo_not_found' });
     },
   );
+
+  it('should refuse a private repository even when the host includes them', async () => {
+    const data: GetRepoQuery = {
+      user: { repository: { ...repository, isPrivate: true } },
+      organization: null,
+    };
+    mock.onPost(GRAPHQL).reply(200, { data });
+
+    await expect(
+      fetchRepo(
+        { username: 'anuraghazra', reponame: 'convoychat' },
+        config.with({ includePrivateRepositories: true }),
+      ),
+    ).rejects.toMatchObject({ reason: 'repo_not_found' });
+  });
 });
 
 describe('the pin endpoint', () => {

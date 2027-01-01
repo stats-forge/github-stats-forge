@@ -15,6 +15,11 @@ the asking.
 ?org=forge-guild&show=releases,commits,top_language
 ```
 
+:::note[Private repositories]
+The card never counts the organization's, even when the token can read them. See [Token
+security](#token-security).
+:::
+
 ## Required
 
 | Option | What it is                                                |
@@ -36,9 +41,8 @@ Plus the [common options](../../customization/common-options/).
 
 ## The token it needs
 
-A classic token with no scopes draws the public totals; `show=members` needs the organization
-**Members** permission, and draws an error without it. See
-[the organization cards](../../usage/tokens/#the-organization-cards) for each kind of token.
+Any token draws the public totals. `show=members` can need the organization **Members** permission,
+and draws an error without it: see [Token security](#token-security).
 
 ## What the totals count
 
@@ -61,3 +65,15 @@ Three of them need spelling out:
 - **Members** counts the people whose membership the organization shows publicly.
   Membership is private by default, so it is usually fewer people than the organization has —
   and `0` for an organization whose members are all private.
+
+## Token security
+
+[GitHub tokens](../../usage/tokens/) says how to create one and where to keep it.
+
+| Token                                    | What it draws                                                 | Private repositories |
+| ---------------------------------------- | ------------------------------------------------------------- | -------------------- |
+| Fine-grained, owned by you (recommended) | the whole card                                                | never counted        |
+| Fine-grained, owned by the organization  | the whole card; `show=members` needs `Members: Read`          | never counted        |
+| Classic, no scopes                       | everything but `show=members`, which needs `read:org`         | never counted        |
+| GitHub App installation                  | the whole card; `show=members` needs the `Members` permission | never counted        |
+| Actions `GITHUB_TOKEN`                   | everything but `show=members`                                 | never counted        |

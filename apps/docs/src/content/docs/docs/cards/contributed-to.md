@@ -13,6 +13,11 @@ It is the card for showing work that lives in someone else's repository.
 ?username=octocat&repos_count=5&from=2016
 ```
 
+:::note[Private repositories]
+The card never lists yours, even when the token can read them. See [Token
+security](#token-security).
+:::
+
 ## Required
 
 | Option     | What it is                                 |
@@ -44,3 +49,14 @@ The year marks along each row come from this range, so narrowing it narrows them
 | `hide_years`        | `true` `false`                  | Drop the per-year marks                                  |
 
 Plus the [common options](../../customization/common-options/).
+
+## Token security
+
+[GitHub tokens](../../usage/tokens/) says how to create one and where to keep it.
+
+| Token                                                      | What it draws  | Private repositories |
+| ---------------------------------------------------------- | -------------- | -------------------- |
+| Fine-grained, **Public repositories** access (recommended) | the whole card | cannot be read       |
+| Fine-grained, private repositories selected                | the whole card | never listed         |
+| Classic, no scopes                                         | the whole card | cannot be read       |
+| Classic, `repo` scope                                      | the whole card | never listed         |

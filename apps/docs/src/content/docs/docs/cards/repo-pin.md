@@ -12,6 +12,10 @@ so a README can show as many as it likes, in whatever order it likes.
 ?username=octocat&repo=hello-world&show_owner=true&show=topics
 ```
 
+:::note[Private repositories]
+The card never draws one, even when the token can read it. See [Token security](#token-security).
+:::
+
 ## Required
 
 | Option     | What it is                             |
@@ -35,3 +39,14 @@ description, as many as fit. `prs_opened`, `prs_commented`, `prs_reviewed`, `iss
 | `description_lines_count` | a number       | Lines the description wraps to, then is cut     |
 
 Plus the [common options](../../customization/common-options/).
+
+## Token security
+
+[GitHub tokens](../../usage/tokens/) says how to create one and where to keep it.
+
+| Token                                                      | What it draws  | Private repositories |
+| ---------------------------------------------------------- | -------------- | -------------------- |
+| Fine-grained, **Public repositories** access (recommended) | the whole card | cannot be read       |
+| Fine-grained, private repositories selected                | the whole card | never drawn          |
+| Classic, no scopes                                         | the whole card | cannot be read       |
+| Classic, `repo` scope                                      | the whole card | never drawn          |

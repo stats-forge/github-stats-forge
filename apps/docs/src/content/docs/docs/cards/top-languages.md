@@ -17,6 +17,11 @@ the progress bars show.
 When you have more languages than `langs_count`, the rest are drawn as one last row, **Other**,
 so each share is a share of all your code rather than of the languages shown.
 
+:::note[Private repositories]
+**The card counts the languages of yours if the token can read them**, without naming any. See
+[Token security](#token-security).
+:::
+
 ## Required
 
 | Option     | What it is                             |
@@ -114,3 +119,14 @@ notebook GitHub leaves out of its count, such as one under `docs/` or marked ven
 | `pushed_from` / `pushed_to` | `2024`, `2024-03`, `2024-03-15`                   | The range repositories were last pushed to in |
 
 Plus the [common options](../../customization/common-options/).
+
+## Token security
+
+[GitHub tokens](../../usage/tokens/) says how to create one and where to keep it.
+
+| Token                                                      | What it draws  | Private repositories                                |
+| ---------------------------------------------------------- | -------------- | --------------------------------------------------- |
+| Fine-grained, **Public repositories** access (recommended) | the whole card | cannot be read                                      |
+| Fine-grained, private repositories selected                | the whole card | the languages of the ones you select are counted    |
+| Classic, no scopes                                         | the whole card | cannot be read                                      |
+| Classic, `repo` scope                                      | the whole card | the languages of every one you can read are counted |

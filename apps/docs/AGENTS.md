@@ -51,6 +51,10 @@ carries a server changeset.
 
 ## Pages and links
 
+- **Every card page ends with a `## Token security` section**: a link to `usage/tokens.md`, a table
+  of what each kind of token draws and does with private repositories, and the card's own
+  exceptions. How to create and keep a token is on `usage/tokens.md` alone. Lead with a fine-grained
+  token, never a classic one.
 - **Every page is markdown except the anvil, an application** ([#58]): `src/pages/anvil.astro`
   renders through `<StarlightPage>` to carry a `<script>`. **Nothing validates its links.**
 - **Pages link relatively, and `remark-resolve-links.ts` resolves them before the validator collects

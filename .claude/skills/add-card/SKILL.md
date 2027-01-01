@@ -82,8 +82,9 @@ Each of these is a separate file holding its own copy of "every card there is".
 ## 5. The documentation
 
 15. `apps/docs/src/content/docs/docs/cards/<slug>.md` — the slug is reader-facing and differs
-    from the card id (`pin` is `repo-pin`). Required params, an options table, and a section
-    per thing the card is easy to misread about.
+    from the card id (`pin` is `repo-pin`). Required params, an options table, a section
+    per thing the card is easy to misread about, and `## Token security` last, with its row in
+    `usage/tokens.md`.
 16. `apps/docs/src/content/docs/docs/fetchers/fetch-<name>.md` — **the docs build fails
     without this**, naming the file to write. It carries `<!-- api: fetchName -->`, which is
     expanded at build time; the prose around it is hand-written.

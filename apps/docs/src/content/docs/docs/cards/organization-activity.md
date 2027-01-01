@@ -13,6 +13,11 @@ rather than a total that only ever grows.
 ?org=forge-guild&days=30&show=commits
 ```
 
+:::note[Private repositories]
+**The card counts what happened in the organization's if the token can read them**, without naming
+any. See [Token security](#token-security).
+:::
+
 ## Required
 
 | Option | What it is                                                |
@@ -71,8 +76,8 @@ Hide either half of a pair and the other is drawn as a row of its own, with no b
 
 ## The token it needs
 
-The issue rows need a token that can read **issues**: a classic token with the `repo` scope, or
-see [the organization cards](../../usage/tokens/#the-organization-cards) for the others. GitHub
+The issue rows need a token that can read **issues**: see
+[Token security](#token-security). GitHub
 answers a token refused issues with pull requests, so the card checks what the search matched and
 draws an error rather than two rows of pull request counts. Hide both rows to draw the rest of the
 card from such a token:
@@ -94,3 +99,16 @@ Where that search is refused, the commits row is left out and the rest of the ca
 
 A search answers what its token can find: a token that reads the organization's private
 repositories counts those too, so two deployments can draw different numbers for one organization.
+
+## Token security
+
+[GitHub tokens](../../usage/tokens/) says how to create one and where to keep it.
+
+| Token                                                             | What it draws                                              | Private repositories                      |
+| ----------------------------------------------------------------- | ---------------------------------------------------------- | ----------------------------------------- |
+| Fine-grained, `Issues: Read` on public repositories (recommended) | the whole card                                             | cannot be read                            |
+| Fine-grained, `Issues: Read`, private ones selected too           | the whole card                                             | the ones you select are counted           |
+| Classic, no scopes                                                | all but the issue rows: `hide=issues_opened,issues_closed` | cannot be read                            |
+| Classic, `repo` scope                                             | the whole card                                             | every one you can read is counted         |
+| GitHub App installation, `Issues` permission                      | the whole card                                             | the ones it is installed on are counted   |
+| Actions `GITHUB_TOKEN`, `issues: read`                            | the whole card                                             | only the workflow's own repository can be |

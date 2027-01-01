@@ -328,7 +328,7 @@ const byRepository = (
 ): RangeContributionsByRepoFragment['commitContributionsByRepository'] =>
   CONTRIBUTIONS.filter((entry) => entry.kind === kind && entry.years.includes(year)).map(
     (entry) => ({
-      repository: { nameWithOwner: entry.repo },
+      repository: { nameWithOwner: entry.repo, isPrivate: false },
       // varied by year, so no two rows tie for long
       contributions: total(entry.perYear + ((year * 7) % 5)),
     }),
@@ -349,7 +349,7 @@ const userReposContributedTo = (query: string): Body<ReposContributedToQuery> =>
               repositoryContributions: {
                 nodes: Object.entries(CREATED)
                   .filter(([, created]) => created === year)
-                  .map(([nameWithOwner]) => ({ repository: { nameWithOwner } })),
+                  .map(([nameWithOwner]) => ({ repository: { nameWithOwner, isPrivate: false } })),
               },
             }),
           },

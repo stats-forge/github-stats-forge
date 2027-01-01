@@ -73,6 +73,16 @@ nobody can point your instance at an address on its own network. To serve a Waka
 WAKATIME_HOSTS=wakatime.com,wakapi.example.com
 ```
 
+## Keeping private repositories out
+
+An instance answers anyone who can reach it, so **give it a token that cannot read private
+repositories**. `ALLOWLIST` does not replace that: it limits whose cards are drawn, not who sees
+them.
+
+With a token that can read them, no card names your private repositories, but some count them in
+their totals. [Private repositories](../tokens/#private-repositories) lists which, and the token to
+use instead. No query param or variable makes a card show more.
+
 ## Configuration
 
 Everything but `PAT_1` is optional.
