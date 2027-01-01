@@ -74,6 +74,23 @@ describe(loadEnvFile, () => {
     expect(process.env['PAT_1']).toBe('from-file');
   });
 
+  it.each([
+    [false, undefined],
+    [true, '0'],
+  ])('turns certificate checks off only from a named file (named: %s)', (named, expected) => {
+    vi.stubEnv('NODE_TLS_REJECT_UNAUTHORIZED', undefined);
+    vi.stubEnv('PAT_1', undefined);
+    vi.stubEnv('PAT_2', 'from-shell');
+    const file = join(tempDir(), '.env');
+    writeFileSync(file, 'NODE_TLS_REJECT_UNAUTHORIZED=0\nPAT_1=from-file\nPAT_2=from-file\n');
+
+    loadEnvFile(file, named);
+
+    expect(process.env['NODE_TLS_REJECT_UNAUTHORIZED']).toBe(expected);
+    expect(process.env['PAT_1']).toBe('from-file');
+    expect(process.env['PAT_2']).toBe('from-shell');
+  });
+
   it('passes over a default file that is not there', () => {
     expect(loadEnvFile(join(tmpdir(), 'no-such-dir', '.env'), false)).toBe(false);
   });

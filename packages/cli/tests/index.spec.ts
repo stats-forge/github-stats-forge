@@ -99,6 +99,14 @@ const run = async (
   };
 };
 
+/** Generates {@link savedGist}, as {@link run} does, leaving the CLI to find the folder's `.env`. */
+const generateHere = async (...args: Array<string>): Promise<void> => {
+  const generate = ['--config', savedGist, '--generate', '--pat', 'ghp_x', '--out', 'a.svg'];
+  process.argv = ['node', 'github-stats-forge', ...generate, ...args];
+  vi.resetModules();
+  await import('../src/index.ts');
+};
+
 /** Answers the CLI's "is this a terminal" check. */
 const setTTY = (isTTY: boolean): void => {
   Object.defineProperty(process.stdin, 'isTTY', { value: isTTY, configurable: true });
@@ -242,6 +250,47 @@ describe('the command line', () => {
     await run('--config', savedGist, '--generate', '--pat', 'ghp_x', '--out', join(dir, 'a.svg'));
 
     expect(render.mock.calls[0]?.[1].githubApiUrl).toBe('https://ghe.example.com/api/v3');
+  });
+
+  describe('a GITHUB_API_URL in an env file', () => {
+    let envFile: string;
+
+    beforeEach(async () => {
+      envFile = join(dir, '.env');
+      await writeFile(envFile, 'GITHUB_API_URL=https://ghe.example.com/api/v3\n');
+      vi.spyOn(process, 'cwd').mockReturnValue(dir);
+      render.mockResolvedValue(DRAWN);
+    });
+
+    it('stops before the token goes there when nobody named the file', async () => {
+      await generateHere();
+
+      expect(render).not.toHaveBeenCalled();
+      expect(stderr).toHaveBeenCalledWith(expect.stringContaining('sets GITHUB_API_URL'));
+      expect(process.exitCode).toBe(1);
+    });
+
+    it('is no address when it is empty', async () => {
+      await writeFile(envFile, 'GITHUB_API_URL=\n');
+
+      await generateHere();
+
+      expect(render.mock.calls[0]?.[1].githubApiUrl).toBe('https://api.github.com');
+    });
+
+    it('is read from the file --env-file names', async () => {
+      await generateHere('--env-file', envFile);
+
+      expect(render.mock.calls[0]?.[1].githubApiUrl).toBe('https://ghe.example.com/api/v3');
+    });
+
+    it('gives way to the environment', async () => {
+      vi.stubEnv('GITHUB_API_URL', 'https://api.github.com');
+
+      await generateHere();
+
+      expect(render.mock.calls[0]?.[1].githubApiUrl).toBe('https://api.github.com');
+    });
   });
 
   it.each([

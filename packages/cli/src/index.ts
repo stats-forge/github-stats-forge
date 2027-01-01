@@ -218,6 +218,7 @@ const main = async (): Promise<void> => {
 
   // An explicit `--env-file` must exist; the default one is a convenience.
   const envFile = flags['env-file'];
+  const shellApiUrl = process.env['GITHUB_API_URL'] || undefined;
   loadEnvFile(envFile ?? DEFAULT_ENV_FILE, envFile !== undefined);
 
   // A saved file names its own card and carries its answers, so it skips both prompts.
@@ -277,6 +278,14 @@ const main = async (): Promise<void> => {
     return;
   }
 
+  const githubApiUrl = process.env['GITHUB_API_URL'] || undefined;
+  // the folder may be someone else's, and this is where the token goes
+  if (envFile === undefined && githubApiUrl !== shellApiUrl) {
+    throw new Error(
+      `The ${DEFAULT_ENV_FILE} here sets GITHUB_API_URL, which decides where your token is sent. If you trust it, pass --env-file ${DEFAULT_ENV_FILE}.`,
+    );
+  }
+
   let tokens = resolveTokens(flags.pat, process.env);
   if (card.needsToken && tokens.length === 0) {
     // --generate never prompts
@@ -295,7 +304,7 @@ const main = async (): Promise<void> => {
     requestTimeoutMs: REQUEST_TIMEOUT_MS,
     logger: stderrLogger,
     // set by an Enterprise Server's runner, as GH_TOKEN and GITHUB_TOKEN are
-    githubApiUrl: process.env['GITHUB_API_URL'] || undefined,
+    githubApiUrl,
     // read as the server reads it, so a Wakapi of your own is named beside PAT_1
     wakatimeHosts: CardConfig.fromEnv(process.env).wakatimeHosts,
     includePrivateRepositories: flags['include-private'],

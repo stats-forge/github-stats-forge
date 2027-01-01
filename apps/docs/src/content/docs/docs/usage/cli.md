@@ -45,7 +45,9 @@ Every card but WakaTime needs a [GitHub token](../tokens/). The CLI looks for on
 5. A prompt, if it still has none.
 
 On a GitHub Enterprise Server, `GITHUB_API_URL` names its API, `https://HOST/api/v3`, as its
-runners already set it.
+runners already set it. It decides where your token is sent, so the CLI takes it from the environment
+or the file `--env-file` names, and stops when a `.env` it found by itself sets it. From
+such a file it reads only tokens and `WAKATIME_HOSTS`.
 
 The WakaTime card reads `wakatime.com` alone unless `WAKATIME_HOSTS` lists the hosts its
 `wakatime_host` may name, in the environment or the env file, as on a
