@@ -461,12 +461,8 @@ describe('Test fetchStats', () => {
     const asked = {
       include_all_commits: true,
       searches: ['prs_opened', 'issues_opened'],
-      scope: ['org/secret'],
     } satisfies Parameters<typeof fetchStatsWith>[0];
-    // with `is:public`, GitHub finds nothing in a private repository and refuses a missing one
-    mock.onGet(/^https:\/\/api\.github\.com\/search\//).reply(200, { total_count: 0 });
-    const hidden = await fetchStatsWith(asked);
-    mock.onGet(/^https:\/\/api\.github\.com\/search\//).reply(422, {
+    const refused: SearchBody = {
       message: 'Validation Failed',
       errors: [
         {
@@ -474,8 +470,16 @@ describe('Test fetchStats', () => {
             'The listed users and repositories cannot be searched either because the resources do not exist or you do not have permission to view them.',
         },
       ],
-    } satisfies SearchBody);
-    const missing = await fetchStatsWith(asked);
+    };
+    // with `is:public`, GitHub finds nothing in a private repository and refuses a missing one
+    mock
+      .onGet(/^https:\/\/api\.github\.com\/search\//)
+      .reply(({ url }) =>
+        url.includes('org/secret') ? [200, { total_count: 0 }] : [422, refused],
+      );
+
+    const hidden = await fetchStatsWith({ ...asked, scope: ['org/secret'] });
+    const missing = await fetchStatsWith({ ...asked, scope: ['org/missing'] });
 
     expect(hidden).toStrictEqual(missing);
     expect(hidden).toMatchObject({ totalCommits: 0, totalPRsAuthored: 0, totalIssuesAuthored: 0 });
