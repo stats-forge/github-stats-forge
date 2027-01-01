@@ -6,8 +6,9 @@
  * Whatever is left over is asked for interactively, so a first run needs no setup.
  */
 
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { parseEnv } from 'node:util';
 
 import type { PersonalAccessToken } from '@stats-forge/github-stats-forge-core/api';
 
@@ -15,21 +16,36 @@ import type { PersonalAccessToken } from '@stats-forge/github-stats-forge-core/a
 export const DEFAULT_ENV_FILE = '.env';
 
 /**
- * Loads an env file into `process.env`, the way `node --env-file` would.
- *
- * @throws {Error} When `required` and the file is not there.
- *
- * @returns Whether anything was loaded.
+ * What is taken from a file nobody named. Its folder may be someone else's, and Node obeys variables
+ * of its own while running, such as the one that turns certificate checks off.
  */
-export const loadEnvFile = (path: string, required: boolean): boolean => {
+const FOUND_FILE_NAMES = /^(?:PAT_\d+|GH_TOKEN|GITHUB_TOKEN|GITHUB_API_URL|WAKATIME_HOSTS)$/;
+
+/**
+ * Loads an env file into `process.env`, where a variable already set wins: all of it, as
+ * `node --env-file` would, when it was named, and only what the CLI reads when it was not.
+ *
+ * @throws {Error} When `named` and the file is not there.
+ *
+ * @returns Whether there was a file.
+ */
+export const loadEnvFile = (path: string, named: boolean): boolean => {
   const absolute = resolve(process.cwd(), path);
   if (!existsSync(absolute)) {
-    if (required) {
+    if (named) {
       throw new Error(`No env file at ${absolute}`);
     }
     return false;
   }
-  process.loadEnvFile(absolute);
+  if (named) {
+    process.loadEnvFile(absolute);
+    return true;
+  }
+  for (const [name, value] of Object.entries(parseEnv(readFileSync(absolute, 'utf8')))) {
+    if (FOUND_FILE_NAMES.test(name)) {
+      process.env[name] ??= value;
+    }
+  }
   return true;
 };
 

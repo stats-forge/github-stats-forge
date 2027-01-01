@@ -15,6 +15,9 @@ builds and runs it against the root `.env`.
   stderr is not a TTY.
 - **Printing renders nothing, so it needs no token and no terminal** ([#111]); both guards in `main`
   must let `--print-query` through.
+- **`GITHUB_API_URL` is refused from a `.env` nobody named**: the folder may be someone else's, and it
+  decides where the token goes. The environment and `--env-file` may set it. Of anything else in such a
+  file only `FOUND_FILE_NAMES` is read: `NODE_TLS_REJECT_UNAUTHORIZED` there exposed the token.
 - **The query string is the interchange format** ([#111]): `--print-query` and Print write it;
   `--options`, the action's `options`, a card URL and the anvil read it. `toQueryString` writes the
   `?`; `fromQueryString` takes one or none, or a whole URL. A repeated key joins on commas.
