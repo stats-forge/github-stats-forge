@@ -279,6 +279,9 @@ oxlint (type-aware, via `oxlint-tsgolint`) and oxfmt replaced eslint and prettie
   `.github/scripts/renovate-changeset.sh`, writes a `patch` changeset for a `dependencies` bump in
   `packages/*`, the only bump that reaches a consumer.
 - **The workflow's cron fires; the config's `schedule` gates**, so per-manager windows are day-wide.
+- **`lockFileMaintenance` refreshes the lockfile weekly, the one thing that moves a vulnerable
+  transitive dependency**; out of its parent's range, it still takes an `overrides` entry. It stays
+  manual, since the image installs from the lockfile.
 - **Dev dependency and Actions minors, patches, pins and digests automerge on a green `CI OK`**
   ([#137]); majors and `dependencies` stay manual, bar card-kit, which automerges at any version.
   A later `packageRules` entry wins, so the held-back rules sit last.

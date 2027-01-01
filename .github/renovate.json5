@@ -21,6 +21,9 @@
   // `main`'s ruleset allows squash alone, so `auto` has nothing to decide.
   automergeStrategy: 'squash',
 
+  // Nothing else moves a vulnerable transitive dependency: a security PR bumps a direct one.
+  lockFileMaintenance: { enabled: true },
+
   packageRules: [
     // Commit prefixes.
     // Written out rather than `:semanticCommitTypeAll(build)`,
@@ -150,6 +153,15 @@
         executionMode: 'update',
       },
       automerge: true,
+    },
+
+    // Last, so no schedule above wins. A refresh has no release date, so an age would hold it
+    // forever; pnpm's own guards what it installs.
+    {
+      matchUpdateTypes: ['lockFileMaintenance'],
+      schedule: ['* * * * 1'],
+      minimumReleaseAge: null,
+      semanticCommitType: 'build',
     },
   ],
 
