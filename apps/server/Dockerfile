@@ -13,8 +13,8 @@ FROM --platform=$BUILDPLATFORM node:26-alpine@sha256:5f34ae846dc28d3666d2929d943
 
 WORKDIR /repo
 ENV PNPM_HOME=/pnpm
-# Corepack is no longer bundled from Node 25
-RUN npm install -g corepack && corepack enable && pnpm config set store-dir /pnpm/store
+# Corepack is no longer bundled from Node 25; Renovate maintains the version
+RUN npm install -g corepack@0.37.0 && corepack enable && pnpm config set store-dir /pnpm/store
 
 # manifests first, so the dependency layer survives a source-only change
 COPY pnpm-lock.yaml pnpm-workspace.yaml package.json ./

@@ -102,6 +102,8 @@ from [#79]. **It owns routing, HTTP status and headers, caching and the process,
 - **`node:26-alpine`, pinned by digest** in both `FROM` lines, which Renovate bumps together.
   Distroless costs the shell, and `bookworm` differs only in libc. Revisit for a glibc dependency or
   flaky cluster DNS (musl's resolver).
+- **A tool the image installs by name carries its version**, as corepack does: an unpinned one is
+  whatever was published last, run during the release. A `customManagers` entry moves it.
 - **The base stage deletes the root `prepare` script**, which neither stage can run (no lefthook
   under `--prod`, no `.git` for the site). `LEFTHOOK=0` silences the hooks, not `lefthook install`.
 - **The healthcheck is `src/healthcheck.ts`**, typechecked and linted. It needs `agent: false`, or a
