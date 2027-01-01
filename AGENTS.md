@@ -41,8 +41,8 @@ accepts, a CLI, an HTTP server, and the documentation site.
 - **`privatePackages: { version: true, tag: true }` plus a `version` on `apps/server/package.json`
   releases the server** ([#133]); `apps/docs` has no `version`, on purpose. `tag: true` only adds the
   git tag and release: changesets never publishes a `private` package.
-- **`updateInternalDependencies: patch` bumps a core release's dependents**, so a card change reaches
-  the image unnamed. Confirm with `pnpm exec changeset status`.
+- **A core `minor` bumps its dependents, a core `patch` only core**: it stays in their `^0.x` range. A
+  patch that must reach the CLI or the image names them too. Confirm with `pnpm exec changeset status`.
 
 **A rule about one directory lives in that directory** ([#106]). Each `AGENTS.md` has a one-line
 `CLAUDE.md` importing it, since Claude Code discovers only `CLAUDE.md`.
@@ -73,7 +73,8 @@ accepts, a CLI, an HTTP server, and the documentation site.
 - **The first line is a conventional commit with no scope** (`feat: …`, `fix!: …`): it lands in the
   changelog under its type's section, as `pnpm lint:changesets` checks ([#78]). The body is one or
   two lines a consumer must act on, or none.
-- **Pre-1.0, a breaking change is `minor`** ([#15]). A dependent package needs no entry of its own.
+- **Pre-1.0, a breaking change is `minor`** ([#15]). A dependent package needs
+  an entry of its own only for a `patch`.
 - **A visitor-visible `apps/docs` change is a server changeset** ([#86]): the image ships the site.
 - **An internal change carries none**: a refactor, test, comment or tooling change that leaves the
   public API, the output and what reaches a host's logger alone. Ask whether the changelog line
