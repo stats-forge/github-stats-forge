@@ -67,6 +67,19 @@ const parsePATsFromEnv = (env: Env): Array<PersonalAccessToken> =>
     .filter((pat) => pat.value !== '');
 
 /**
+ * A loop, since `/\/+$/` takes quadratic time over a run of slashes.
+ *
+ * @returns The URL, ending in no slash.
+ */
+const withoutTrailingSlashes = (url: string): string => {
+  let end = url.length;
+  while (url[end - 1] === '/') {
+    end -= 1;
+  }
+  return url.slice(0, end);
+};
+
+/**
  * Deployment-wide configuration for the card renderers.
  *
  * Immutable, and built by the host rather than read from the environment, so the
@@ -107,7 +120,7 @@ export class CardConfig {
     this.fetch = withTimeout(init.fetch ?? defaultFetch, this.requestTimeoutMs);
     this.hints = init.hints ?? {};
     this.logger = init.logger ?? consoleLogger;
-    this.githubApiUrl = (init.githubApiUrl ?? GITHUB_API_URL).replace(/\/+$/, '');
+    this.githubApiUrl = withoutTrailingSlashes(init.githubApiUrl ?? GITHUB_API_URL);
     this.wakatimeHosts = init.wakatimeHosts ?? DEFAULT_WAKATIME_HOSTS;
   }
 
