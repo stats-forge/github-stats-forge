@@ -2,6 +2,6 @@
 '@stats-forge/github-stats-forge-core': minor
 ---
 
-fix!: never list a private repository on the contributed-to card, nor count one in a stats `scope`
+feat!: count only public repositories on the contributed-to card and in a stats `scope`
 
-Set `includePrivateRepositories` on `CardConfig` to let a `scope` count them where you choose who sees the card.
+Set `includePrivateRepositories` on `CardConfig` to count private ones in a `scope`.
