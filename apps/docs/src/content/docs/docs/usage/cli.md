@@ -69,9 +69,19 @@ the prompt, which hides what you type.
 | `-g, --generate`    | Render what `--config` holds and exit, without opening the menu                                                 |
 | `--check`           | As `--generate`, but exit 1 when the file at `--out` differs, writing nothing                                   |
 | `--print-query`     | Print the options as a query string and exit, without rendering                                                 |
+| `--include-private` | Draw the [private repositories](#private-repositories) the token can read                                       |
 | `--pat <token>`     | A GitHub token; repeat the flag for several                                                                     |
 | `--env-file <file>` | Which env file to read `PAT_1`, `PAT_2`, … and `WAKATIME_HOSTS` from                                            |
 | `-h, --help`        | The same list, from the tool                                                                                    |
+
+## Private repositories
+
+A card leaves private repositories out, even when your token can read them. `--include-private`
+lets the `contributed-to` card list them, a `stats` `scope` count inside them, and `pin` draw one.
+Whoever can open the SVG then sees their names, so check where you publish it.
+
+The flag is not a card option: no query string or saved card carries it, and a
+[server](../self-hosting/) has no such setting, since it answers anyone who asks.
 
 ## Saving a card
 

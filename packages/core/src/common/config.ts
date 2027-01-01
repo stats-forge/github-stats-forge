@@ -32,6 +32,7 @@ interface CardConfigInit {
   logger?: Logger;
   githubApiUrl?: string | undefined;
   wakatimeHosts?: ReadonlyArray<string> | undefined;
+  includePrivateRepositories?: boolean;
 }
 
 /**
@@ -93,6 +94,8 @@ export class CardConfig {
   readonly githubApiUrl: string;
   /** WakaTime hosts `wakatime_host` may name, matched case-insensitively; `wakatime.com` alone unless set. */
   readonly wakatimeHosts: ReadonlyArray<string>;
+  /** Draws the private repositories the tokens read; `fromEnv` leaves it off, a server answering anyone. */
+  readonly includePrivateRepositories: boolean;
   /** What it was built from, copied, so `with` rebuilds rather than wraps the transport twice. */
   private readonly init: CardConfigInit;
 
@@ -109,6 +112,7 @@ export class CardConfig {
     this.logger = init.logger ?? consoleLogger;
     this.githubApiUrl = (init.githubApiUrl ?? GITHUB_API_URL).replace(/\/+$/, '');
     this.wakatimeHosts = init.wakatimeHosts ?? DEFAULT_WAKATIME_HOSTS;
+    this.includePrivateRepositories = init.includePrivateRepositories ?? false;
   }
 
   /** @returns Config for this deployment. */

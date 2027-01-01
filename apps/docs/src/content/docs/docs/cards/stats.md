@@ -96,7 +96,8 @@ everything an owner holds, up to ten entries.
 
 Each scoped line names its scope, `PRs Created (vitest-dev/*)` or `PRs Created (2 scopes)`. A bare
 name is an error, being a repository or an owner with nothing to say which, and so is a `scope`
-when nothing on the card is counted by search. A scoped count covers public repositories alone.
+when nothing on the card is counted by search. A scoped count covers public
+repositories alone, unless the CLI is given [`--include-private`](../../usage/cli/#private-repositories).
 
 ## What `affiliation` covers
 

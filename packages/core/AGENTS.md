@@ -28,7 +28,8 @@ every default to the renderer (a card's default width, which only the card knows
     drew any repository past the list, so it is a name alone.
   - **A card never names a private repository, nor counts inside one a query names**: a host's token
     may read some, and anyone can ask. `pin` and `contributed-to` drop them on `isPrivate`, and a
-    `scope` searches with `is:public`.
+    `scope` searches with `is:public`. `includePrivateRepositories` lifts all three, for a host that
+    chooses who sees the card: it is never a query param, and `fromEnv` never reads it.
   - **WakaTime is deliberately unguarded**, its `username` being a WakaTime profile: it declares `{}`,
     with the reason at the call site and a test on the empty map.
 - **A fetcher's shape check is not validation** ([#31]). `usernameParam` rejects a bad login before

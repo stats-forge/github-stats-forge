@@ -208,7 +208,10 @@ describe('test fetchContributedTo', () => {
     expect(mock.history.post).toHaveLength(1);
   });
 
-  it('should never name a private repository the token can read, nor count it', async () => {
+  it.each([
+    ['leave out a private repository the token can read', false, ['org/repo1']],
+    ['list a private repository when the host includes them', true, ['org/secret', 'org/repo1']],
+  ])('should %s', async (_case, includePrivateRepositories, names) => {
     mock.reset();
     mock.onPost(GRAPHQL).reply((request) => {
       if (graphqlBody(request).query.includes('userContributionYears')) {
@@ -239,11 +242,11 @@ describe('test fetchContributedTo', () => {
 
     const data = await fetchContributedTo(
       { username: 'anuraghazra', to: new Date(Date.UTC(2022, 11, 31)) },
-      config,
+      config.with({ includePrivateRepositories }),
     );
 
-    expect(data.repos.map((repo) => repo.nameWithOwner)).toStrictEqual(['org/repo1']);
-    expect(data.totalRepos).toBe(1);
+    expect(data.repos.map((repo) => repo.nameWithOwner)).toStrictEqual(names);
+    expect(data.totalRepos).toBe(names.length);
   });
 
   it('should exclude a repository named in full, and stop counting it in the total', async () => {

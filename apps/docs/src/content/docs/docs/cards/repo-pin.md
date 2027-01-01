@@ -19,6 +19,9 @@ so a README can show as many as it likes, in whatever order it likes.
 | `username` | The owner's GitHub login               |
 | `repo`     | The repository name, without the owner |
 
+A private repository is reported as not found, unless the CLI is given
+[`--include-private`](../../usage/cli/#private-repositories).
+
 ## Showing more than stars and forks
 
 `show` takes a comma-separated list. `topics` draws the repository's topics in a row under the

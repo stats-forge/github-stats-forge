@@ -71,6 +71,22 @@ describe('CardConfig.wakatimeHosts', () => {
   });
 });
 
+describe('CardConfig.includePrivateRepositories', () => {
+  it('is off unless the host sets it, and is kept through `with`', () => {
+    expect(new CardConfig().includePrivateRepositories).toBe(false);
+    expect(
+      new CardConfig({ includePrivateRepositories: true }).with({ pats: [] })
+        .includePrivateRepositories,
+    ).toBe(true);
+  });
+
+  it('cannot be turned on from the environment, a server answering anyone', () => {
+    const env = { INCLUDE_PRIVATE: 'true', INCLUDE_PRIVATE_REPOSITORIES: 'true' };
+
+    expect(CardConfig.fromEnv(env).includePrivateRepositories).toBe(false);
+  });
+});
+
 describe('CardConfig.requestTimeoutMs', () => {
   it('gives up on a request that never answers', async () => {
     const config = new CardConfig({ fetch: stalled, requestTimeoutMs: 20 });

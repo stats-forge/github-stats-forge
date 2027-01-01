@@ -269,7 +269,8 @@ const fetchContributedTo = async (
   const isExcluded = excludes([...exclude_repo, ...config.excludeRepositories]);
   // a token that reads private repositories would have the card name them to anyone who asks
   const kept = [...found].filter(
-    ([nameWithOwner, { isPrivate }]) => !isPrivate && !isExcluded(nameWithOwner),
+    ([nameWithOwner, { isPrivate }]) =>
+      (config.includePrivateRepositories || !isPrivate) && !isExcluded(nameWithOwner),
   );
 
   const ranked: Array<ContributedRepo> = kept

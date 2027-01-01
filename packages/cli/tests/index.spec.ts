@@ -250,6 +250,18 @@ describe('the command line', () => {
     expect(render.mock.calls[0]?.[1].wakatimeHosts).toStrictEqual(hosts);
   });
 
+  it.each([
+    [[], false],
+    [['--include-private'], true],
+  ])('leaves private repositories out unless asked: %j', async (flags, included) => {
+    render.mockResolvedValue(DRAWN);
+    const out = join(dir, 'a.svg');
+
+    await run('--config', savedGist, '--generate', '--pat', 'ghp_x', '--out', out, ...flags);
+
+    expect(render.mock.calls[0]?.[1].includePrivateRepositories).toBe(included);
+  });
+
   it("creates --out's folders when they are not there yet", async () => {
     render.mockResolvedValue(DRAWN);
     const out = join(dir, 'cards', 'dark', 'card.svg');

@@ -6,7 +6,8 @@ description: The repositories you contribute to, ranked, and the years you contr
 The card lists the repositories you have contributed to, most contributions first,
 with one mark per year in the range — filled for the years that repository got a contribution.
 It is the card for showing work that lives in someone else's repository.
-A private repository is never listed, even when the token can read it.
+A private repository is left out, even when the token can read it, unless the CLI is given
+[`--include-private`](../../usage/cli/#private-repositories).
 
 ![The contributed-to card](/cards/contributed-to.svg)
 

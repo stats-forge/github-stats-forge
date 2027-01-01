@@ -51,6 +51,7 @@ Options
   -g, --generate        Render what --config holds and exit, without the menu
       --check           As --generate, but fail when --out differs instead of writing it
       --print-query     Print the options as a query string and exit, without rendering
+      --include-private Draw the private repositories the token can read
       --pat <token>     GitHub token; repeat for several
       --env-file <file> Env file to read PAT_1, PAT_2, … and WAKATIME_HOSTS from (default: ${DEFAULT_ENV_FILE})
   -h, --help            Show this
@@ -70,6 +71,7 @@ interface Flags {
   generate: boolean;
   check: boolean;
   'print-query': boolean;
+  'include-private': boolean;
   pat: Array<string>;
   'env-file'?: string;
   help: boolean;
@@ -89,6 +91,7 @@ const readFlags = (): Flags =>
       generate: { type: 'boolean', short: 'g', default: false },
       check: { type: 'boolean', default: false },
       'print-query': { type: 'boolean', default: false },
+      'include-private': { type: 'boolean', default: false },
       pat: { type: 'string', multiple: true, default: [] },
       'env-file': { type: 'string' },
       help: { type: 'boolean', short: 'h', default: false },
@@ -286,6 +289,7 @@ const main = async (): Promise<void> => {
     githubApiUrl: process.env['GITHUB_API_URL'] || undefined,
     // read as the server reads it, so a Wakapi of your own is named beside PAT_1
     wakatimeHosts: CardConfig.fromEnv(process.env).wakatimeHosts,
+    includePrivateRepositories: flags['include-private'],
     hints: {
       rate_limited:
         "Every token has hit GitHub's rate limit; try again later, or pass another with --pat",

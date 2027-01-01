@@ -457,6 +457,17 @@ describe('Test fetchStats', () => {
     ]);
   });
 
+  it('should search private repositories within a scope when the host includes them', async () => {
+    config = baseConfig.with({ includePrivateRepositories: true });
+    mock.onGet(/^https:\/\/api\.github\.com\/search\//).reply(200, { total_count: 7 });
+
+    await fetchStatsWith({ searches: ['prs_opened'], scope: ['org/secret'] });
+
+    expect(mock.history.get.map(({ url }) => url)).toStrictEqual([
+      'https://api.github.com/search/issues?per_page=1&q=repo:org/secret+author:anuraghazra+type:pr',
+    ]);
+  });
+
   it('should still throw on a validation failure that is not about the user', async () => {
     mock.onGet('https://api.github.com/search/commits?per_page=1&q=author:anuraghazra').reply(422, {
       message: 'Validation Failed',
