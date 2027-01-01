@@ -170,6 +170,8 @@ const scopeNeedsSearch = <TQuery extends { scope: Array<string> }>(
   z.refine((query: TQuery) => query.scope.length === 0 || searches(query), {
     error: REJECTION_MESSAGES.scope_unused('scope'),
     path: ['scope'],
+    // a rejected list is still the text it came as, which `searches` cannot read
+    when: ({ issues }) => issues.length === 0,
   });
 
 /**
