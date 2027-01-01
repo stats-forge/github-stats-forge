@@ -1,5 +1,19 @@
 # @stats-forge/github-stats-forge-core
 
+## 0.21.0
+
+### 💥 Breaking changes
+
+- Count only public repositories on the contributed-to card and in a stats `scope` ([#653](https://github.com/stats-forge/github-stats-forge/pull/653) by [@marcalexiei](https://github.com/marcalexiei))
+
+  Set `includePrivateRepositories` on `CardConfig` to count private ones in a `scope`.
+
+- Count only public repositories in top languages, stars and `contributed_to_all_time` ([#657](https://github.com/stats-forge/github-stats-forge/pull/657) by [@marcalexiei](https://github.com/marcalexiei))
+
+  Set `includePrivateRepositories` on `CardConfig` to count private ones.
+
+- `fetchRepo` no longer returns `primaryLanguage.id`, which no card reads ([#649](https://github.com/stats-forge/github-stats-forge/pull/649) by [@marcalexiei](https://github.com/marcalexiei))
+
 ## 0.20.0
 
 ### ✨ Features

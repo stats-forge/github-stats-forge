@@ -1,5 +1,15 @@
 # @stats-forge/github-stats-server
 
+## 0.12.2
+
+### 📝 Docs
+
+- Add a token security section to every card page ([#653](https://github.com/stats-forge/github-stats-forge/pull/653) by [@marcalexiei](https://github.com/marcalexiei))
+
+### 📦 Dependencies
+
+- [`@stats-forge/github-stats-forge-core@0.21.0`](https://github.com/stats-forge/github-stats-forge/releases/tag/%40stats-forge%2Fgithub-stats-forge-core%400.21.0)
+
 ## 0.12.1
 
 ### 📝 Docs

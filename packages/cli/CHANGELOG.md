@@ -1,5 +1,16 @@
 # @stats-forge/github-stats-forge-cli
 
+## 0.11.0
+
+### ✨ Features
+
+- Add `--include-private`, which counts private repositories on the stats and top-langs cards ([#653](https://github.com/stats-forge/github-stats-forge/pull/653) by [@marcalexiei](https://github.com/marcalexiei))
+
+### 📦 Dependencies
+
+- [`@stats-forge/github-stats-forge-core@0.21.0`](https://github.com/stats-forge/github-stats-forge/releases/tag/%40stats-forge%2Fgithub-stats-forge-core%400.21.0)
+- [`@stats-forge/github-stats-forge-catalog@0.8.1`](https://github.com/stats-forge/github-stats-forge/releases/tag/%40stats-forge%2Fgithub-stats-forge-catalog%400.8.1)
+
 ## 0.10.0
 
 ### 💥 Breaking changes
