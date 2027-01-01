@@ -457,6 +457,30 @@ describe('Test fetchStats', () => {
     ]);
   });
 
+  it('should answer a private scope as it does a missing one, so neither can be told apart', async () => {
+    const asked = {
+      include_all_commits: true,
+      searches: ['prs_opened', 'issues_opened'],
+      scope: ['org/secret'],
+    } satisfies Parameters<typeof fetchStatsWith>[0];
+    // with `is:public`, GitHub finds nothing in a private repository and refuses a missing one
+    mock.onGet(/^https:\/\/api\.github\.com\/search\//).reply(200, { total_count: 0 });
+    const hidden = await fetchStatsWith(asked);
+    mock.onGet(/^https:\/\/api\.github\.com\/search\//).reply(422, {
+      message: 'Validation Failed',
+      errors: [
+        {
+          message:
+            'The listed users and repositories cannot be searched either because the resources do not exist or you do not have permission to view them.',
+        },
+      ],
+    } satisfies SearchBody);
+    const missing = await fetchStatsWith(asked);
+
+    expect(hidden).toStrictEqual(missing);
+    expect(hidden).toMatchObject({ totalCommits: 0, totalPRsAuthored: 0, totalIssuesAuthored: 0 });
+  });
+
   it('should search private repositories within a scope when the host includes them', async () => {
     config = baseConfig.with({ includePrivateRepositories: true });
     mock.onGet(/^https:\/\/api\.github\.com\/search\//).reply(200, { total_count: 7 });
