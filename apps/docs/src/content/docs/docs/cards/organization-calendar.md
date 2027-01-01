@@ -11,6 +11,11 @@ It counts merged pull requests unless told otherwise.
 ?org=forge-guild
 ```
 
+:::note[Private repositories]
+The card never names the organization's, but it counts what happened in every repository the token
+can read.
+:::
+
 ## Required
 
 | Option | What it is                                                |

@@ -15,6 +15,11 @@ the asking.
 ?org=forge-guild&show=releases,commits,top_language
 ```
 
+:::note[Private repositories]
+The card leaves the organization's out, even when the token can read them: it covers public
+repositories alone.
+:::
+
 ## Required
 
 | Option | What it is                                                |

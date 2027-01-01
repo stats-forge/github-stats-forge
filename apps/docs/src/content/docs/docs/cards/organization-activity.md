@@ -13,6 +13,11 @@ rather than a total that only ever grows.
 ?org=forge-guild&days=30&show=commits
 ```
 
+:::note[Private repositories]
+The card never names the organization's, but it counts what happened in every repository the token
+can read: see [What the numbers can see](#what-the-numbers-can-see).
+:::
+
 ## Required
 
 | Option | What it is                                                |

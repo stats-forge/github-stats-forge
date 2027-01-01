@@ -6,13 +6,17 @@ description: The repositories you contribute to, ranked, and the years you contr
 The card lists the repositories you have contributed to, most contributions first,
 with one mark per year in the range — filled for the years that repository got a contribution.
 It is the card for showing work that lives in someone else's repository.
-A private repository is never listed, even when the token can read it.
 
 ![The contributed-to card](/cards/contributed-to.svg)
 
 ```text
 ?username=octocat&repos_count=5&from=2016
 ```
+
+:::note[Private repositories]
+The card leaves yours out, even when the token can read them: it would show their names to anyone
+who opens it.
+:::
 
 ## Required
 

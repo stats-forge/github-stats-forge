@@ -14,6 +14,12 @@ Anything else it can show is opt-in through [`show`](#showing-more-stats).
 ?username=octocat&show_icons=true
 ```
 
+:::note[Private repositories]
+A [`scope`](#scoping-the-search-stats) leaves yours out unless you ask. The other totals count
+whatever the token can read, and any private contributions your GitHub profile shows. A [classic token with no scopes](../../usage/tokens/) cannot read your private
+repositories.
+:::
+
 ## Required
 
 | Option     | What it is                         |

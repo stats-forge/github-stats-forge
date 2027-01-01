@@ -17,6 +17,11 @@ the progress bars show.
 When you have more languages than `langs_count`, the rest are drawn as one last row, **Other**,
 so each share is a share of all your code rather than of the languages shown.
 
+:::note[Private repositories]
+The card never names yours, but it counts the languages of every repository the token can read.
+Draw it with a [classic token with no scopes](../../usage/tokens/) to keep them out.
+:::
+
 ## Required
 
 | Option     | What it is                             |
