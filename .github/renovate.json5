@@ -3,7 +3,7 @@
 
   // Replaced `.github/dependabot.yml` on 2026-09-13:
   // Dependabot reads only its ecosystems' manifests, never markdown, so the documentation's `uses:` pins were out of its reach.
-  extends: ['config:recommended', 'helpers:pinGitHubActionDigests'],
+  extends: ['config:recommended', ':disableDependencyDashboard', 'helpers:pinGitHubActionDigests'],
 
   timezone: 'Etc/UTC',
 
