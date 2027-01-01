@@ -1,6 +1,6 @@
 name: Publish image
 
-# Called by `release.yml` on the commit a release was cut from, and runnable on its own so an
+# Called by `release-tags.yml` on the commit a release was cut from, and runnable on its own so an
 # image fix can reach GHCR without cutting one — the same shape as `deploy-docs.yml`.
 # It pushes nothing when the version it reads is already in the registry, so calling it twice
 # costs a lookup rather than a duplicate `latest`.

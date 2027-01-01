@@ -80,6 +80,10 @@ Never edit the generated files by hand — change the `.graphql` file and regene
 
 <https://marcalexiei.github.io/contribute/release-changesets.html>
 
+Follow the [staged publishing guide](https://marcalexiei.github.io/contribute/release-npm-staged-publishing.html).
+Here the Release Tags workflow also pushes the server image and deploys the site,
+so run it after a release of the server alone too.
+
 ## Workflows That Commit
 
 `pnpm install` installs a lefthook `pre-commit` hook that formats, lints and tests.

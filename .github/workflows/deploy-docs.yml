@@ -1,6 +1,6 @@
 name: Deploy docs
 
-# Called by `release.yml` when a release actually published, and runnable on its own so a
+# Called by `release-tags.yml` when it tagged a release, and runnable on its own so a
 # documentation fix can reach the site without cutting a release.
 on:
   workflow_call:

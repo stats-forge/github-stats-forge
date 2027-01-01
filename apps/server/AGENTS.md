@@ -117,9 +117,10 @@ from [#79]. **It owns routing, HTTP status and headers, caching and the process,
 
 ## The release
 
-- **One workflow publishes to npm, GHCR, then Pages.** The image job is gated on the server's entry in
-  `published-packages`, and `publish-image.yml` skips a version already pushed, so a re-run cannot
-  republish.
+- **`release.yml` only stages on npm; `release-tags.yml`, run by hand once the versions are approved,
+  tags them and publishes to GHCR and Pages.** `.github/scripts/tag-server.sh` tags the server, which
+  the shared action skips as private, and its `ref` gates the image job. `publish-image.yml` skips a
+  version already pushed, so a re-run cannot republish.
   - **Tagging the server releases Pages with it** ([#133]); `deploy-docs.yml` keeps
     `workflow_dispatch` for a build between releases.
   - **`annotate` names the image on the release** ([#135]), after `image`, re-reading the body so a
