@@ -53,25 +53,18 @@ own ten-second limit and fails, so the card stops at two months to keep well cle
 ## The token it needs
 
 The issue counts need a token that can read **issues**; see
-[What each token gets](#what-each-token-gets). Without it, GitHub answers
+[Token security](#token-security). Without it, GitHub answers
 with pull requests, and the card draws an error rather than counting them as issues.
 
 ## Token security
 
-- **Private repositories**: never named, but **what happened in them is counted if the token can
-  read them**.
-- **Token to use**: a [fine-grained token](https://github.com/settings/personal-access-tokens/new)
-  owned by the organization, with `Issues: Read` on its public repositories alone.
-- **Where it goes**: a secret or an env file, never a URL, a README or a command you type. See
-  [Where it goes](../../usage/tokens/#where-it-goes).
+[GitHub tokens](../../usage/tokens/) says how to create one and where to keep it.
 
-### What each token gets
-
-| Token                                                   | What it draws                               | Private repositories                      |
-| ------------------------------------------------------- | ------------------------------------------- | ----------------------------------------- |
-| Fine-grained, `Issues: Read` on public repositories     | the whole card                              | cannot be read                            |
-| Fine-grained, `Issues: Read`, private ones selected too | the whole card                              | the ones you select are counted           |
-| Classic, no scopes                                      | the pull request counts, not the issue ones | cannot be read                            |
-| Classic, `repo` scope                                   | the whole card                              | every one you can read is counted         |
-| GitHub App installation, `Issues` permission            | the whole card                              | the ones it is installed on are counted   |
-| Actions `GITHUB_TOKEN`, `issues: read`                  | the whole card                              | only the workflow's own repository can be |
+| Token                                                             | What it draws                               | Private repositories                      |
+| ----------------------------------------------------------------- | ------------------------------------------- | ----------------------------------------- |
+| Fine-grained, `Issues: Read` on public repositories (recommended) | the whole card                              | cannot be read                            |
+| Fine-grained, `Issues: Read`, private ones selected too           | the whole card                              | the ones you select are counted           |
+| Classic, no scopes                                                | the pull request counts, not the issue ones | cannot be read                            |
+| Classic, `repo` scope                                             | the whole card                              | every one you can read is counted         |
+| GitHub App installation, `Issues` permission                      | the whole card                              | the ones it is installed on are counted   |
+| Actions `GITHUB_TOKEN`, `issues: read`                            | the whole card                              | only the workflow's own repository can be |

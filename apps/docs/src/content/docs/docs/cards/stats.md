@@ -151,22 +151,16 @@ percentile, and the percentile the level: `S` is the top 1%, then `A+` 12.5%, `A
 
 ## Token security
 
-- **Private repositories**: never named, save in a `scope` you typed, but **the totals count them if
-  the token can read them**. A [`scope`](#scoping-the-search-stats) leaves them out, unless the CLI
-  is given [`--include-private`](../../usage/cli/#private-repositories).
-- **Private contributions**: `show=contributions` includes them when your GitHub profile shows them,
-  whatever the token.
-- **Token to use**: a [fine-grained token](https://github.com/settings/personal-access-tokens/new)
-  with access to **Public repositories** alone. It draws the whole card and cannot read a private
-  repository.
-- **Where it goes**: a secret or an env file, never a URL, a README or a command you type. See
-  [Where it goes](../../usage/tokens/#where-it-goes).
+[GitHub tokens](../../usage/tokens/) says how to create one and where to keep it.
 
-### What each token gets
+| Token                                                      | What it draws  | Private repositories              |
+| ---------------------------------------------------------- | -------------- | --------------------------------- |
+| Fine-grained, **Public repositories** access (recommended) | the whole card | cannot be read                    |
+| Fine-grained, private repositories selected                | the whole card | the ones you select are counted   |
+| Classic, no scopes                                         | the whole card | cannot be read                    |
+| Classic, `repo` scope                                      | the whole card | every one you can read is counted |
 
-| Token                                        | What it draws  | Private repositories              |
-| -------------------------------------------- | -------------- | --------------------------------- |
-| Fine-grained, **Public repositories** access | the whole card | cannot be read                    |
-| Fine-grained, private repositories selected  | the whole card | the ones you select are counted   |
-| Classic, no scopes                           | the whole card | cannot be read                    |
-| Classic, `repo` scope                        | the whole card | every one you can read is counted |
+No private repository is named, save in a `scope` you typed. A [`scope`](#scoping-the-search-stats)
+counts none either, unless the CLI is given
+[`--include-private`](../../usage/cli/#private-repositories). `show=contributions` includes your
+private contributions when your GitHub profile shows them, whatever the token.

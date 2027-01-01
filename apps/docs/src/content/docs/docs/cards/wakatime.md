@@ -66,6 +66,5 @@ color of its own, so the compact bar paints them in the theme's heat, in order o
 
 ## Token security
 
-- **Private repositories**: none is read, the card never asking GitHub for anything.
-- **Token to use**: none. The card sends no token, and reads only what the WakaTime profile makes
-  public.
+The card needs no token: it asks GitHub for nothing, and reads only what the WakaTime profile makes
+public.

@@ -25,16 +25,11 @@ Each card's page says what it gets from each, under **Token security**.
 
 ## The organization cards
 
-Organization data is granted separately from personal data, so a token that draws your stats card
-need not draw these.
-
-| Token                                                                 | [Organization](../../cards/organization/)                 | Issue counts on [activity](../../cards/organization-activity/) and [calendar](../../cards/organization-calendar/) |
-| --------------------------------------------------------------------- | --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
-| Fine-grained, owned by you                                            | everything                                                | `Issues: Read`                                                                                                    |
-| Fine-grained, owned by the organization, which may have to approve it | everything; `show=members` needs `Members: Read`          | `Issues: Read`                                                                                                    |
-| GitHub App installation                                               | everything; `show=members` needs the `Members` permission | the `Issues` permission                                                                                           |
-| Actions `GITHUB_TOKEN`                                                | everything but `show=members`                             | `issues: read` in the workflow's `permissions:`                                                                   |
-| Classic                                                               | everything; `show=members` needs `read:org`               | the `repo` scope                                                                                                  |
+The member count and the issue counts can need a permission of their own: the
+[organization](../../cards/organization/#token-security),
+[activity](../../cards/organization-activity/#token-security) and
+[calendar](../../cards/organization-calendar/#token-security) pages say which, for each kind of
+token.
 
 A stat the token cannot read draws an error naming the permission and the option that drops it,
 rather than a card missing the row: drop `members` from the organization card's `show`, or

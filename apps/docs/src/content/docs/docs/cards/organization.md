@@ -42,7 +42,7 @@ Plus the [common options](../../customization/common-options/).
 ## The token it needs
 
 Any token draws the public totals. `show=members` can need the organization **Members** permission,
-and draws an error without it: see [What each token gets](#what-each-token-gets).
+and draws an error without it: see [Token security](#token-security).
 
 ## What the totals count
 
@@ -68,20 +68,12 @@ Three of them need spelling out:
 
 ## Token security
 
-- **Private repositories**: never counted, even when the token can read them, and no setting changes
-  that.
-- **Token to use**: a [fine-grained token](https://github.com/settings/personal-access-tokens/new)
-  with access to **Public repositories** alone. It draws the whole card and cannot read a private
-  repository.
-- **Where it goes**: a secret or an env file, never a URL, a README or a command you type. See
-  [Where it goes](../../usage/tokens/#where-it-goes).
+[GitHub tokens](../../usage/tokens/) says how to create one and where to keep it.
 
-### What each token gets
-
-| Token                                   | What it draws                                                 | Private repositories |
-| --------------------------------------- | ------------------------------------------------------------- | -------------------- |
-| Fine-grained, owned by you              | the whole card                                                | never counted        |
-| Fine-grained, owned by the organization | the whole card; `show=members` needs `Members: Read`          | never counted        |
-| Classic, no scopes                      | everything but `show=members`, which needs `read:org`         | never counted        |
-| GitHub App installation                 | the whole card; `show=members` needs the `Members` permission | never counted        |
-| Actions `GITHUB_TOKEN`                  | everything but `show=members`                                 | never counted        |
+| Token                                    | What it draws                                                 | Private repositories |
+| ---------------------------------------- | ------------------------------------------------------------- | -------------------- |
+| Fine-grained, owned by you (recommended) | the whole card                                                | never counted        |
+| Fine-grained, owned by the organization  | the whole card; `show=members` needs `Members: Read`          | never counted        |
+| Classic, no scopes                       | everything but `show=members`, which needs `read:org`         | never counted        |
+| GitHub App installation                  | the whole card; `show=members` needs the `Members` permission | never counted        |
+| Actions `GITHUB_TOKEN`                   | everything but `show=members`                                 | never counted        |
