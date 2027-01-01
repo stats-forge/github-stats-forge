@@ -73,6 +73,15 @@ nobody can point your instance at an address on its own network. To serve a Waka
 WAKATIME_HOSTS=wakatime.com,wakapi.example.com
 ```
 
+## Limiting how often anyone may ask
+
+The server does not count requests per visitor. Someone sending many different ones can use up your
+GitHub rate limit, or push the cards it holds out of memory. On an instance open to the internet, set
+a limit per address in the proxy or CDN in front of it, along with `ALLOWLIST`.
+
+GitHub's image proxy fetches every card in a README from its own few addresses, so leave room for
+those.
+
 ## Keeping private repositories out
 
 An instance answers anyone who can reach it, so **give it a token that cannot read private

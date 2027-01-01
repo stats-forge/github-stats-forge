@@ -78,6 +78,10 @@ from [#79]. **It owns routing, HTTP status and headers, caching and the process,
   rest; a retryable error never overwrites the kept card, the stale answer is sent with
   `TTL.retryableError`, and `cache_seconds=0` refuses it. An error is never kept stale, and eviction
   drops stale before fresh.
+- **Errors are held apart from the cards, under the same cap**: anyone can send errors by the hundred,
+  and 500 of them once emptied the cache. Every error is held: no code says whether it cost a request,
+  since a renderer raises `invalid_param` too. Valid queries still push cards out: the self-hosting page
+  asks for a rate limit in front.
 
 ## The site it carries
 

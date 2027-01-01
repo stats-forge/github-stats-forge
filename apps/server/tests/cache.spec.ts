@@ -97,6 +97,36 @@ describe(CardCache, () => {
     expect(cache.get('d')).toBeDefined();
   });
 
+  it('holds an error beside a full cache of cards, and drops none of them, fresh or stale', () => {
+    vi.useFakeTimers();
+    const cache = new CardCache(2, STALE_WHILE_REVALIDATE);
+    cache.set('stale', success, 60);
+    cache.set('fresh', success, 3600);
+    vi.advanceTimersByTime(61_000);
+
+    for (const key of ['a', 'b', 'c']) {
+      cache.set(key, failure(true), 600);
+    }
+
+    expect(cache.getStale('stale')).toBeDefined();
+    expect(cache.get('fresh')).toBeDefined();
+    expect(cache.get('a')).toBeUndefined();
+    expect(cache.get('c')?.result.status).toBe('error');
+    expect(cache.size).toBe(4);
+  });
+
+  it('answers a key with the last thing stored under it, card or error', () => {
+    const cache = new CardCache(1, STALE_WHILE_REVALIDATE);
+    cache.set('k', success, 60);
+    cache.set('k', failure(false), 60);
+    expect(cache.get('k')?.result.status).toBe('error');
+    expect(cache.getStale('k')).toBeUndefined();
+
+    cache.set('k', success, 60);
+    expect(cache.get('k')?.result.status).toBe('success');
+    expect(cache.size).toBe(1);
+  });
+
   it('keeps an expired success through the stale window, for getStale alone', () => {
     vi.useFakeTimers();
     const cache = new CardCache(10, STALE_WHILE_REVALIDATE);
