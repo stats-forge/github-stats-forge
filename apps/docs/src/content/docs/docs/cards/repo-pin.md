@@ -13,8 +13,7 @@ so a README can show as many as it likes, in whatever order it likes.
 ```
 
 :::note[Private repositories]
-The card refuses yours as not found, even when the token can read them: it would show their
-details to anyone who opens it.
+The card never draws one, even when the token can read it. See [Token security](#token-security).
 :::
 
 ## Required
@@ -40,3 +39,12 @@ description, as many as fit. `prs_opened`, `prs_commented`, `prs_reviewed`, `iss
 | `description_lines_count` | a number       | Lines the description wraps to, then is cut     |
 
 Plus the [common options](../../customization/common-options/).
+
+## Token security
+
+- **Private repositories**: never drawn, even when the token can read them, and no setting changes
+  that. The card reports one as not found.
+- **Token to use**: a [classic token](https://github.com/settings/tokens/new) with no scopes. It
+  draws the whole card and cannot read a private repository.
+- **Where it goes**: a secret or an env file, never a URL, a README or a command you type. See
+  [Where it goes](../../usage/tokens/#where-it-goes).

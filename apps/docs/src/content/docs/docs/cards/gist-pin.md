@@ -25,3 +25,11 @@ its first file's name, its description, its language, and its stars and forks.
 | `show_owner` | `true` `false` | Put the owner's login above the gist name |
 
 Plus the [common options](../../customization/common-options/).
+
+## Token security
+
+- **Private repositories**: none is read, a gist being no repository. A secret gist is not private:
+  anyone who has its id can open it, and a card's URL carries the id.
+- **Token to use**: a [classic token](https://github.com/settings/tokens/new) with no scopes.
+- **Where it goes**: a secret or an env file, never a URL, a README or a command you type. See
+  [Where it goes](../../usage/tokens/#where-it-goes).

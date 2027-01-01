@@ -16,8 +16,8 @@ the asking.
 ```
 
 :::note[Private repositories]
-The card leaves the organization's out, even when the token can read them: it covers public
-repositories alone.
+The card never counts the organization's, even when the token can read them. See [Token
+security](#token-security).
 :::
 
 ## Required
@@ -66,3 +66,11 @@ Three of them need spelling out:
 - **Members** counts the people whose membership the organization shows publicly.
   Membership is private by default, so it is usually fewer people than the organization has —
   and `0` for an organization whose members are all private.
+
+## Token security
+
+- **Private repositories**: never counted, even when the token can read them, and no setting changes
+  that.
+- **Token to use**: one with no more than [the card needs](#the-token-it-needs).
+- **Where it goes**: a secret or an env file, never a URL, a README or a command you type. See
+  [Where it goes](../../usage/tokens/#where-it-goes).

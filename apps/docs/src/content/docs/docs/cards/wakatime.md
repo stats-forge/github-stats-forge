@@ -63,3 +63,9 @@ each section on its own, and `hide_langs` leaves a name out of whichever section
 
 Languages keep GitHub's colors on the compact layout. An editor, a system or a category has no
 color of its own, so the compact bar paints them in the theme's heat, in order of time spent.
+
+## Token security
+
+- **Private repositories**: none is read, the card never asking GitHub for anything.
+- **Token to use**: none. The card sends no token, and reads only what the WakaTime profile makes
+  public.

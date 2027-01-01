@@ -14,8 +14,8 @@ rather than a total that only ever grows.
 ```
 
 :::note[Private repositories]
-The card never names the organization's, but it counts what happened in every repository the token
-can read: see [What the numbers can see](#what-the-numbers-can-see).
+**The card counts what happened in the organization's if the token can read them**, without naming
+any. See [Token security](#token-security).
 :::
 
 ## Required
@@ -99,3 +99,13 @@ Where that search is refused, the commits row is left out and the rest of the ca
 
 A search answers what its token can find: a token that reads the organization's private
 repositories counts those too, so two deployments can draw different numbers for one organization.
+
+## Token security
+
+- **Private repositories**: never named, but **what happened in them is counted if the token can
+  read them**.
+- **Token to use**: a fine-grained token, with the private repositories left out of the ones it may
+  read. A classic token needs the `repo` scope for the issue counts, and that scope reads every
+  private repository you can.
+- **Where it goes**: a secret or an env file, never a URL, a README or a command you type. See
+  [Where it goes](../../usage/tokens/#where-it-goes).

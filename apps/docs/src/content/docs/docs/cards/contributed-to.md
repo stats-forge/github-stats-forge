@@ -14,8 +14,8 @@ It is the card for showing work that lives in someone else's repository.
 ```
 
 :::note[Private repositories]
-The card leaves yours out, even when the token can read them: it would show their names to anyone
-who opens it.
+The card never lists yours, even when the token can read them. See [Token
+security](#token-security).
 :::
 
 ## Required
@@ -49,3 +49,12 @@ The year marks along each row come from this range, so narrowing it narrows them
 | `hide_years`        | `true` `false`                  | Drop the per-year marks                                  |
 
 Plus the [common options](../../customization/common-options/).
+
+## Token security
+
+- **Private repositories**: never listed nor counted, even when the token can read them, and no
+  setting changes that. Their names would be there for anyone who opens the card.
+- **Token to use**: a [classic token](https://github.com/settings/tokens/new) with no scopes. It
+  draws the whole card and cannot read a private repository.
+- **Where it goes**: a secret or an env file, never a URL, a README or a command you type. See
+  [Where it goes](../../usage/tokens/#where-it-goes).

@@ -15,9 +15,8 @@ Anything else it can show is opt-in through [`show`](#showing-more-stats).
 ```
 
 :::note[Private repositories]
-A [`scope`](#scoping-the-search-stats) leaves yours out unless you ask. The other totals count
-whatever the token can read, and any private contributions your GitHub profile shows. A [classic token with no scopes](../../usage/tokens/) cannot read your private
-repositories.
+**The totals count yours if the token can read them**, without naming any. See [Token
+security](#token-security).
 :::
 
 ## Required
@@ -149,3 +148,15 @@ The rank weighs these numbers, whatever the card shows, its commits and reviews 
 Each number scores 0.5 at its median and nears 1 above it. The weighted average gives the
 percentile, and the percentile the level: `S` is the top 1%, then `A+` 12.5%, `A` 25%, `A-` 37.5%,
 `B+` 50%, `B` 62.5%, `B-` 75%, `C+` 87.5%, and `C` the rest.
+
+## Token security
+
+- **Private repositories**: never named, save in a `scope` you typed, but **the totals count them if
+  the token can read them**. A [`scope`](#scoping-the-search-stats) leaves them out, unless the CLI
+  is given [`--include-private`](../../usage/cli/#private-repositories).
+- **Private contributions**: `show=contributions` includes them when your GitHub profile shows them,
+  whatever the token.
+- **Token to use**: a [classic token](https://github.com/settings/tokens/new) with no scopes. It
+  draws the whole card and cannot read a private repository, so none is counted.
+- **Where it goes**: a secret or an env file, never a URL, a README or a command you type. See
+  [Where it goes](../../usage/tokens/#where-it-goes).

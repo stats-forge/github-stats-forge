@@ -27,6 +27,34 @@ A stat the token cannot read draws an error naming the permission and the option
 rather than a card missing the row: drop `members` from the organization card's `show`, or
 `hide=issues_opened,issues_closed` on the activity card.
 
+## Private repositories
+
+**A card can only show what its token can read.** To be sure nothing private reaches a card, use a
+token that cannot read private repositories.
+
+With a token that can, this is what each card does:
+
+| Card                                                                                                                     | Your private repositories                                                                |
+| ------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------- |
+| [Contributed to](../../cards/contributed-to/), [Repository pin](../../cards/repo-pin/)                                   | never shown, and no setting changes that                                                 |
+| [Organization](../../cards/organization/)                                                                                | never counted                                                                            |
+| [Stats](../../cards/stats/) with a `scope`                                                                               | not counted, unless the CLI is given [`--include-private`](../cli/#private-repositories) |
+| [Stats](../../cards/stats/), every other total                                                                           | counted, never named                                                                     |
+| [Top languages](../../cards/top-languages/)                                                                              | their languages are counted, the repositories never named                                |
+| [Organization activity](../../cards/organization-activity/), [Organization calendar](../../cards/organization-calendar/) | counted, never named                                                                     |
+| [Gist pin](../../cards/gist-pin/), [WakaTime](../../cards/wakatime/)                                                     | not read: neither card is about repositories                                             |
+
+Which token to use:
+
+- **For the user, repository and gist cards**, a classic token with no scopes. It cannot read private
+  repositories.
+- **For an organization's issue counts**, a fine-grained token, with the private repositories left
+  out of the ones it may read. A classic token needs the `repo` scope for them, which reads every
+  private repository you can.
+
+Your GitHub profile has a setting of its own: when it shows private contributions, the stats
+card's `show=contributions` includes them, whatever the token.
+
 ## Several tokens
 
 `PAT_1`, `PAT_2`, … are used in rotation: when one is rate limited or rejected, the card moves to the

@@ -12,8 +12,8 @@ It counts merged pull requests unless told otherwise.
 ```
 
 :::note[Private repositories]
-The card never names the organization's, but it counts what happened in every repository the token
-can read.
+**The card counts what happened in the organization's if the token can read them**, without naming
+any. See [Token security](#token-security).
 :::
 
 ## Required
@@ -55,3 +55,13 @@ own ten-second limit and fails, so the card stops at two months to keep well cle
 The issue counts need a token that can read **issues**; see
 [the organization cards](../../usage/tokens/#the-organization-cards). Without it, GitHub answers
 with pull requests, and the card draws an error rather than counting them as issues.
+
+## Token security
+
+- **Private repositories**: never named, but **what happened in them is counted if the token can
+  read them**.
+- **Token to use**: a fine-grained token, with the private repositories left out of the ones it may
+  read. A classic token needs the `repo` scope for the issue counts, and that scope reads every
+  private repository you can.
+- **Where it goes**: a secret or an env file, never a URL, a README or a command you type. See
+  [Where it goes](../../usage/tokens/#where-it-goes).
