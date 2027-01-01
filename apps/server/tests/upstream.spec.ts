@@ -124,6 +124,19 @@ describe(holdingUpstream, () => {
     expect(github.calls).toHaveLength(2);
   });
 
+  it('keeps the `Link` header, which the member count is read from', async () => {
+    const link = '<https://api.github.com/orgs/o/public_members?per_page=1&page=7>; rel="last"';
+    const github = fakeGitHub(Response.json([{}], { headers: { link } }));
+    const fetch = holdingUpstream(github.fetch, 3600, BUDGET);
+    const members = 'https://api.github.com/orgs/o/public_members?per_page=1';
+
+    await fetch(members);
+    const held = await fetch(members);
+
+    expect(held.headers.get('link')).toBe(link);
+    expect(github.calls).toHaveLength(1);
+  });
+
   it('asks again for a request with another body', async () => {
     const github = fakeGitHub(GIST_REPLY);
     const fetch = holdingUpstream(github.fetch, 3600, BUDGET);

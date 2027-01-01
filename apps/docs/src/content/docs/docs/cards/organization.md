@@ -41,8 +41,7 @@ Plus the [common options](../../customization/common-options/).
 
 ## The token it needs
 
-Any token draws the public totals. `show=members` can need the organization **Members** permission,
-and draws an error without it: see [Token security](#token-security).
+Any token draws the whole card: see [Token security](#token-security).
 
 ## What the totals count
 
@@ -62,7 +61,7 @@ Three of them need spelling out:
   whatever history a repository was imported with. It is a measure of how much code has moved
   through the organization, not of who wrote it.
 - **Open issues** and **open PRs** are what is open right now, so they move on their own.
-- **Members** counts the people whose membership the organization shows publicly.
+- **Members** counts the people whose membership is public, whatever the token can see.
   Membership is private by default, so it is usually fewer people than the organization has —
   and `0` for an organization whose members are all private.
 
@@ -70,10 +69,10 @@ Three of them need spelling out:
 
 [GitHub tokens](../../usage/tokens/) says how to create one and where to keep it.
 
-| Token                                    | What it draws                                                 | Private repositories |
-| ---------------------------------------- | ------------------------------------------------------------- | -------------------- |
-| Fine-grained, owned by you (recommended) | the whole card                                                | never counted        |
-| Fine-grained, owned by the organization  | the whole card; `show=members` needs `Members: Read`          | never counted        |
-| Classic, no scopes                       | everything but `show=members`, which needs `read:org`         | never counted        |
-| GitHub App installation                  | the whole card; `show=members` needs the `Members` permission | never counted        |
-| Actions `GITHUB_TOKEN`                   | everything but `show=members`                                 | never counted        |
+| Token                                    | What it draws  | Private repositories |
+| ---------------------------------------- | -------------- | -------------------- |
+| Fine-grained, owned by you (recommended) | the whole card | never counted        |
+| Fine-grained, owned by the organization  | the whole card | never counted        |
+| Classic, no scopes                       | the whole card | never counted        |
+| GitHub App installation                  | the whole card | never counted        |
+| Actions `GITHUB_TOKEN`                   | the whole card | never counted        |

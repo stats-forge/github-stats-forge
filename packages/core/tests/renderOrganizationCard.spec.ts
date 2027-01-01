@@ -58,7 +58,7 @@ describe(renderOrganizationCard, () => {
     expect(screen.getByTestId('created')).toHaveTextContent(exactly('2021'));
   });
 
-  it('leaves the member row out when the count was refused', () => {
+  it('leaves the member row out when nobody counted them', () => {
     document.body.innerHTML = renderOrganizationCard(
       { ...data, publicMembers: null },
       { show: ['members', 'commits'] },

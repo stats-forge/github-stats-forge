@@ -57,8 +57,7 @@ jobs:
           save-cache: false
 
       # A personal access token, as the docs tell people to use: the workflow's own token is refused
-      # the gist card's `viewer` lookup and the org's member count. Classic with `read:org`, or
-      # fine-grained with the organization as resource owner and `Members: read`.
+      # the gist card's `viewer` lookup.
       - name: Draw every card
         run: pnpm test:live
         env:

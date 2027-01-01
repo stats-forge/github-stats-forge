@@ -10,7 +10,7 @@ import type {
 
 import { testConfig, testLogger } from './_config.ts';
 import { FetchMock, GRAPHQL, graphqlBody } from './_fetch-mock.ts';
-import type { GraphQLBody } from './_fetch-mock.ts';
+import type { GraphQLBody, SearchBody } from './_fetch-mock.ts';
 
 /**
  * One page of the repository walk, as GitHub answers it.
@@ -42,27 +42,18 @@ const page = ({
         nodes: repos,
       },
     },
-    members: { membersWithRole: { totalCount: 15 } },
   },
 });
 
 type Language = NonNullable<OrgRepoInfoFragment['primaryLanguage']>;
 
-/**
- * An organization answer whose member count the token was refused: GitHub nulls the nearest
- * nullable parent of the refused field, the `members` root the query asks it under.
- *
- * @returns The response body.
- */
-const membersRefused = (repos: Array<OrgRepoInfoFragment>): GraphQLBody<GetOrganizationQuery> => ({
-  data: { ...page({ repos }).data, members: null },
-  errors: [
-    {
-      type: 'FORBIDDEN',
-      path: ['members', 'membersWithRole'],
-      message: 'Resource not accessible by integration',
-    },
-  ],
+const PUBLIC_MEMBERS = 'https://api.github.com/orgs/vitest-dev/public_members?per_page=1';
+
+/** @returns The `Link` header of a first page, naming the relations given. */
+const linkTo = (relations: Record<string, number>): { link: string } => ({
+  link: Object.entries(relations)
+    .map(([rel, number]) => `<${PUBLIC_MEMBERS}&page=${String(number)}>; rel="${rel}"`)
+    .join(', '),
 });
 
 const typescript: Language = { name: 'TypeScript', color: '#3178c6' };
@@ -160,7 +151,7 @@ describe(fetchOrganization, () => {
       openPRs: 84,
       totalReleases: 856,
       totalCommits: 12_410,
-      publicMembers: 15,
+      publicMembers: null,
       topLanguage: typescript,
       truncated: false,
     });
@@ -270,33 +261,45 @@ describe(fetchOrganization, () => {
     });
   });
 
-  it('refuses the card when the query asked for a member count the token may not read', async () => {
-    mock.onPost(GRAPHQL).reply(200, membersRefused([repo({ stars: 3 })]));
+  it.each<[string, Array<{ login: string }>, Record<string, string>, number]>([
+    ['none', [], {}, 0],
+    ['one', [{ login: 'a' }], {}, 1],
+    ['thousands', [{ login: 'a' }], linkTo({ next: 2, last: 4321 }), 4321],
+  ])('counts %s of the members anyone can see in one request', async (_, body, headers, count) => {
+    mock.onPost(GRAPHQL).reply(200, page({ repos: [] }));
+    mock.onGet(PUBLIC_MEMBERS).reply(200, body, headers);
 
     await expect(
-      fetchOrganization({ org: 'vitest-dev', require_members: true }, config),
-    ).rejects.toMatchObject({ code: 'forbidden', reason: 'org_members_forbidden' });
+      fetchOrganization({ org: 'Vitest-Dev', include_members: true }, config),
+    ).resolves.toMatchObject({ publicMembers: count });
+    expect(mock.history.get).toHaveLength(1);
   });
 
-  it('keeps the rest of the card when the token may not read the member count', async () => {
-    mock.onPost(GRAPHQL).reply(200, membersRefused([repo({ stars: 3 })]));
+  it('fails rather than count one member when more follow and no last page is named', async () => {
+    mock.onPost(GRAPHQL).reply(200, page({ repos: [] }));
+    mock.onGet(PUBLIC_MEMBERS).reply(200, [{ login: 'a' }], linkTo({ next: 2 }));
 
-    await expect(fetchOrganization({ org: 'vitest-dev' }, config)).resolves.toMatchObject({
-      publicMembers: null,
-      totalStars: 3,
-    });
-    expect(testLogger.error).toHaveBeenCalledWith(
-      expect.stringContaining('may not read the members of vitest-dev'),
-    );
+    await expect(
+      fetchOrganization({ org: 'vitest-dev', include_members: true }, config),
+    ).rejects.toMatchObject({ reason: 'org_members_unavailable' });
   });
 
-  it('rejects a refusal that is not just the member count', async () => {
+  it('fails rather than draw a member count GitHub did not give', async () => {
+    mock.onPost(GRAPHQL).reply(200, page({ repos: [] }));
+    mock.onGet(PUBLIC_MEMBERS).reply(404, { message: 'Not Found' } satisfies SearchBody);
+
+    await expect(
+      fetchOrganization({ org: 'vitest-dev', include_members: true }, config),
+    ).rejects.toMatchObject({ code: 'upstream', reason: 'org_members_unavailable' });
+    expect(testLogger.error).toHaveBeenCalledWith(expect.stringContaining('Not Found'));
+  });
+
+  it('rejects an organization the token is refused', async () => {
     mock.onPost(GRAPHQL).reply(200, {
-      data: { organization: null, members: null },
+      data: { organization: null },
       errors: [
         {
           type: 'FORBIDDEN',
-          path: ['organization', 'repositories'],
           message: 'Resource not accessible by integration',
         },
       ],
@@ -309,7 +312,7 @@ describe(fetchOrganization, () => {
 
   it('rejects a login that resolves to a user rather than an organization', async () => {
     mock.onPost(GRAPHQL).reply(200, {
-      data: { organization: null, members: null },
+      data: { organization: null },
       errors: [
         {
           type: 'NOT_FOUND',
@@ -338,6 +341,20 @@ describe(fetchOrganization, () => {
 });
 
 describe('the organization endpoint', () => {
+  it.each([
+    [undefined, undefined, 0],
+    ['members', undefined, 1],
+    ['members', 'members', 0],
+  ])('counts members only when it draws them (show %s, hide %s)', async (show, hide, requests) => {
+    mock.onPost(GRAPHQL).reply(200, page({ repos: [repo()] }));
+    mock.onGet(PUBLIC_MEMBERS).reply(200, [{ login: 'a' }]);
+
+    const result = await orgApi({ org: 'vitest-dev', show, hide }, config);
+
+    expect(result.status).toBe('success');
+    expect(mock.history.get).toHaveLength(requests);
+  });
+
   it.each([
     { show: undefined, hide: undefined, withReleases: false, withCommits: false },
     { show: 'releases', hide: undefined, withReleases: true, withCommits: false },

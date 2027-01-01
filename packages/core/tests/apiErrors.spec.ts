@@ -4,14 +4,12 @@ import { afterEach, describe, expect, it } from 'vitest';
 
 import { gist as gistApi } from '../src/api/gist.ts';
 import { orgActivity as orgActivityApi } from '../src/api/org-activity.ts';
-import { org as orgApi } from '../src/api/organization.ts';
 import { pin as pinApi } from '../src/api/pin.ts';
 import { stats as statsApi } from '../src/api/stats.ts';
 import { wakatime as wakatimeApi } from '../src/api/wakatime.ts';
 import { CardError } from '../src/common/error.ts';
 import type { GistInfoQuery } from '../src/graphql/generated/gist.ts';
 import type { GetOrganizationActivityQuery } from '../src/graphql/generated/org-activity.ts';
-import type { GetOrganizationQuery } from '../src/graphql/generated/organization.ts';
 import type { GetRepoQuery } from '../src/graphql/generated/repo.ts';
 
 import { exactly } from './_card.ts';
@@ -151,31 +149,6 @@ describe('a stat the token may not read', () => {
     },
   };
 
-  /** The organization answer a token refused the member count gets: the root asking for it nulled. */
-  const membersRefused: GraphQLBody<GetOrganizationQuery> = {
-    data: {
-      organization: {
-        login: 'vitest-dev',
-        name: 'Vitest',
-        description: null,
-        createdAt: '2021-12-08T09:47:15Z',
-        repositories: {
-          totalCount: 0,
-          pageInfo: { hasNextPage: false, endCursor: null },
-          nodes: [],
-        },
-      },
-      members: null,
-    },
-    errors: [
-      {
-        type: 'FORBIDDEN',
-        path: ['members', 'membersWithRole'],
-        message: 'Resource not accessible by integration',
-      },
-    ],
-  };
-
   it('refuses the activity card, which draws both issue rows by default', async () => {
     mock.onPost(GRAPHQL).reply(200, issuesAnsweredWithPRs);
 
@@ -198,23 +171,6 @@ describe('a stat the token may not read', () => {
     );
 
     expect(result).toMatchObject({ status: 'success' });
-  });
-
-  it('refuses the organization card only when `show` asks for the member count', async () => {
-    mock.onPost(GRAPHQL).reply(200, membersRefused);
-
-    await expect(orgApi({ org: 'vitest-dev', show: 'members' }, config)).resolves.toMatchObject({
-      status: 'error',
-      error: { code: 'forbidden' },
-    });
-  });
-
-  it('draws the organization card for a query that never asked for members', async () => {
-    mock.onPost(GRAPHQL).reply(200, membersRefused);
-
-    await expect(orgApi({ org: 'vitest-dev' }, config)).resolves.toMatchObject({
-      status: 'success',
-    });
   });
 });
 

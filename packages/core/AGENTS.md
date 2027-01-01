@@ -126,15 +126,18 @@ every default to the renderer (a card's default width, which only the card knows
 - **A search a permission can change says what it matched** ([#113]): a token refused issues answers
   `is:issue` with pull requests, so each issue search asks for `nodes { __typename }` and checks it
   got an `Issue`.
+- **The member count reads REST's `public_members`, never GraphQL's `membersWithRole`**, whose total
+  may count hidden members for a member's token. One request, off the `Link` header: a page per
+  hundred let a stranger spend eleven requests a card.
 - **A stat asked for and refused is a `forbidden` reason, not a missing row** ([#113]); its second
   line names the permission and the option that drops the stat.
   - **The api layer decides whether it was asked for** and hands the fetcher one boolean
-    (`require_members`, `require_issues`, `include_commits`); a fetcher never reads `show` or `hide`.
+    (`require_issues`, `include_commits`); a fetcher never reads `show` or `hide`.
   - **A refusable field the schema calls non-null is asked for under an aliased root of its own**:
     GitHub nulls the refused field's nearest nullable parent, which was the whole `organization`
-    and read as `org_not_found`. `organization.graphql`'s `members` is the pattern.
+    and read as `org_not_found`.
   - **A stat drawn by default is asked for by default**: the issue rows fail unless `hide` names
-    both; the members row only when `show` names it. Log the refusal once, not per page.
+    both.
 - **Commits are REST only, against a smaller allowance**: the activity card's commit row is behind
   `show`, and a refused search leaves it `null`.
 - **No fetcher writes GitHub's host**: a REST URL starts at the `apiUrl` the retryer hands it, and

@@ -25,15 +25,13 @@ Each card's page says what it gets from each, under **Token security**.
 
 ## The organization cards
 
-The member count and the issue counts can need a permission of their own: the
-[organization](../../cards/organization/#token-security),
+The issue counts can need a permission of their own: the
 [activity](../../cards/organization-activity/#token-security) and
 [calendar](../../cards/organization-calendar/#token-security) pages say which, for each kind of
 token.
 
 A stat the token cannot read draws an error naming the permission and the option that drops it,
-rather than a card missing the row: drop `members` from the organization card's `show`, or
-`hide=issues_opened,issues_closed` on the activity card.
+rather than a card missing the row: `hide=issues_opened,issues_closed` on the activity card.
 
 ## Private repositories
 

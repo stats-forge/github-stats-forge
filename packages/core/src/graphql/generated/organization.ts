@@ -47,7 +47,6 @@ export type GetOrganizationQuery = {
       } | null> | null;
     };
   } | null;
-  members: { membersWithRole: { totalCount: number } } | null;
 };
 
 export const GetOrganizationDocument = graphqlDocument<
@@ -75,11 +74,6 @@ query getOrganization($login: String!, $after: String, $first: Int!, $withReleas
       nodes {
         ...OrgRepoInfo
       }
-    }
-  }
-  members: organization(login: $login) {
-    membersWithRole {
-      totalCount
     }
   }
 }

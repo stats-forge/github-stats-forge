@@ -145,8 +145,7 @@ pnpm --filter ./packages/core/ run check-graphql-types      # what CI runs; fail
   - **`.github/workflows/test-live.yml` runs it weekly, on demand, and on a push to `main` touching
     `fetchers/`, `graphql/` or the test**, with the `test-live` environment's `LIVE_TEST_PAT`. It stays
     off PRs, where it hit the rate limit ([#254]), and out of `ci.yml`, so an outage fails no PR.
-  - **That secret is a PAT, as the docs advise**: classic with `read:org`, or fine-grained owned by
-    the organization with `Members: read`. `GITHUB_TOKEN` cannot draw the gist or org cards.
+  - **That secret is a PAT, as the docs advise**: `GITHUB_TOKEN` cannot draw the gist card.
 - **Every untracked working file lives in `.claude/scratch/`**, the rule files excepted.
 
 ## TypeScript

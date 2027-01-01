@@ -26,3 +26,7 @@ on a large repository and gives up on a request after about ten, so a walk count
 repositories a page and stops at 50.
 
 Each page costs one point of the GraphQL rate limit.
+
+Members are counted only under `include_members`, from the REST list of public members: GraphQL's own
+total can include hidden ones when the token belongs to a member. The
+count takes one request and comes from the answer's `Link` header, so a `fetch` of your own has to keep it.
