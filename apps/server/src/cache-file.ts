@@ -10,8 +10,11 @@ import type { CardCache, HeldCard } from './cache.ts';
 
 const CACHE_FILE = 'cards.json';
 
-/** Bumped when the shape changes, so an older file is ignored rather than misread. */
-const CACHE_FILE_VERSION = 1;
+/**
+ * Bumped when the shape changes, or when a card may show less than it did, so an older file is
+ * ignored rather than misread or served on.
+ */
+const CACHE_FILE_VERSION = 2;
 
 /** @returns Whether the value is a card this version wrote. */
 const isHeldCard = (value: unknown): value is HeldCard =>

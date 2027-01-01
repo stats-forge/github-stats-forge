@@ -34,7 +34,5 @@ failing the card that is already fetched.
 
 ## What a search can see
 
-A search answers what its token is allowed to find, so a token with access to the organization's
-private repositories counts those too. The same query with a token that has none counts only the
-public ones. That is GitHub's behaviour rather than a choice made here — but it means two
-deployments can honestly draw different numbers for the same organization.
+Each search asks for public repositories alone. With `includePrivateRepositories` set on the
+`CardConfig`, it also counts the private ones its token can read.

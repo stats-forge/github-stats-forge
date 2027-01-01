@@ -40,7 +40,7 @@ describe('the card cache on disk', () => {
 
     await saveCache(cache, nested);
 
-    await expect(readFile(join(nested, CACHE_FILE), 'utf8')).resolves.toContain('"version":1');
+    await expect(readFile(join(nested, CACHE_FILE), 'utf8')).resolves.toContain('"version":2');
   });
 
   it('starts empty and quietly when there is no file yet', async () => {
@@ -52,8 +52,14 @@ describe('the card cache on disk', () => {
 
   it.each([
     { what: 'not JSON', text: '{' },
-    { what: 'another version', text: '{"version":0,"cards":[{"key":"k"}]}' },
-    { what: 'a card missing its body', text: '{"version":1,"cards":[{"key":"k","storedAt":1}]}' },
+    {
+      what: 'an earlier version, whose cards may show what this one leaves out',
+      text: JSON.stringify({
+        version: 1,
+        cards: [{ key: 'k', content: '<svg />', storedAt: 0, expiresAt: 8.64e15 }],
+      }),
+    },
+    { what: 'a card missing its body', text: '{"version":2,"cards":[{"key":"k","storedAt":1}]}' },
   ])('ignores a file that is $what', async ({ text }) => {
     await writeFile(join(dir, CACHE_FILE), text);
 

@@ -42,15 +42,14 @@ token that cannot read private repositories.
 
 With a token that can, this is what each card does:
 
-| Card                                                                                                                     | Your private repositories                                                                |
-| ------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------- |
-| [Contributed to](../../cards/contributed-to/), [Repository pin](../../cards/repo-pin/)                                   | never shown, and no setting changes that                                                 |
-| [Organization](../../cards/organization/)                                                                                | never counted                                                                            |
-| [Stats](../../cards/stats/): stars, `contributed_to_all_time` and a `scope`                                              | not counted, unless the CLI is given [`--include-private`](../cli/#private-repositories) |
-| [Stats](../../cards/stats/), every other total                                                                           | counted, never named                                                                     |
-| [Top languages](../../cards/top-languages/)                                                                              | not counted, unless the CLI is given `--include-private`                                 |
-| [Organization activity](../../cards/organization-activity/), [Organization calendar](../../cards/organization-calendar/) | counted, never named                                                                     |
-| [Gist pin](../../cards/gist-pin/), [WakaTime](../../cards/wakatime/)                                                     | not read: neither card is about repositories                                             |
+| Card                                                                                                                                                                  | Your private repositories                                                                |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| [Contributed to](../../cards/contributed-to/), [Repository pin](../../cards/repo-pin/)                                                                                | never shown, and no setting changes that                                                 |
+| [Organization](../../cards/organization/)                                                                                                                             | never counted                                                                            |
+| [Stats](../../cards/stats/): stars, `contributed_to_all_time` and a `scope`                                                                                           | not counted, unless the CLI is given [`--include-private`](../cli/#private-repositories) |
+| [Stats](../../cards/stats/), every other total                                                                                                                        | counted, never named                                                                     |
+| [Top languages](../../cards/top-languages/), [Organization activity](../../cards/organization-activity/), [Organization calendar](../../cards/organization-calendar/) | not counted, unless the CLI is given `--include-private`                                 |
+| [Gist pin](../../cards/gist-pin/), [WakaTime](../../cards/wakatime/)                                                                                                  | not read: neither card is about repositories                                             |
 
 Which token to use:
 

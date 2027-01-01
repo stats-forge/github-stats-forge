@@ -310,6 +310,8 @@ describe('the command line', () => {
     ['stats', ['--include-private'], true],
     ['top-langs', [], false],
     ['top-langs', ['--include-private'], true],
+    ['org-activity', ['--include-private'], true],
+    ['org-calendar', ['--include-private'], true],
   ])(
     'leaves private repositories out of a %s card unless asked: %j',
     async (id, flags, included) => {
@@ -323,7 +325,7 @@ describe('the command line', () => {
     },
   );
 
-  it.each(cards.map(({ id }) => id).filter((id) => id !== 'stats' && id !== 'top-langs'))(
+  it.each(['pin', 'contributed-to', 'org', 'gist', 'wakatime'])(
     'refuses --include-private on a %s card',
     async (id) => {
       const config = await saveCard(id, {});
@@ -338,7 +340,7 @@ describe('the command line', () => {
       );
 
       expect(result.err).toBe(
-        `--include-private is for the stats and top-langs cards alone, and this is a ${id} card.\n`,
+        `--include-private is for the stats, top-langs, org-activity, and org-calendar cards alone, and this is a ${id} card.\n`,
       );
       expect(result.code).toBe(1);
       expect(render).not.toHaveBeenCalled();

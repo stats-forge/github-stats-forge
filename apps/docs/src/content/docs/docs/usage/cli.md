@@ -71,7 +71,7 @@ the prompt, which hides what you type.
 | `-g, --generate`    | Render what `--config` holds and exit, without opening the menu                                                 |
 | `--check`           | As `--generate`, but exit 1 when the file at `--out` differs, writing nothing                                   |
 | `--print-query`     | Print the options as a query string and exit, without rendering                                                 |
-| `--include-private` | Count [private repositories](#private-repositories) on a `stats` or `top-langs` card                            |
+| `--include-private` | Count [private repositories](#private-repositories) on the cards that leave them out                            |
 | `--pat <token>`     | A GitHub token; repeat the flag for several                                                                     |
 | `--env-file <file>` | Which env file to read `PAT_1`, `PAT_2`, … and `WAKATIME_HOSTS` from                                            |
 | `-h, --help`        | The same list, from the tool                                                                                    |
@@ -82,7 +82,8 @@ The `contributed-to` and `pin` cards never show a private repository, even when 
 it. `--include-private` counts them where a card leaves them out by default:
 
 - on `top-langs`, in the languages;
-- on `stats`, in the stars, in `contributed_to_all_time` and inside a `scope`.
+- on `stats`, in the stars, in `contributed_to_all_time` and inside a `scope`;
+- on `org-activity` and `org-calendar`, in every count.
 
 The card then shows those numbers, and the scope's name, to whoever can open the SVG, so check where
 you publish it. Any other card refuses the flag.

@@ -94,7 +94,7 @@ export class CardConfig {
   readonly githubApiUrl: string;
   /** WakaTime hosts `wakatime_host` may name, matched case-insensitively; `wakatime.com` alone unless set. */
   readonly wakatimeHosts: ReadonlyArray<string>;
-  /** Counts private repositories in top languages, stars, the all-time count and a `scope`; `fromEnv` leaves it off, a server answering anyone. */
+  /** Counts private repositories in top languages, stars, the all-time count, a `scope` and an organization's activity; `fromEnv` leaves it off, a server answering anyone. */
   readonly includePrivateRepositories: boolean;
   /** What it was built from, copied, so `with` rebuilds rather than wraps the transport twice. */
   private readonly init: CardConfigInit;
