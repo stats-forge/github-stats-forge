@@ -45,6 +45,7 @@ interface RepoContributions {
   contributions: number;
   /** Every year the user contributed to it. */
   years: Set<number>;
+  isPrivate: boolean;
 }
 
 const yearsFetcher = createGraphQLFetcher(UserContributionYearsDocument);
@@ -63,7 +64,7 @@ const yearsFetcher = createGraphQLFetcher(UserContributionYearsDocument);
  * with half as many ranges, and an empty body up to {@link MAX_EMPTY_RESPONSE_RETRIES} times. A chunk is
  * dropped from the queue only once it has resolved, so neither retry loses a range already counted.
  *
- * Whether private contributions are included depends on the used PAT.
+ * Private repositories are included when the used PAT can read them, so a caller naming any drops those.
  *
  * @returns Every repository found, keyed by `nameWithOwner`.
  */
@@ -184,6 +185,7 @@ const fetchReposContributedTo = async (
           repos.set(name, {
             contributions: contributions.totalCount,
             years: new Set([year]),
+            isPrivate: repository.isPrivate,
           });
         }
       }
@@ -213,7 +215,7 @@ const fetchReposContributedTo = async (
  * Ties keep the walk's order, which is chronological:
  * the repository first seen in the earliest range comes first.
  *
- * An excluded repository is dropped before the total is counted,
+ * A private or excluded repository is dropped before the total is counted,
  * so the footer's "top n of m" never counts one the card was told not to show.
  *
  * @returns The ranked slice, and the totals it was taken from.
@@ -265,7 +267,10 @@ const fetchContributedTo = async (
   const found = await fetchReposContributedTo(user.login, ranges, include_own_repos, config);
 
   const isExcluded = excludes([...exclude_repo, ...config.excludeRepositories]);
-  const kept = [...found].filter(([nameWithOwner]) => !isExcluded(nameWithOwner));
+  // a token that reads private repositories would have the card name them to anyone who asks
+  const kept = [...found].filter(
+    ([nameWithOwner, { isPrivate }]) => !isPrivate && !isExcluded(nameWithOwner),
+  );
 
   const ranked: Array<ContributedRepo> = kept
     .map(([nameWithOwner, { contributions, years: repoYears }]) => ({

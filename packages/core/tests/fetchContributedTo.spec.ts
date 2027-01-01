@@ -30,17 +30,29 @@ const repos: GraphQLBody<ReposContributedToQuery> = {
     user: {
       range_0: {
         commitContributionsByRepository: [
-          { repository: { nameWithOwner: 'org/repo1' }, contributions: { totalCount: 10 } },
+          {
+            repository: { nameWithOwner: 'org/repo1', isPrivate: false },
+            contributions: { totalCount: 10 },
+          },
         ],
         issueContributionsByRepository: [
-          { repository: { nameWithOwner: 'other/repo2' }, contributions: { totalCount: 40 } },
+          {
+            repository: { nameWithOwner: 'other/repo2', isPrivate: false },
+            contributions: { totalCount: 40 },
+          },
         ],
         pullRequestContributionsByRepository: [],
       },
       range_1: {
         commitContributionsByRepository: [
-          { repository: { nameWithOwner: 'org/repo1' }, contributions: { totalCount: 25 } },
-          { repository: { nameWithOwner: 'AnuragHazra/own' }, contributions: { totalCount: 99 } },
+          {
+            repository: { nameWithOwner: 'org/repo1', isPrivate: false },
+            contributions: { totalCount: 25 },
+          },
+          {
+            repository: { nameWithOwner: 'AnuragHazra/own', isPrivate: false },
+            contributions: { totalCount: 99 },
+          },
         ],
         issueContributionsByRepository: [],
         pullRequestContributionsByRepository: [],
@@ -89,7 +101,10 @@ const mockRangesAfter = (failures: Array<[number, GraphQLErrorBody?]>): (() => n
     for (let i = 0; i < (query.match(/range_\d+:/g) ?? []).length; i += 1) {
       ranges[`range_${i}`] = {
         commitContributionsByRepository: [
-          { repository: { nameWithOwner: 'org/repo1' }, contributions: { totalCount: 1 } },
+          {
+            repository: { nameWithOwner: 'org/repo1', isPrivate: false },
+            contributions: { totalCount: 1 },
+          },
         ],
         issueContributionsByRepository: [],
         pullRequestContributionsByRepository: [],
@@ -191,6 +206,44 @@ describe('test fetchContributedTo', () => {
     expect(data.totalRepos).toBe(0);
     // only the contribution years query was sent
     expect(mock.history.post).toHaveLength(1);
+  });
+
+  it('should never name a private repository the token can read, nor count it', async () => {
+    mock.reset();
+    mock.onPost(GRAPHQL).reply((request) => {
+      if (graphqlBody(request).query.includes('userContributionYears')) {
+        return [200, years];
+      }
+      const body: GraphQLBody<ReposContributedToQuery> = {
+        data: {
+          user: {
+            range_0: {
+              commitContributionsByRepository: [
+                {
+                  repository: { nameWithOwner: 'org/secret', isPrivate: true },
+                  contributions: { totalCount: 90 },
+                },
+                {
+                  repository: { nameWithOwner: 'org/repo1', isPrivate: false },
+                  contributions: { totalCount: 10 },
+                },
+              ],
+              issueContributionsByRepository: [],
+              pullRequestContributionsByRepository: [],
+            },
+          },
+        },
+      };
+      return [200, body];
+    });
+
+    const data = await fetchContributedTo(
+      { username: 'anuraghazra', to: new Date(Date.UTC(2022, 11, 31)) },
+      config,
+    );
+
+    expect(data.repos.map((repo) => repo.nameWithOwner)).toStrictEqual(['org/repo1']);
+    expect(data.totalRepos).toBe(1);
   });
 
   it('should exclude a repository named in full, and stop counting it in the total', async () => {

@@ -135,6 +135,9 @@ interface SearchVariables {
   scope: ReadonlyArray<string>;
 }
 
+/** Keeps a scope from answering about a private repository it names, which the token may read. */
+const PUBLIC_ONLY = 'is:public+';
+
 /**
  * Fetch total items count using the REST search API.
  *
@@ -147,7 +150,12 @@ const fetchTotalItems = async (
   token: string,
   context: FetcherContext,
 ): Promise<FetcherResponse<{ total_count?: number }>> =>
-  searchTotal(context, token, type, `${buildSearchFilter(scope).replaceAll(' ', '+')}${filter}`);
+  searchTotal(
+    context,
+    token,
+    type,
+    `${buildSearchFilter(scope).replaceAll(' ', '+')}${scope.length > 0 ? PUBLIC_ONLY : ''}${filter}`,
+  );
 
 /** What a 422 says when GitHub will not search the user; the commit search calls it a qualifiers-only query. */
 const USER_REFUSALS = ['cannot be searched', 'Search text is required'];

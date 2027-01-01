@@ -78,19 +78,19 @@ export type RangeContributionsFragment = {
 
 export type RangeContributionsByRepoFragment = {
   commitContributionsByRepository: Array<{
-    repository: { nameWithOwner: string };
+    repository: { nameWithOwner: string; isPrivate: boolean };
     contributions: { totalCount: number };
   }>;
   issueContributionsByRepository: Array<{
-    repository: { nameWithOwner: string };
+    repository: { nameWithOwner: string; isPrivate: boolean };
     contributions: { totalCount: number };
   }>;
   pullRequestContributionsByRepository: Array<{
-    repository: { nameWithOwner: string };
+    repository: { nameWithOwner: string; isPrivate: boolean };
     contributions: { totalCount: number };
   }>;
   repositoryContributions?: {
-    nodes: Array<{ repository: { nameWithOwner: string } } | null> | null;
+    nodes: Array<{ repository: { nameWithOwner: string; isPrivate: boolean } } | null> | null;
   };
 };
 

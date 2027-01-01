@@ -39,6 +39,7 @@ const buildReposContributedToDocument = (
     nodes {
       repository {
         nameWithOwner
+        isPrivate
       }
     }
   }`
@@ -55,6 +56,7 @@ fragment RangeContributionsByRepo on ContributionsCollection {
   commitContributionsByRepository(maxRepositories: $maxRepositories) {
     repository {
       nameWithOwner
+      isPrivate
     }
     contributions {
       totalCount
@@ -63,6 +65,7 @@ fragment RangeContributionsByRepo on ContributionsCollection {
   issueContributionsByRepository(maxRepositories: $maxRepositories) {
     repository {
       nameWithOwner
+      isPrivate
     }
     contributions {
       totalCount
@@ -71,6 +74,7 @@ fragment RangeContributionsByRepo on ContributionsCollection {
   pullRequestContributionsByRepository(maxRepositories: $maxRepositories) {
     repository {
       nameWithOwner
+      isPrivate
     }
     contributions {
       totalCount

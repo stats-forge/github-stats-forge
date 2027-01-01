@@ -163,29 +163,38 @@ const data_repos_contributed_to: GraphQLBody<ReposContributedToQuery> = {
     user: {
       range_0: {
         commitContributionsByRepository: [
-          { repository: { nameWithOwner: 'org/repo1' }, contributions: { totalCount: 12 } },
+          {
+            repository: { nameWithOwner: 'org/repo1', isPrivate: false },
+            contributions: { totalCount: 12 },
+          },
         ],
         issueContributionsByRepository: [
-          { repository: { nameWithOwner: 'org/repo2' }, contributions: { totalCount: 3 } },
+          {
+            repository: { nameWithOwner: 'org/repo2', isPrivate: false },
+            contributions: { totalCount: 3 },
+          },
         ],
         pullRequestContributionsByRepository: [],
         repositoryContributions: {
-          nodes: [{ repository: { nameWithOwner: 'anuraghazra/created-repo' } }],
+          nodes: [{ repository: { nameWithOwner: 'anuraghazra/created-repo', isPrivate: false } }],
         },
       },
       range_1: {
         commitContributionsByRepository: [
           {
-            repository: { nameWithOwner: 'anuraghazra/own-repo' },
+            repository: { nameWithOwner: 'anuraghazra/own-repo', isPrivate: false },
             contributions: { totalCount: 8 },
           },
         ],
         issueContributionsByRepository: [],
         pullRequestContributionsByRepository: [
-          { repository: { nameWithOwner: 'org/repo4' }, contributions: { totalCount: 5 } },
+          {
+            repository: { nameWithOwner: 'org/repo4', isPrivate: false },
+            contributions: { totalCount: 5 },
+          },
         ],
         repositoryContributions: {
-          nodes: [{ repository: { nameWithOwner: 'anuraghazra/created-repo' } }],
+          nodes: [{ repository: { nameWithOwner: 'anuraghazra/created-repo', isPrivate: false } }],
         },
       },
     },
@@ -431,6 +440,21 @@ describe('Test fetchStats', () => {
     expect(mock.history.post.map((request) => graphqlBody(request).query)).not.toContainEqual(
       expect.stringContaining('userContributions'),
     );
+  });
+
+  it('should search public repositories alone within a scope, which could name a private one', async () => {
+    mock.onGet(/^https:\/\/api\.github\.com\/search\//).reply(200, { total_count: 7 });
+
+    await fetchStatsWith({
+      include_all_commits: true,
+      searches: ['prs_opened'],
+      scope: ['org/secret'],
+    });
+
+    expect(mock.history.get.map(({ url }) => url)).toStrictEqual([
+      'https://api.github.com/search/commits?per_page=1&q=repo:org/secret+is:public+author:anuraghazra',
+      'https://api.github.com/search/issues?per_page=1&q=repo:org/secret+is:public+author:anuraghazra+type:pr',
+    ]);
   });
 
   it('should still throw on a validation failure that is not about the user', async () => {
@@ -752,7 +776,7 @@ describe('Test fetchStats', () => {
   it('should split saturated ranges until 1-day', async () => {
     const saturatedRange: RangeContributionsByRepoFragment = {
       commitContributionsByRepository: Array.from({ length: 100 }, (_, i) => ({
-        repository: { nameWithOwner: `org/repo${i}` },
+        repository: { nameWithOwner: `org/repo${i}`, isPrivate: false },
         contributions: { totalCount: 1 },
       })),
       issueContributionsByRepository: [],
