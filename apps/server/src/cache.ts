@@ -132,11 +132,14 @@ interface CacheHit {
  * on restart.
  */
 class CardCache {
-  readonly #entries = new Map<string, CacheEntry>();
+  readonly #cards = new Map<string, CacheEntry>();
+  /** Apart from the cards: anyone can ask for errors by the hundred, and they would push cards out. */
+  readonly #errors = new Map<string, CacheEntry>();
   readonly #maxEntries: number;
   readonly #staleMs: number;
 
   constructor(
+    /** How many cards are held, and how many errors beside them. */
     maxEntries: number,
     /** How long a success outlives its TTL, for a redraw that fails; `0` keeps none. */
     staleSeconds: number,
@@ -148,12 +151,12 @@ class CardCache {
 
   /** How many answers are held, stale ones and those past keeping included until the next sweep. */
   get size(): number {
-    return this.#entries.size;
+    return this.#cards.size + this.#errors.size;
   }
 
   /** @returns The stored answer, or `undefined` when there is none or it has expired. */
   get(key: string): CacheHit | undefined {
-    const entry = this.#kept(key);
+    const entry = CardCache.#kept(this.#cards, key) ?? CardCache.#kept(this.#errors, key);
     if (!entry || entry.expiresAt <= Date.now()) {
       return undefined;
     }
@@ -163,12 +166,8 @@ class CardCache {
 
   /** @returns A success that has expired but is still kept, for a redraw that just failed. */
   getStale(key: string): CacheHit | undefined {
-    const entry = this.#kept(key);
-    if (entry?.result.status !== 'success') {
-      return undefined;
-    }
-
-    return CardCache.#hit(entry);
+    const entry = CardCache.#kept(this.#cards, key);
+    return entry && CardCache.#hit(entry);
   }
 
   /** Stores the answer for `ttlSeconds`; a TTL of `0` stores nothing. */
@@ -177,22 +176,24 @@ class CardCache {
       return;
     }
 
-    this.#sweep();
     // re-inserting moves the key to the end, which keeps the eviction oldest-first
-    this.#entries.delete(key);
+    this.#cards.delete(key);
+    this.#errors.delete(key);
+    const entries = result.status === 'success' ? this.#cards : this.#errors;
+    this.#sweep(entries);
 
     const storedAt = Date.now();
     const expiresAt = storedAt + ttlSeconds * 1000;
     const staleUntil = result.status === 'success' ? expiresAt + this.#staleMs : expiresAt;
-    this.#entries.set(key, { result, storedAt, expiresAt, staleUntil });
+    entries.set(key, { result, storedAt, expiresAt, staleUntil });
   }
 
   /** @returns Every success still worth keeping, oldest first, for a file to outlive the process. */
   heldCards(): Array<HeldCard> {
     const now = Date.now();
     const held: Array<HeldCard> = [];
-    for (const [key, { result, storedAt, expiresAt, staleUntil }] of this.#entries) {
-      if (result.status === 'success' && staleUntil > now) {
+    for (const [key, { result, storedAt, expiresAt, staleUntil }] of this.#cards) {
+      if (staleUntil > now) {
         held.push({ key, content: result.content, storedAt, expiresAt });
       }
     }
@@ -214,9 +215,9 @@ class CardCache {
       if (staleUntil <= now) {
         continue;
       }
-      this.#sweep();
-      this.#entries.delete(key);
-      this.#entries.set(key, {
+      this.#cards.delete(key);
+      this.#sweep(this.#cards);
+      this.#cards.set(key, {
         result: { status: 'success', content },
         storedAt,
         expiresAt,
@@ -225,14 +226,14 @@ class CardCache {
       restored.add(key);
     }
     // the size may have evicted the oldest of them again
-    return [...restored].filter((key) => this.#entries.has(key)).length;
+    return [...restored].filter((key) => this.#cards.has(key)).length;
   }
 
   /** @returns The entry, unless it is past keeping, which it then forgets. */
-  #kept(key: string): CacheEntry | undefined {
-    const entry = this.#entries.get(key);
+  static #kept(entries: Map<string, CacheEntry>, key: string): CacheEntry | undefined {
+    const entry = entries.get(key);
     if (entry && entry.staleUntil <= Date.now()) {
-      this.#entries.delete(key);
+      entries.delete(key);
       return undefined;
     }
     return entry;
@@ -246,32 +247,32 @@ class CardCache {
    * Drops what is past keeping, then what has expired, then the oldest of what is left, until
    * there is room for one more: a stale card is the first thing worth giving up.
    */
-  #sweep(): void {
-    if (this.#entries.size < this.#maxEntries) {
+  #sweep(entries: Map<string, CacheEntry>): void {
+    if (entries.size < this.#maxEntries) {
       return;
     }
 
     const now = Date.now();
-    for (const [key, entry] of this.#entries) {
+    for (const [key, entry] of entries) {
       if (entry.staleUntil <= now) {
-        this.#entries.delete(key);
+        entries.delete(key);
       }
     }
 
-    for (const [key, entry] of this.#entries) {
-      if (this.#entries.size < this.#maxEntries) {
+    for (const [key, entry] of entries) {
+      if (entries.size < this.#maxEntries) {
         return;
       }
       if (entry.expiresAt <= now) {
-        this.#entries.delete(key);
+        entries.delete(key);
       }
     }
 
-    for (const key of this.#entries.keys()) {
-      if (this.#entries.size < this.#maxEntries) {
+    for (const key of entries.keys()) {
+      if (entries.size < this.#maxEntries) {
         break;
       }
-      this.#entries.delete(key);
+      entries.delete(key);
     }
   }
 }
