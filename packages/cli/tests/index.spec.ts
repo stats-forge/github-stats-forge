@@ -104,15 +104,21 @@ const setTTY = (isTTY: boolean): void => {
   Object.defineProperty(process.stdin, 'isTTY', { value: isTTY, configurable: true });
 };
 
+/** @returns The path of a card saved with `options`. */
+const saveCard = async (id: string, options: Record<string, string>): Promise<string> => {
+  const card = findCard(id);
+  if (!card) {
+    throw new Error(`the catalog has no ${id} card`);
+  }
+  const path = join(dir, `${id}.json`);
+  await writeSavedCard(path, card, options);
+  return path;
+};
+
 beforeEach(async () => {
   dir = await mkdtemp(join(tmpdir(), 'cli-entry-'));
   await writeFile(join(dir, 'empty.env'), '');
-  savedGist = join(dir, 'gist.json');
-  const gist = findCard('gist');
-  if (!gist) {
-    throw new Error('the catalog has a gist card');
-  }
-  await writeSavedCard(savedGist, gist, { id: 'abc', theme: 'ember_dark' });
+  savedGist = await saveCard('gist', { id: 'abc', theme: 'ember_dark' });
 
   ({ argv } = process);
   // a token or API in the shell running the suite must not reach a test that expects none
@@ -253,14 +259,40 @@ describe('the command line', () => {
   it.each([
     [[], false],
     [['--include-private'], true],
-  ])('leaves private repositories out unless asked: %j', async (flags, included) => {
-    render.mockResolvedValue(DRAWN);
-    const out = join(dir, 'a.svg');
+  ])(
+    'leaves private repositories out of a stats card unless asked: %j',
+    async (flags, included) => {
+      render.mockResolvedValue(DRAWN);
+      const config = await saveCard('stats', { username: 'octocat' });
+      const out = join(dir, 'a.svg');
 
-    await run('--config', savedGist, '--generate', '--pat', 'ghp_x', '--out', out, ...flags);
+      await run('--config', config, '--generate', '--pat', 'ghp_x', '--out', out, ...flags);
 
-    expect(render.mock.calls[0]?.[1].includePrivateRepositories).toBe(included);
-  });
+      expect(render.mock.calls[0]?.[1].includePrivateRepositories).toBe(included);
+    },
+  );
+
+  it.each(cards.map(({ id }) => id).filter((id) => id !== 'stats'))(
+    'refuses --include-private on a %s card',
+    async (id) => {
+      const config = await saveCard(id, {});
+
+      const result = await run(
+        '--config',
+        config,
+        '--generate',
+        '--pat',
+        'ghp_x',
+        '--include-private',
+      );
+
+      expect(result.err).toBe(
+        `--include-private is for the stats card alone, and this is a ${id} card.\n`,
+      );
+      expect(result.code).toBe(1);
+      expect(render).not.toHaveBeenCalled();
+    },
+  );
 
   it("creates --out's folders when they are not there yet", async () => {
     render.mockResolvedValue(DRAWN);

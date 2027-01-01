@@ -4,4 +4,4 @@
 
 fix!: never list a private repository on the contributed-to card, nor count one in a stats `scope`
 
-Set `includePrivateRepositories` on `CardConfig` to include them where you choose who sees the card.
+Set `includePrivateRepositories` on `CardConfig` to let a `scope` count them where you choose who sees the card.

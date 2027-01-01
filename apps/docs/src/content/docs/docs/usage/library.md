@@ -99,16 +99,16 @@ const config = new CardConfig({
 | `logger`                     | Where diagnostics go, such as a token hitting its rate limit; `console` by default |
 | `githubApiUrl`               | A GitHub Enterprise Server's REST API; its GraphQL API is found beside it          |
 | `wakatimeHosts`              | The WakaTime hosts `wakatime_host` may name; `wakatime.com` alone unless set       |
-| `includePrivateRepositories` | `true` lists and counts the private repositories the tokens read; off unless set   |
+| `includePrivateRepositories` | `true` lets a `stats` `scope` count inside private repositories; off unless set    |
 
 `CardConfig.fromEnv(process.env)` builds the same thing from `PAT_1`…, `ALLOWLIST`,
 `GIST_ALLOWLIST`, `EXCLUDE_REPO`, `FETCH_MULTI_PAGE_STARS`, `GITHUB_API_URL` and `WAKATIME_HOSTS`, for a host that would rather
 configure through the environment. A `PAT_` variable set to nothing is skipped.
 
-`includePrivateRepositories` has no variable, so nothing in the environment turns it on. It lets the
-`contributed-to` card list private repositories and a `stats` `scope` count inside them: set it only
-where you choose who sees the result, never on a host that draws for anyone who asks. The `pin` card
-refuses a private repository either way.
+`includePrivateRepositories` has no variable, so nothing in the environment turns it on. It lets a
+`stats` card's `scope` count inside private repositories: set it only where you choose who sees the
+result, never on a host that draws for anyone who asks. The `contributed-to` and `pin` cards never
+show a private repository either way.
 
 The library's own advice assumes nothing about where a token comes from. A host that knows, such
 as the server with its `PAT_` variables, says so through `hints`: `tokens_missing`,

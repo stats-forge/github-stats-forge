@@ -51,7 +51,7 @@ Options
   -g, --generate        Render what --config holds and exit, without the menu
       --check           As --generate, but fail when --out differs instead of writing it
       --print-query     Print the options as a query string and exit, without rendering
-      --include-private Count and list the private repositories the token can read
+      --include-private Let a stats card's scope count inside private repositories
       --pat <token>     GitHub token; repeat for several
       --env-file <file> Env file to read PAT_1, PAT_2, … and WAKATIME_HOSTS from (default: ${DEFAULT_ENV_FILE})
   -h, --help            Show this
@@ -259,6 +259,12 @@ const main = async (): Promise<void> => {
       `No card called "${flags.card ?? ''}". Try one of: ${cards
         .map((known) => known.id)
         .join(', ')}`,
+    );
+  }
+
+  if (flags['include-private'] && card.id !== 'stats') {
+    throw new Error(
+      `--include-private is for the stats card alone, and this is a ${card.id} card.`,
     );
   }
 

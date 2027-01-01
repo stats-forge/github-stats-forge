@@ -208,46 +208,46 @@ describe('test fetchContributedTo', () => {
     expect(mock.history.post).toHaveLength(1);
   });
 
-  it.each([
-    ['leave out a private repository the token can read', false, ['org/repo1']],
-    ['list a private repository when the host includes them', true, ['org/secret', 'org/repo1']],
-  ])('should %s', async (_case, includePrivateRepositories, names) => {
-    mock.reset();
-    mock.onPost(GRAPHQL).reply((request) => {
-      if (graphqlBody(request).query.includes('userContributionYears')) {
-        return [200, years];
-      }
-      const body: GraphQLBody<ReposContributedToQuery> = {
-        data: {
-          user: {
-            range_0: {
-              commitContributionsByRepository: [
-                {
-                  repository: { nameWithOwner: 'org/secret', isPrivate: true },
-                  contributions: { totalCount: 90 },
-                },
-                {
-                  repository: { nameWithOwner: 'org/repo1', isPrivate: false },
-                  contributions: { totalCount: 10 },
-                },
-              ],
-              issueContributionsByRepository: [],
-              pullRequestContributionsByRepository: [],
+  it.each([false, true])(
+    'should never name a private repository, nor count it, with includePrivateRepositories: %s',
+    async (includePrivateRepositories) => {
+      mock.reset();
+      mock.onPost(GRAPHQL).reply((request) => {
+        if (graphqlBody(request).query.includes('userContributionYears')) {
+          return [200, years];
+        }
+        const body: GraphQLBody<ReposContributedToQuery> = {
+          data: {
+            user: {
+              range_0: {
+                commitContributionsByRepository: [
+                  {
+                    repository: { nameWithOwner: 'org/secret', isPrivate: true },
+                    contributions: { totalCount: 90 },
+                  },
+                  {
+                    repository: { nameWithOwner: 'org/repo1', isPrivate: false },
+                    contributions: { totalCount: 10 },
+                  },
+                ],
+                issueContributionsByRepository: [],
+                pullRequestContributionsByRepository: [],
+              },
             },
           },
-        },
-      };
-      return [200, body];
-    });
+        };
+        return [200, body];
+      });
 
-    const data = await fetchContributedTo(
-      { username: 'anuraghazra', to: new Date(Date.UTC(2022, 11, 31)) },
-      config.with({ includePrivateRepositories }),
-    );
+      const data = await fetchContributedTo(
+        { username: 'anuraghazra', to: new Date(Date.UTC(2022, 11, 31)) },
+        config.with({ includePrivateRepositories }),
+      );
 
-    expect(data.repos.map((repo) => repo.nameWithOwner)).toStrictEqual(names);
-    expect(data.totalRepos).toBe(names.length);
-  });
+      expect(data.repos.map((repo) => repo.nameWithOwner)).toStrictEqual(['org/repo1']);
+      expect(data.totalRepos).toBe(1);
+    },
+  );
 
   it('should exclude a repository named in full, and stop counting it in the total', async () => {
     const data = await fetchContributedTo(
