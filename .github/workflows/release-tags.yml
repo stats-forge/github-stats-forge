@@ -1,0 +1,200 @@
+name: Release Tags
+
+# Run by hand after you approve the staged versions on npm, or after a release of the server alone.
+on:
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: List what would be tagged, and create nothing
+        type: boolean
+        default: false
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: false
+
+permissions: {}
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  tag:
+    name: Tag
+
+    environment:
+      name: release-npm # where the release helper's credentials live
+      deployment: false
+
+    runs-on: ubuntu-26.04
+    timeout-minutes: 10
+
+    permissions:
+      contents: read # the app token, not GITHUB_TOKEN, pushes the tags and releases
+
+    outputs:
+      published: ${{ steps.released.outputs.published }}
+      publishedPackages: ${{ steps.released.outputs.packages }}
+      docsRef: ${{ steps.released.outputs.docs-ref }}
+      serverVersion: ${{ steps.server.outputs.version }}
+      serverRef: ${{ steps.server.outputs.ref }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0 # needs the tags and the full history
+
+      - name: Create release helper token
+        id: release-helper
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ vars.RELEASE_HELPER_APP_ID }}
+          private-key: ${{ secrets.RELEASE_HELPER_PRIVATE_KEY }}
+          permission-contents: write # pushes the tags and releases
+
+      # Tags the commit each package was built from, not HEAD.
+      - name: Tag the approved versions
+        id: tag
+        uses: marcalexiei/github-actions/changeset-tag-approved-releases@2da50632093fbf456315687e846b3525fd7c355e # v5.3.0
+        with:
+          token: ${{ steps.release-helper.outputs.token }}
+          dry-run: ${{ inputs.dry-run }}
+
+      - name: Tag the server
+        id: server
+        run: .github/scripts/tag-server.sh
+        env:
+          GH_TOKEN: ${{ steps.release-helper.outputs.token }}
+          GH_REPO: ${{ github.repository }}
+          DRY_RUN: ${{ inputs.dry-run }}
+
+      # Even after a failure above: what was released still gets its comments and its site.
+      - name: List what was released
+        id: released
+        if: ${{ !cancelled() }}
+        env:
+          NPM: ${{ steps.tag.outputs.published-packages || '[]' }}
+          SERVER: ${{ steps.server.outputs.packages || '[]' }}
+        run: |
+          packages=$(jq -cn --argjson npm "$NPM" --argjson server "$SERVER" '$npm + $server')
+          {
+            echo "packages=$packages"
+            echo "published=$(jq 'length > 0' <<< "$packages")"
+            # only a release writes a changelog, and the site must not document what came after it
+            echo "docs-ref=$(git log -1 --format=%H -- '*CHANGELOG.md')"
+          } >> "$GITHUB_OUTPUT"
+
+  # One release, three channels: npm before this workflow, the image here, the site below.
+  image:
+    name: Image
+    needs: tag
+    if: ${{ !cancelled() && needs.tag.outputs.serverRef != '' }}
+    uses: $/.github/workflows/publish-image.yml
+    permissions:
+      contents: read # to check out the repository
+      packages: write # to push the image to GHCR
+    with:
+      ref: ${{ needs.tag.outputs.serverRef }}
+
+  # Changesets writes the changelog and nothing else, so nothing on the release says which image
+  # it is. Runs after the push, so the reference it adds is one that already resolves.
+  annotate:
+    name: Annotate
+    needs: [tag, image]
+    if: ${{ !cancelled() && needs.image.result == 'success' }}
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+
+    permissions:
+      contents: write # required to edit the release body
+
+    steps:
+      - name: Name the image on the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          IMAGE: ghcr.io/${{ github.repository }}-server
+          PACKAGE: '@stats-forge/github-stats-server'
+          VERSION: ${{ needs.tag.outputs.serverVersion }}
+        run: |
+          tag="$PACKAGE@$VERSION"
+          reference="$IMAGE:$VERSION"
+          body=$(gh release view "$tag" --json body --jq '.body')
+
+          # Re-running the release must not append it twice.
+          if [ "${body#*"$reference"}" != "$body" ]; then
+            echo "$tag already names $reference."
+            exit 0
+          fi
+
+          # The bare reference in a fenced block: it pastes into a compose `image:` as readily as
+          # into a `docker run`, and GitHub puts a copy button on a block but not on inline code.
+          cat > notes.md <<EOF
+          $body
+
+          ---
+
+          This release ships as a container image:
+
+          \`\`\`
+          $reference
+          \`\`\`
+          EOF
+          gh release edit "$tag" --notes-file notes.md
+
+  # The site documents every released package, the server included, so it goes out with a release.
+  docs:
+    name: Docs
+    needs: tag
+    if: ${{ !cancelled() && needs.tag.outputs.published == 'true' }}
+    uses: $/.github/workflows/deploy-docs.yml
+    permissions:
+      contents: read # to check out repo (actions/checkout)
+      pages: write # to publish to GitHub Pages (actions/deploy-pages)
+      id-token: write # to verify the deployment originates from this workflow
+    with:
+      ref: ${{ needs.tag.outputs.docsRef }}
+
+  # Its own job, so a comment that fails is a red job to re-run rather than an error swallowed
+  # inside a green release: the packages are already on npm by the time it runs.
+  comment:
+    name: Comment
+    needs: tag
+    if: ${{ !cancelled() && needs.tag.outputs.published == 'true' }}
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+
+    environment:
+      name: release-npm # where the release helper's credentials live
+      deployment: false
+
+    permissions:
+      contents: read # required to check out the repository
+
+    steps:
+      # The app's token, not the default one: it carries issues:write, and the comments
+      # then come from the same bot that opened the release PR.
+      - name: Create release helper token
+        id: release-helper
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ vars.RELEASE_HELPER_APP_ID }}
+          private-key: ${{ secrets.RELEASE_HELPER_PRIVATE_KEY }}
+          permission-contents: read # finds the PRs a commit shipped in
+          permission-pull-requests: write # comments on shipped PRs
+          permission-issues: write # comments on the issues those PRs close
+
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0 # the commenter reads the history before the release commit
+
+      - name: Comment on shipped PRs and issues
+        uses: marcalexiei/changesets-release-commenter@05af9622283286a660465ac50f552b7f4151377e # v0.4.0
+        with:
+          github-token: ${{ steps.release-helper.outputs.token }}
+          published-packages: ${{ needs.tag.outputs.publishedPackages }}

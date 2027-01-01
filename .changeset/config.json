@@ -9,6 +9,7 @@
   "linked": [],
   "access": "public",
   "baseBranch": "main",
+  "stagedPublishing": true,
   "privatePackages": { "version": true, "tag": true },
   "updateInternalDependencies": "patch",
   "ignore": []
