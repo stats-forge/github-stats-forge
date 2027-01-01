@@ -66,7 +66,7 @@ jobs:
           private-key: ${{ secrets.HELPER_PRIVATE_KEY }}
           permission-contents: write # pushes update branches and merges automerged PRs
           permission-pull-requests: write # opens and updates the PRs
-          permission-issues: write # keeps the Dependency Dashboard issue
+          permission-issues: write # reports a broken configuration as an issue
           permission-statuses: write # sets the minimumReleaseAge status
           permission-workflows: write # updates action pins in workflow files
           permission-vulnerability-alerts: read # turns Dependabot alerts into security PRs
