@@ -177,6 +177,13 @@
       datasourceTemplate: 'github-tags',
       versioningTemplate: 'github-actions',
     },
+    // The `dockerfile` manager reads `FROM`, never what a `RUN` installs.
+    {
+      customType: 'regex',
+      managerFilePatterns: ['/^apps/server/Dockerfile$/'],
+      matchStrings: ['npm install -g (?<depName>[\\w.-]+)@(?<currentValue>[\\d.]+)'],
+      datasourceTemplate: 'npm',
+    },
     // The `github-actions` manager reads a literal `runs-on`, never a `matrix.os` list.
     {
       customType: 'regex',
