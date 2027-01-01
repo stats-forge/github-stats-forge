@@ -1,5 +1,15 @@
 # @stats-forge/github-stats-forge-catalog
 
+## 0.8.2
+
+### 👷 CI
+
+- Release through npm staged publishing ([#667](https://github.com/stats-forge/github-stats-forge/pull/667) by [@marcalexiei](https://github.com/marcalexiei))
+
+### 📦 Dependencies
+
+- [`@stats-forge/github-stats-forge-core@0.22.0`](https://github.com/stats-forge/github-stats-forge/releases/tag/%40stats-forge%2Fgithub-stats-forge-core%400.22.0)
+
 ## 0.8.1
 
 ### 📦 Dependencies

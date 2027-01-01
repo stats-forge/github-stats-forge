@@ -1,5 +1,21 @@
 # @stats-forge/github-stats-server
 
+## 0.12.3
+
+### 🐛 Fixes
+
+- Keep error cards from pushing good cards out of the cache ([#661](https://github.com/stats-forge/github-stats-forge/pull/661) by [@marcalexiei](https://github.com/marcalexiei))
+
+- Redraw the cards an earlier version left in `CACHE_DIR` ([#664](https://github.com/stats-forge/github-stats-forge/pull/664) by [@marcalexiei](https://github.com/marcalexiei))
+
+### 👷 CI
+
+- Release through npm staged publishing ([#667](https://github.com/stats-forge/github-stats-forge/pull/667) by [@marcalexiei](https://github.com/marcalexiei))
+
+### 📦 Dependencies
+
+- [`@stats-forge/github-stats-forge-core@0.22.0`](https://github.com/stats-forge/github-stats-forge/releases/tag/%40stats-forge%2Fgithub-stats-forge-core%400.22.0)
+
 ## 0.12.2
 
 ### 📝 Docs

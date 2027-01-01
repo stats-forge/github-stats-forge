@@ -1,5 +1,25 @@
 # @stats-forge/github-stats-forge-core
 
+## 0.22.0
+
+### 💥 Breaking changes
+
+- Count only public repositories on the org-activity and org-calendar cards ([#664](https://github.com/stats-forge/github-stats-forge/pull/664) by [@marcalexiei](https://github.com/marcalexiei))
+
+  Set `includePrivateRepositories` on `CardConfig` to count private ones.
+
+- Count only public members on the organization card, whatever the token can see ([#665](https://github.com/stats-forge/github-stats-forge/pull/665) by [@marcalexiei](https://github.com/marcalexiei))
+
+  `fetchOrganization` takes `include_members` in place of `require_members`, and no token needs the organization's Members permission.
+
+### 🐛 Fixes
+
+- Name the wrong `show` value on a stats card that also sets `scope` ([#663](https://github.com/stats-forge/github-stats-forge/pull/663) by [@marcalexiei](https://github.com/marcalexiei))
+
+### 👷 CI
+
+- Release through npm staged publishing ([#667](https://github.com/stats-forge/github-stats-forge/pull/667) by [@marcalexiei](https://github.com/marcalexiei))
+
 ## 0.21.0
 
 ### 💥 Breaking changes

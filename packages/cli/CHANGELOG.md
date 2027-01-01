@@ -1,5 +1,26 @@
 # @stats-forge/github-stats-forge-cli
 
+## 0.12.0
+
+### 💥 Breaking changes
+
+- Refuse a `GITHUB_API_URL` set by the `.env` in the current folder ([#660](https://github.com/stats-forge/github-stats-forge/pull/660) by [@marcalexiei](https://github.com/marcalexiei))
+
+  Pass `--env-file .env` to keep using one you trust. Without it, only tokens and `WAKATIME_HOSTS` are read from that file.
+
+### ✨ Features
+
+- Take `--include-private` on the org-activity and org-calendar cards ([#664](https://github.com/stats-forge/github-stats-forge/pull/664) by [@marcalexiei](https://github.com/marcalexiei))
+
+### 👷 CI
+
+- Release through npm staged publishing ([#667](https://github.com/stats-forge/github-stats-forge/pull/667) by [@marcalexiei](https://github.com/marcalexiei))
+
+### 📦 Dependencies
+
+- [`@stats-forge/github-stats-forge-core@0.22.0`](https://github.com/stats-forge/github-stats-forge/releases/tag/%40stats-forge%2Fgithub-stats-forge-core%400.22.0)
+- [`@stats-forge/github-stats-forge-catalog@0.8.2`](https://github.com/stats-forge/github-stats-forge/releases/tag/%40stats-forge%2Fgithub-stats-forge-catalog%400.8.2)
+
 ## 0.11.0
 
 ### ✨ Features
