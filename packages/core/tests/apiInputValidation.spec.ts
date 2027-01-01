@@ -196,6 +196,15 @@ describe('API input validation', () => {
     expect(result).toMatchObject({ error: { code: 'invalid_param', param: 'scope' } });
   });
 
+  it.each(['show', 'hide'])('stats: names a bad %s sent beside a scope', async (param) => {
+    const result = await stats(
+      { username: 'user', scope: 'vitest-dev/*', show: 'prs_opened', [param]: 'nope' },
+      config,
+    );
+
+    expect(result).toMatchObject({ retryable: false, error: { code: 'invalid_param', param } });
+  });
+
   it('stats: rejects a scope when no search stat is drawn', async () => {
     const result = await stats({ username: 'user', scope: 'vitest-dev/*' }, config);
 
