@@ -2,4 +2,4 @@
 '@stats-forge/github-stats-forge-core': patch
 ---
 
-build: update @stats-forge/card-kit to ^0.3.0
+build: update @stats-forge/card-kit to ^0.4.0
