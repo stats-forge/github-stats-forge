@@ -50,6 +50,11 @@ pnpm run docs     # the site's dev server — the `run` is required, `pnpm docs`
 pnpm docs:cards   # redraw the card previews the pages show
 ```
 
+A `<!-- generated options: stats -->` comment in a page is replaced when the site is built:
+a card's option tables come from `packages/catalog/src/index.ts`, a fetcher's reference from its doc comment in `packages/core/src/fetchers`.
+Edit the source, not the page: the dev server shows the change as you save.
+An edit to the plugins that write them, in `apps/docs/src/plugins`, needs a restart, never `--force`.
+
 The previews are committed, so redraw them when a card's output changes.
 They are drawn from a made-up account in `apps/docs/src/anvil/fixtures.ts`, so no token is needed,
 and CI fails when one is out of date (`pnpm docs:cards:check`).

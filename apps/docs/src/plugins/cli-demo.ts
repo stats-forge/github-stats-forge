@@ -1,7 +1,7 @@
 /**
- * @file `<!-- demo: cli -->` becomes the recording of a CLI session.
+ * @file The recording of a CLI session.
  *
- * A plugin rather than raw HTML in the page, because the src has to carry `BASE` and a
+ * Generated rather than raw HTML in the page, because the src has to carry `BASE` and a
  * deployment detail stays out of the prose — the same reason `remark-resolve-links` exists.
  *
  * **`.mp4` has to be in both static tables**, `apps/server/src/static.ts` and `e2e/serve.ts`:
@@ -9,12 +9,7 @@
  * nosniff` then makes the browser refuse the file rather than merely mislabel it.
  */
 
-import type { RemarkPlugin } from '@astrojs/markdown-remark';
-
 import { BASE } from '../constants.ts';
-
-/** The marker a page leaves where the recording goes. */
-const MARKER = /^<!--\s*demo:\s*cli\s*-->$/;
 
 /** Written down because the file is opaque here; keeps the box from resizing as it loads. */
 const WIDTH = 2692;
@@ -33,7 +28,7 @@ const LABEL =
  *
  * @returns The recording, as one block of HTML.
  */
-const render = (): string =>
+export const cliDemo = (): string =>
   [
     '<figure class="cli-demo">',
     `<video class="cli-demo__video" controls playsinline preload="metadata"`,
@@ -44,11 +39,3 @@ const render = (): string =>
     '<figcaption class="cli-demo__caption">Picking the stats card, setting its theme, and generating it — the card above the terminal is redrawn from the file the CLI writes.</figcaption>',
     '</figure>',
   ].join('');
-
-export const remarkCliDemo: RemarkPlugin = () => (tree) => {
-  for (const child of tree.children) {
-    if (child.type === 'html' && MARKER.test(child.value.trim())) {
-      child.value = render();
-    }
-  }
-};

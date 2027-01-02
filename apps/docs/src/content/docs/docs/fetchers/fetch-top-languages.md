@@ -5,7 +5,7 @@ description: The languages of the repositories a user owns or contributes to, ra
 
 The fetcher behind the [top languages card](../../cards/top-languages/).
 
-<!-- api: fetchTopLanguages -->
+<!-- generated api: fetchTopLanguages -->
 
 ## Weighting
 

@@ -6,7 +6,7 @@ description: One user's pull requests and issues within a set of repositories, c
 The counts the [stats](../../cards/stats/) and [repository pin](../../cards/repo-pin/) cards add
 when asked for them. It is exported on its own because the numbers are useful without either card.
 
-<!-- api: fetchRepoUserStats -->
+<!-- generated api: fetchRepoUserStats -->
 
 ## Why it is separate
 

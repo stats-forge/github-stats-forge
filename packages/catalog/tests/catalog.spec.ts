@@ -98,6 +98,34 @@ describe('the catalog', () => {
     expect(empty).toStrictEqual([]);
   });
 
+  it('says what each option accepts, in its own words or from its choices', () => {
+    const { options } = cardById('stats');
+    const accepts = (name: string): string | undefined =>
+      options.find((option) => option.name === name)?.accepts;
+
+    expect(accepts('scope')).toBe('`owner/name` `owner/*`');
+    expect(accepts('layout')).toBe('`normal` `columns`');
+    expect(accepts('hide_rank')).toBe('`true` `false`');
+    expect(accepts('affiliation')).toBe('any of `OWNER` `COLLABORATOR` `ORGANIZATION_MEMBER`');
+    expect(accepts('card_width')).toBe('a whole number');
+    expect(accepts('border_radius')).toBe('a number');
+  });
+
+  it('words a common option the same on every card, since the site prints it once', () => {
+    const options = cards.flatMap((card) => card.options);
+    const common = new Set(options.filter((option) => option.common).map(({ name }) => name));
+    const wordings = new Set(
+      options
+        .filter(({ name }) => common.has(name))
+        .map((option) =>
+          [option.name, option.accepts, option.description, option.common].join('\n'),
+        ),
+    );
+
+    expect(common.size).toBeGreaterThan(0);
+    expect(wordings.size).toBe(common.size);
+  });
+
   it('offers the locales as a list, since a code is hard to guess', () => {
     const locale = cardById('stats').options.find((option) => option.name === 'locale');
 

@@ -19,19 +19,13 @@ them. See [Token security](#token-security).
 
 ## Required
 
-| Option | What it is                                                |
-| ------ | --------------------------------------------------------- |
-| `org`  | The organization's login — the name in `github.com/<org>` |
+<!-- generated required: org-calendar -->
 
 ## Options
 
-| Option  | Values                                                    | What it does                        |
-| ------- | --------------------------------------------------------- | ----------------------------------- |
-| `count` | `prs_merged` `prs_opened` `issues_opened` `issues_closed` | What each week counts               |
-| `weeks` | `1` to `9`                                                | Weeks the row covers (9 by default) |
+<!-- generated options: org-calendar -->
 
-Plus the [common options](../../customization/common-options/), `number_format` and
-`number_precision`.
+Plus the [common options](../../customization/common-options/).
 
 ## The weeks
 

@@ -71,8 +71,9 @@ each belong, and the cards have their own about branding and translated text.
 Each of these is a separate file holding its own copy of "every card there is".
 
 10. `packages/catalog/src/index.ts` — the catalog entry: each option's `name`, `label`, `group` and
-    any `hint`. Its `kind` and `choices` are read off the handler's `PARAMS`, and naming a param
-    the handler never reads throws at import.
+    any `hint`, plus the `description` and `accepts` its page's tables are generated from. Its
+    `kind` and `choices` are read off the handler's `PARAMS`, and naming a param the handler never
+    reads throws at import.
 11. `apps/server/src/routes.ts` — the path, and the count in its `@file` block.
 12. `apps/docs/src/anvil/cards.ts` — the `EXTRAS` entry: `docs` slug, `category`, `identity`
     seeds and `maximal`, the params that turn on every request the card can make.
@@ -82,11 +83,11 @@ Each of these is a separate file holding its own copy of "every card there is".
 ## 5. The documentation
 
 15. `apps/docs/src/content/docs/docs/cards/<slug>.md` — the slug is reader-facing and differs
-    from the card id (`pin` is `repo-pin`). Required params, an options table, a section
-    per thing the card is easy to misread about, and `## Token security` last, with its row in
-    `usage/tokens.md`.
+    from the card id (`pin` is `repo-pin`). `<!-- generated required: <id> -->` and
+    `<!-- generated options: <id> -->` for the tables, a section per thing the card is easy to
+    misread about, and `## Token security` last, with its row in `usage/tokens.md`.
 16. `apps/docs/src/content/docs/docs/fetchers/fetch-<name>.md` — **the docs build fails
-    without this**, naming the file to write. It carries `<!-- api: fetchName -->`, which is
+    without this**, naming the file to write. It carries `<!-- generated api: fetchName -->`, which is
     expanded at build time; the prose around it is hand-written.
 17. A fixture for each new request in `apps/docs/src/anvil/fixtures.ts`, answering for the
     fictional account and picked so the card's options have something to show. Type its return
@@ -127,14 +128,13 @@ preview you did not touch is a finding, not noise.
 
 ## Adding an option to an existing card instead
 
-Five places, and the anvil is free:
+Four places; the anvil and the card page's table are free:
 
 - the renderer's `OPTIONS`, if the option names a closed set of values
 - the card's own options interface and its destructuring, where the **default** lives
 - the api schema in `packages/core/src/api/<card>.ts` — parse, never default
-- `packages/catalog/src/index.ts`, with a `label` and a `group`
-- the options table on the card's documentation page
+- `packages/catalog/src/index.ts`, with a `label`, a `group` and a `description`, and `accepts` for a
+  format core's shape leaves open, and `common: true` when the cards share it
 
-The anvil builds its control from the card catalog, so it needs nothing. If the option changes
-_what is fetched_ rather than what is drawn, add it to that card's `maximal` in
-`apps/docs/src/anvil/cards.ts`, and answer any request it adds in `apps/docs/src/anvil/fixtures.ts`.
+If the option changes _what is fetched_ rather than what is drawn, add it to that card's `maximal`
+in `apps/docs/src/anvil/cards.ts`, and answer any request it adds in `apps/docs/src/anvil/fixtures.ts`.

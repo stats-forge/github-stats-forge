@@ -5,7 +5,7 @@ description: 'One repository: its description, stars, forks, language, topics an
 
 The fetcher behind the [repository pin card](../../cards/repo-pin/).
 
-<!-- api: fetchRepo -->
+<!-- generated api: fetchRepo -->
 
 ## Naming the repository
 

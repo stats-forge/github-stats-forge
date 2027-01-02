@@ -18,6 +18,7 @@ import { themes } from '@stats-forge/github-stats-forge-core/themes';
 import { format } from 'oxfmt';
 
 import { SAMPLE_THEMES, THEMES_DIR } from '../src/constants.ts';
+import { markdownTable } from '../src/plugins/markdown-table.ts';
 
 const PAGE = fileURLToPath(
   new URL('../src/content/docs/docs/customization/themes.md', import.meta.url),
@@ -42,10 +43,12 @@ const heatSwatch = (heat: ReadonlyArray<string>): string => {
  * @returns The whole page.
  */
 const render = (): string => {
-  const rows = Object.entries(themes).map(
-    ([name, theme]) =>
-      `| \`${name}\` | ${heatSwatch(theme.heat)} | ${swatch(theme.text_color)} | ${swatch(theme.bg_color)} |`,
-  );
+  const rows = Object.entries(themes).map(([name, theme]) => [
+    `\`${name}\``,
+    heatSwatch(theme.heat),
+    swatch(theme.text_color),
+    swatch(theme.bg_color),
+  ]);
 
   return [
     '---',
@@ -85,9 +88,7 @@ const render = (): string => {
     ]),
     `## The ${String(rows.length)} built-in themes`,
     '',
-    '| Theme | Heat | Text | Background |',
-    '| ----- | ---- | ---- | ---------- |',
-    ...rows,
+    markdownTable(['Theme', 'Heat', 'Text', 'Background'], rows),
     '',
   ].join('\n');
 };

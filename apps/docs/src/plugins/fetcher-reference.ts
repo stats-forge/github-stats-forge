@@ -1,22 +1,24 @@
 /**
- * @file What each fetcher's page says about it, read from the fetcher's own doc comment.
+ * @file What each fetcher's page says about it, read from the fetcher's own doc comment: its
+ * signature, every option and what comes back, so a page cannot describe one core no longer has.
  *
  * Nothing is written to disk, so it cannot be stale. Opening core's project costs ~110ms and each
- * fetcher then reads in single-digit ms, so it happens once per build behind the cache below.
+ * fetcher then reads in single-digit ms, so it is cached until a source changes.
  */
 
-import { readdirSync, statSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { readdirSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { API, SignatureKind, SymbolFlags } from 'typescript/sync';
 import type { Checker, Symbol as TsSymbol } from 'typescript/sync';
 
+import { markdownTable } from './markdown-table.ts';
+import { cachedBySources } from './sources.ts';
+
 const REPO_ROOT = fileURLToPath(new URL('../../../../', import.meta.url));
 const CORE_CONFIG = resolve(REPO_ROOT, 'packages/core/tsconfig.json');
-/** The sources every reference is read from. */
-const FETCHERS_DIR = resolve(REPO_ROOT, 'packages/core/src/fetchers');
-const ENTRY = join(FETCHERS_DIR, 'index.ts');
+const ENTRY = resolve(REPO_ROOT, 'packages/core/src/fetchers/index.ts');
 const PAGES_DIR = fileURLToPath(new URL('../content/docs/docs/fetchers/', import.meta.url));
 
 /** One option a fetcher takes. */
@@ -28,7 +30,7 @@ interface Option {
 }
 
 /** A fetcher, as its page describes it. */
-export interface Fetcher {
+interface Fetcher {
   name: string;
   summary: string;
   options: Array<Option>;
@@ -80,13 +82,7 @@ const read = (checker: Checker, exported: TsSymbol): Fetcher => {
   };
 };
 
-/**
- * Every fetcher core exports, read in one pass.
- *
- * @throws {Error} When a fetcher has no page, so a new one is documented rather than dropped.
- *
- * @returns Each fetcher, keyed by name.
- */
+/** @returns Every fetcher core exports, read in one pass and keyed by name. */
 const readAll = (): Map<string, Fetcher> => {
   const api = new API({ cwd: REPO_ROOT });
   try {
@@ -111,46 +107,67 @@ const readAll = (): Map<string, Fetcher> => {
       .filter((exported) => exported.name.startsWith('fetch'))
       .map((exported) => read(checker, exported));
 
-    const pages = new Set(readdirSync(PAGES_DIR));
-    const undocumented = fetchers.filter((fetcher) => !pages.has(pageFor(fetcher.name)));
-    if (undocumented.length > 0) {
-      throw new Error(
-        `Exported from core with no page: ${undocumented.map((fetcher) => fetcher.name).join(', ')}. ` +
-          `Write ${undocumented.map((fetcher) => `src/content/docs/docs/fetchers/${pageFor(fetcher.name)}`).join(', ')}, ` +
-          'with `<!-- api: <fetcher> -->` where the reference goes.',
-      );
-    }
-
     return new Map(fetchers.map((fetcher) => [fetcher.name, fetcher]));
   } finally {
     api.close();
   }
 };
 
-/**
- * Keying the cache on this opens core's project once per build, while a page Astro does re-render
- * still reads current doc comments.
- *
- * @returns The most recent modification time, in milliseconds.
- */
-const sourcesChangedAt = (): number =>
-  Math.max(
-    ...readdirSync(FETCHERS_DIR, { recursive: true, encoding: 'utf8' })
-      .filter((file) => file.endsWith('.ts'))
-      .map((file) => statSync(join(FETCHERS_DIR, file)).mtimeMs),
-  );
-
-let cache: { at: number; fetchers: Map<string, Fetcher> } | undefined;
+const fetchers = cachedBySources(readAll);
 
 /**
- * @throws {Error} When core no longer parses, or a fetcher has no page.
+ * Not cached with the fetchers, since writing the page is what settles it.
  *
- * @returns Every fetcher, re-read only when one of their files has changed.
+ * @throws {Error} When a fetcher has no page, so a new one is documented rather than dropped.
  */
-export const fetchers = (): Map<string, Fetcher> => {
-  const at = sourcesChangedAt();
-  if (cache?.at !== at) {
-    cache = { at, fetchers: readAll() };
+const requirePages = (names: ReadonlyArray<string>): void => {
+  const pages = new Set(readdirSync(PAGES_DIR));
+  const undocumented = names.filter((name) => !pages.has(pageFor(name)));
+  if (undocumented.length > 0) {
+    throw new Error(
+      `Exported from core with no page: ${undocumented.join(', ')}. ` +
+        `Write ${undocumented.map((name) => `src/content/docs/docs/fetchers/${pageFor(name)}`).join(', ')}, ` +
+        'with `<!-- generated api: <fetcher> -->` where the reference goes.',
+    );
   }
-  return cache.fetchers;
+};
+
+const render = ({ name, summary, options, returnType, returns }: Fetcher): string =>
+  [
+    summary,
+    '',
+    '```ts',
+    `${name}(options, config: CardConfig): ${returnType}`,
+    '```',
+    '',
+    ...(options.length === 0
+      ? []
+      : [
+          markdownTable(
+            ['Option', 'Type', 'Required', 'What it is'],
+            options.map(({ name: option, type, optional, doc }) => [
+              `\`${option}\``,
+              `\`${type}\``,
+              optional ? 'no' : 'yes',
+              doc || '—',
+            ]),
+          ),
+          '',
+        ]),
+    `**Returns** \`${returnType}\`${returns ? ` — ${returns}` : ''}`,
+  ].join('\n');
+
+/**
+ * @throws {Error} When core exports no such fetcher.
+ *
+ * @returns The fetcher's reference, as markdown.
+ */
+export const fetcherReference = (name: string): string => {
+  const all = fetchers();
+  requirePages([...all.keys()]);
+  const fetcher = all.get(name);
+  if (!fetcher) {
+    throw new Error(`Core exports no fetcher called "${name}"`);
+  }
+  return render(fetcher);
 };

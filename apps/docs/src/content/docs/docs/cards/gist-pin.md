@@ -14,15 +14,11 @@ its first file's name, its description, its language, and its stars and forks.
 
 ## Required
 
-| Option | What it is                                          |
-| ------ | --------------------------------------------------- |
-| `id`   | The gist id — the hash at the end of the gist's URL |
+<!-- generated required: gist -->
 
 ## Options
 
-| Option       | Values         | What it does                              |
-| ------------ | -------------- | ----------------------------------------- |
-| `show_owner` | `true` `false` | Put the owner's login above the gist name |
+<!-- generated options: gist -->
 
 Plus the [common options](../../customization/common-options/).
 

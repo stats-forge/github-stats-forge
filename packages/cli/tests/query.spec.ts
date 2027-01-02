@@ -54,6 +54,8 @@ describe(describeAnswer, () => {
     label: 'Show icons',
     kind: 'boolean',
     group: 'display',
+    description: 'Draw an icon beside each stat',
+    accepts: '`true` `false`',
   };
 
   it('reads a boolean back as yes or no', () => {

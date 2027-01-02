@@ -6,7 +6,7 @@ description: Commits, pull requests, issues, reviews and stars for one user, plu
 The fetcher behind the [stats card](../../cards/stats/), and the most expensive one here:
 each of the optional counts is another request, which is why they are flags rather than defaults.
 
-<!-- api: fetchStats -->
+<!-- generated api: fetchStats -->
 
 ## What it costs
 

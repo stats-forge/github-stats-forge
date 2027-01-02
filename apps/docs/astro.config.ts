@@ -1,16 +1,18 @@
+import { fileURLToPath } from 'node:url';
+
 import { unified } from '@astrojs/markdown-remark';
 import starlight from '@astrojs/starlight';
 import type { StarlightUserConfig } from '@astrojs/starlight/types';
+import type { AstroIntegration } from 'astro';
 import { defineConfig } from 'astro/config';
 import starlightLinksValidator from 'starlight-links-validator';
 
 import { BASE, isExcludedWhenSelfHosted, PAGES_SITE, SERVED_BY_INSTANCE } from './src/constants.ts';
 import { rehypeCardPreviews } from './src/plugins/rehype-card-previews.ts';
-import { remarkChangelog } from './src/plugins/remark-changelog.ts';
-import { remarkCliDemo } from './src/plugins/remark-cli-demo.ts';
 import { remarkExcludeWhenSelfHosted } from './src/plugins/remark-exclude-when-self-hosted.ts';
-import { remarkFetcherReference } from './src/plugins/remark-fetcher-reference.ts';
+import { remarkGenerated } from './src/plugins/remark-generated.ts';
 import { remarkResolveLinks } from './src/plugins/remark-resolve-links.ts';
+import { GENERATORS_CHANGED_AT, SOURCE_DIRS } from './src/plugins/sources.ts';
 
 // one file is both the favicon and the header logo; the blue twin is what an instance wears
 const icon = SERVED_BY_INSTANCE ? 'favicon-self-hosted.svg' : 'favicon.svg';
@@ -29,6 +31,35 @@ const present = (entries: Array<SidebarEntry>): Array<SidebarEntry> =>
     }
     return [entry];
   });
+
+const PAGES_DIR = fileURLToPath(new URL('src/content/', import.meta.url));
+
+/** Shows an edit to what the generated parts of a page are read from, under `astro dev`. */
+const refreshGenerated: AstroIntegration = {
+  name: 'refresh-generated',
+  hooks: {
+    'astro:server:setup': ({ server, refreshContent, logger }) => {
+      let failed = false;
+      const refresh = async (): Promise<void> => {
+        try {
+          await refreshContent?.({});
+          failed = false;
+        } catch (error) {
+          failed = true;
+          logger.error(String(error));
+        }
+      };
+      server.watcher.add(SOURCE_DIRS);
+      server.watcher.on('all', (_event, path) => {
+        // a refresh that fails leaves astro no longer watching the pages
+        const watched = failed ? [...SOURCE_DIRS, PAGES_DIR] : SOURCE_DIRS;
+        if (watched.some((dir) => path.startsWith(dir))) {
+          void refresh();
+        }
+      });
+    },
+  },
+};
 
 export default defineConfig({
   // Pages stays canonical even when the image serves a copy; `Head.astro` adds the base it lacks
@@ -50,15 +81,15 @@ export default defineConfig({
     processor: unified({
       remarkPlugins: [
         remarkExcludeWhenSelfHosted,
-        remarkCliDemo,
-        remarkFetcherReference,
-        remarkChangelog,
+        // astro drops every page it cached when an option here changes
+        [remarkGenerated, { changedAt: GENERATORS_CHANGED_AT }],
         remarkResolveLinks,
       ],
       rehypePlugins: [rehypeCardPreviews],
     }),
   },
   integrations: [
+    refreshGenerated,
     starlight({
       title: 'GitHub Stats Forge',
       description: 'Dynamically generate GitHub stats cards for your READMEs.',
@@ -144,7 +175,6 @@ export default defineConfig({
             'docs/usage/self-hosting',
             'docs/usage/tokens',
             'docs/usage/troubleshooting',
-            'docs/usage/changelog',
           ],
         },
         {

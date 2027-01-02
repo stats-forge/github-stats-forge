@@ -21,20 +21,11 @@ them. See [Token security](#token-security).
 
 ## Required
 
-| Option | What it is                                                |
-| ------ | --------------------------------------------------------- |
-| `org`  | The organization's login — the name in `github.com/<org>` |
+<!-- generated required: org-activity -->
 
 ## Options
 
-| Option       | Values                                                    | What it does                                  |
-| ------------ | --------------------------------------------------------- | --------------------------------------------- |
-| `days`       | `1` to `365`                                              | Days the window covers (30 by default)        |
-| `from`       | a year, a month or a day                                  | The start of the window, instead of `days`    |
-| `to`         | a year, a month or a day                                  | The end of the window, instead of `days`      |
-| `show`       | `discussions_started` `commits`                           | Draw these stats as well                      |
-| `hide`       | `prs_opened` `prs_merged` `issues_opened` `issues_closed` | Leave these stats out                         |
-| `show_icons` | `true` `false`                                            | Show an icon beside each stat (on by default) |
+<!-- generated options: org-activity -->
 
 `show` and `hide` each take any stat the card draws; a stat named in both is left out.
 

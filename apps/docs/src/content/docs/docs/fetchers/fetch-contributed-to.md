@@ -5,7 +5,7 @@ description: The repositories a user contributed to, ranked, and the years each 
 
 The fetcher behind the [contributed-to card](../../cards/contributed-to/).
 
-<!-- api: fetchContributedTo -->
+<!-- generated api: fetchContributedTo -->
 
 ## The range
 

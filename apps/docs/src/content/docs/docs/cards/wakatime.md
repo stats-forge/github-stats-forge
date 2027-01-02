@@ -14,9 +14,7 @@ The one card that has nothing to do with GitHub: it reads a public
 
 ## Required
 
-| Option     | What it is            |
-| ---------- | --------------------- |
-| `username` | The WakaTime username |
+<!-- generated required: wakatime -->
 
 The profile has to be public: switch on "Display coding activity publicly" in your WakaTime
 settings first.
@@ -26,16 +24,9 @@ whatever `breakdown` names.
 
 ## Options
 
-| Option          | Values                                                              | What it does                                                                                                                 |
-| --------------- | ------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
-| `layout`        | `normal` `compact`                                                  | The shape of the card                                                                                                        |
-| `value_format`  | `time` `percent`                                                    | Whether an entry reads as hours or as a share                                                                                |
-| `breakdown`     | any of `languages` `editors` `operating_systems` `categories`       | What the time is split by, one section each; `languages` when unset                                                          |
-| `range`         | `last_7_days` `last_30_days` `last_6_months` `last_year` `all_time` | The window counted, named in the title                                                                                       |
-| `langs_count`   | a number                                                            | How many languages, or entries of each `breakdown`, to show                                                                  |
-| `hide_langs`    | names                                                               | Languages, or entries of the `breakdown`, to leave out                                                                       |
-| `hide_progress` | `true` `false`                                                      | Drop the bars and keep the names                                                                                             |
-| `wakatime_host` | a hostname                                                          | A self-hosted WakaTime, e.g. Wakapi or Hakatime, that the instance [lists](../../usage/self-hosting/#pinning-it-to-yourself) |
+<!-- generated options: wakatime -->
+
+An instance draws from a `wakatime_host` only when it [lists it](../../usage/self-hosting/#pinning-it-to-yourself).
 
 Plus the [common options](../../customization/common-options/).
 
