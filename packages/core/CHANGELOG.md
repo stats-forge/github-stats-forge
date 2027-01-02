@@ -1,5 +1,15 @@
 # @stats-forge/github-stats-forge-core
 
+## 0.22.1
+
+### 🐛 Fixes
+
+- Ask for no issue on an invalid option's error card, and even out the space around its text ([#677](https://github.com/stats-forge/github-stats-forge/pull/677) by [@marcalexiei](https://github.com/marcalexiei))
+
+### 🔨 Build
+
+- Update @stats-forge/card-kit to ^0.4.0 ([#671](https://github.com/stats-forge/github-stats-forge/pull/671) by [@stats-forge-helper](https://github.com/apps/stats-forge-helper))
+
 ## 0.22.0
 
 ### 💥 Breaking changes
