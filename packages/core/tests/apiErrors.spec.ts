@@ -175,10 +175,34 @@ describe('a stat the token may not read', () => {
 });
 
 describe('the report line', () => {
+  const issuesUrl = 'https://example.com/issues';
+
+  it("asks for an issue on this project's tracker", async () => {
+    mock.onPost(GRAPHQL).reply(200, {
+      errors: [{ type: 'INTERNAL', message: 'Something went wrong' }],
+    } satisfies GraphQLErrorBody);
+
+    const result = await statsApi({ username: 'anuraghazra' }, config);
+
+    document.body.innerHTML = result.content;
+    expect(screen.getByTestId('report')).toHaveTextContent(
+      exactly('File an issue at https://tinyurl.com/github-stats-forge-bug'),
+    );
+  });
+
+  it('is not offered for a param the visitor got wrong', async () => {
+    const result = await statsApi({ username: 'anuraghazra', from: 'ads' }, config);
+
+    expect(result).toMatchObject({ status: 'error', error: { code: 'invalid_param' } });
+    document.body.innerHTML = result.content;
+    expect(screen.queryByTestId('report')).not.toBeInTheDocument();
+  });
+
   it('is offered for a failure an issue could fix', () => {
     document.body.innerHTML = errorResult(
       CardError.because('github_error', { message: 'Something broke', statusText: '' }),
       {},
+      { issuesUrl },
     ).content;
     expect(screen.getByTestId('report')).toBeInTheDocument();
   });
@@ -190,6 +214,7 @@ describe('the report line', () => {
       'a host whose every token was rejected',
       CardError.because('tokens_rejected', { names: ['PAT_1'] }),
     ],
+    ['a card left with nothing to draw', CardError.because('stats_no_stats_or_rank')],
     ['a name nothing answers to', CardError.because('org_not_found')],
     ["upstream's own outage", CardError.because('graphql_failed', { subject: 'stats data' })],
     ['anything that was not a CardError', CardError.from(new Error('boom'))],
@@ -198,13 +223,13 @@ describe('the report line', () => {
       CardError.because('missing_param', { params: ['id'] }),
     ],
   ])('is not offered for %s', (_name, error) => {
-    document.body.innerHTML = errorResult(error, {}).content;
+    document.body.innerHTML = errorResult(error, {}, { issuesUrl }).content;
     expect(screen.queryByTestId('report')).not.toBeInTheDocument();
   });
 
   it('is offered for an upstream failure that says what GitHub answered', () => {
     const error = CardError.because('github_error', { message: 'Nope', statusText: 'Bad Gateway' });
-    document.body.innerHTML = errorResult(error, {}).content;
+    document.body.innerHTML = errorResult(error, {}, { issuesUrl }).content;
     expect(screen.getByTestId('report')).toBeInTheDocument();
   });
 });

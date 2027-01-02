@@ -100,9 +100,10 @@ every default to the renderer (a card's default width, which only the card knows
   constructor is `private`; `from` is the only other builder, and `fromGraphQL` words a GraphQL
   reply's errors through `because`.
 - **A failure is `reportable` unless it declares otherwise**, which decides the error card's report
-  line: off for a spent rate limit, upstream's outage, a missing param (whose card links the docs)
-  and whatever `from` wraps. A `not_found` is never reportable, whatever it declares: the
-  constructor says so, not each entry.
+  line: off for a spent rate limit, upstream's outage and whatever `from` wraps. An `invalid_param`,
+  a `missing_param` and a `not_found` never are, whatever they declare: the kit's constructor says
+  so, not each entry. The line's URL is this package's, passed to `cardHandlerFor` in
+  `api/handler.ts`; the kit draws no line without one.
 - **`ApiResult` is a union**: a host branches on `code` and `retryable`, never on the SVG.
 - **A GraphQL reply that is no envelope arrives as one `UNREADABLE_REPLY` error**, made in
   `createGraphQLFetcher`: GitHub answers a slow request with an HTML `502`, and every fetcher reads
