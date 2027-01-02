@@ -1,5 +1,11 @@
 # @stats-forge/github-stats-forge-core
 
+## 0.22.2
+
+### 🐛 Fixes
+
+- Say "Invalid parameter" on an invalid option's error card, and ask for no issue on a refused account ([#685](https://github.com/stats-forge/github-stats-forge/pull/685) by [@marcalexiei](https://github.com/marcalexiei))
+
 ## 0.22.1
 
 ### 🐛 Fixes
