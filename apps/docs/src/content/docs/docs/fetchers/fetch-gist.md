@@ -5,7 +5,7 @@ description: 'One gist: its first file, description, language, stars and forks.'
 
 The fetcher behind the [gist pin card](../../cards/gist-pin/).
 
-<!-- api: fetchGist -->
+<!-- generated api: fetchGist -->
 
 ## The id
 

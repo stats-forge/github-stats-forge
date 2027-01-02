@@ -18,9 +18,8 @@ carries a server changeset.
 - **Every example `uses:` is `<owner>/<repo>@<sha> # vX.Y.Z`**, the shape Renovate's custom manager
   reads ([#114]).
 - **`public/favicon-self-hosted.svg` is `favicon.svg` with blue bars**: change both.
-- **`check-option-tables` holds each card page to the catalog**: every option it lists sits in an
-  `Option` table on the card's page or is named on `customization/common-options.md`, and every
-  `Option` table row is one the card takes.
+- **`check-option-tables` fails when a page loses an option table's marker**: two on each card page,
+  one on `customization/common-options.md`.
 
 ## Building and checking
 
@@ -69,17 +68,20 @@ carries a server changeset.
   `![alt](/cards/<name>.svg)` into the light and dark pair, adding the base and the SVG's size and
   hiding the dark copy with `aria-hidden`. It **throws when the pair is missing**. A theme sample is
   one image; `SAMPLE_THEMES` in `src/constants.ts` feeds both generators.
-- **Each fetcher has its own page, and `<!-- api: fetchStats -->` becomes its reference at build
-  time** ([#50]), read through the TypeScript checker on `typescript/sync` (TypeDoc's peer
-  range excludes TypeScript 7). **A fetcher with no page fails the build.** `astro dev` needs a
-  restart to see a doc-comment edit, live refresh having cost more than restarts. Weigh the cost
-  before extending this to the cards: a hand-written table with real prose beats a generated one
-  full of dashes.
-- **`<!-- changelog: <dir> -->` becomes that package's `CHANGELOG.md` at build time**, by
-  `remark-changelog.ts`, one level deeper and without the "Updated dependencies" entries; a missing
-  file fails the build. The image's site stage copies `apps/server/CHANGELOG.md` for it.
-- **`<!-- demo: cli -->` is a recorded screen capture** ([#98]), placed by `remark-cli-demo.ts`; don't
-  bring back the CSS replay.
+- **Whatever the build writes into a page stands behind `<!-- generated <name>: <subject> -->`**,
+  expanded by `remark-generated.ts`. A new kind is an entry in its `GENERATORS`, and a misspelled
+  one fails the build. **What it reads, under `packages/` or in its own code,
+  belongs in `sources.ts`**, or Astro keeps serving the page it cached.
+- **Each fetcher has its own page, and `<!-- generated api: fetchStats -->` becomes its reference**
+  ([#50]), read through the TypeScript checker on `typescript/sync` (TypeDoc's peer
+  range excludes TypeScript 7). **A fetcher with no page fails the build.**
+- **`<!-- generated required: stats -->` and `<!-- generated options: stats -->` become a card's
+  option tables, and `<!-- generated common: options -->` the table of those the cards share**, by
+  `option-tables.ts`: the values are the catalog's `accepts`, the prose its
+  `description`. **Keep reading the catalog in a process of its own**: what breaks otherwise shows
+  only in `astro dev`.
+- **`<!-- generated demo: cli -->` is a recorded screen capture** ([#98]), placed by `cli-demo.ts`;
+  don't bring back the CSS replay.
   - **A new file extension goes in both static tables**, `apps/server/src/static.ts` and
     `e2e/serve.ts`, or `nosniff` refuses it as `application/octet-stream`.
   - **It does not autoplay**, which cannot honour `prefers-reduced-motion` without JavaScript: it has

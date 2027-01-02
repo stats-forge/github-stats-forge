@@ -131,7 +131,7 @@ jobs:
       - name: Lint (anvil)
         run: pnpm --filter ./apps/docs run check-anvil
 
-      # Each option the catalog lists is in its card page's tables, and each row is still one.
+      # Each card page, and the common options one, carries its table markers.
       - name: Lint (option tables)
         run: pnpm --filter ./apps/docs run check-option-tables
 

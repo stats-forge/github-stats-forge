@@ -6,7 +6,7 @@ description: Coding time per language, from a public WakaTime profile.
 The fetcher behind the [WakaTime card](../../cards/wakatime/), and the only one here that never
 touches GitHub.
 
-<!-- api: fetchWakatimeStats -->
+<!-- generated api: fetchWakatimeStats -->
 
 ## No token, but still a config
 

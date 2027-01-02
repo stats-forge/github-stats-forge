@@ -5,7 +5,7 @@ description: 'An organization, with the totals of its public repositories.'
 
 The fetcher behind the [organization card](../../cards/organization/).
 
-<!-- api: fetchOrganization -->
+<!-- generated api: fetchOrganization -->
 
 ## The login
 

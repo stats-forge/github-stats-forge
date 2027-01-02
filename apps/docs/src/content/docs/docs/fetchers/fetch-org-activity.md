@@ -5,7 +5,7 @@ description: 'What an organization did over a window.'
 
 The fetcher behind the [organization activity card](../../cards/organization-activity/).
 
-<!-- api: fetchOrgActivity -->
+<!-- generated api: fetchOrgActivity -->
 
 ## The login
 

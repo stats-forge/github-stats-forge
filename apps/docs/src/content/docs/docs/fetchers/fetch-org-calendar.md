@@ -5,7 +5,7 @@ description: 'An organization’s weeks, each counting one kind of activity.'
 
 The fetcher behind the [organization calendar card](../../cards/organization-calendar/).
 
-<!-- api: fetchOrgCalendar -->
+<!-- generated api: fetchOrgCalendar -->
 
 ## The weeks
 

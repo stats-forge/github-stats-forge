@@ -18,10 +18,7 @@ The card never draws one, even when the token can read it. See [Token security](
 
 ## Required
 
-| Option     | What it is                             |
-| ---------- | -------------------------------------- |
-| `username` | The owner's GitHub login               |
-| `repo`     | The repository name, without the owner |
+<!-- generated required: pin -->
 
 ## Showing more than stars and forks
 
@@ -31,12 +28,7 @@ description, as many as fit. `prs_opened`, `prs_commented`, `prs_reviewed`, `iss
 
 ## Options
 
-| Option                    | Values         | What it does                                    |
-| ------------------------- | -------------- | ----------------------------------------------- |
-| `show_owner`              | `true` `false` | Put the owner's login above the repository name |
-| `show`                    | the list above | Topics and extra counts to draw                 |
-| `show_icons`              | `true` `false` | Draw an icon beside each count                  |
-| `description_lines_count` | a number       | Lines the description wraps to, then is cut     |
+<!-- generated options: pin -->
 
 Plus the [common options](../../customization/common-options/).
 

@@ -24,9 +24,7 @@ The card leaves yours out, even when the token can read them, unless the CLI is 
 
 ## Required
 
-| Option     | What it is                             |
-| ---------- | -------------------------------------- |
-| `username` | The GitHub login to read languages for |
+<!-- generated required: top-langs -->
 
 ## Layouts
 
@@ -103,20 +101,7 @@ notebook GitHub leaves out of its count, such as one under `docs/` or marked ven
 
 ## Options
 
-| Option                      | Values                                            | What it does                                  |
-| --------------------------- | ------------------------------------------------- | --------------------------------------------- |
-| `layout`                    | `normal` `compact` `donut` `donut-vertical` `pie` | The shape of the card                         |
-| `langs_count`               | a number                                          | How many languages to name before Other       |
-| `hide_langs`                | language names                                    | Languages to leave out                        |
-| `exclude_repo`              | `owner/name` or `name`                            | Repositories to leave out                     |
-| `size_weight`               | a number                                          | Weight given to a language's size             |
-| `count_weight`              | a number                                          | Weight given to its repository count          |
-| `value_format`              | `percent` `bytes`                                 | What the value beside each language reads     |
-| `hide_progress`             | `true` `false`                                    | Drop the bars and keep the names              |
-| `hide_values`               | `true` `false`                                    | Drop the numbers                              |
-| `affiliation`               | `OWNER` `COLLABORATOR` `ORGANIZATION_MEMBER`      | Which repositories count                      |
-| `notebooks`                 | `github` `code`                                   | How notebooks count                           |
-| `pushed_from` / `pushed_to` | `2024`, `2024-03`, `2024-03-15`                   | The range repositories were last pushed to in |
+<!-- generated options: top-langs -->
 
 Plus the [common options](../../customization/common-options/).
 

@@ -21,9 +21,7 @@ any. See [Token security](#token-security).
 
 ## Required
 
-| Option     | What it is                         |
-| ---------- | ---------------------------------- |
-| `username` | The GitHub login to draw stats for |
+<!-- generated required: stats -->
 
 ## Showing more stats
 
@@ -72,20 +70,7 @@ Either list takes any stat the card draws. A stat named in both is left out, and
 
 ## Options
 
-| Option                | Values                                            | What it does                                                |
-| --------------------- | ------------------------------------------------- | ----------------------------------------------------------- |
-| `show`                | the list above                                    | Extra stats to draw                                         |
-| `hide`                | `stars` `commits` `prs` `issues` `contributed_to` | Default stats to leave out                                  |
-| `show_icons`          | `true` `false`                                    | Draw an icon beside each stat                               |
-| `hide_rank`           | `true` `false`                                    | Leave out the rank circle                                   |
-| `rank_icon`           | `default` `github` `percentile`                   | What the rank circle shows                                  |
-| `layout`              | `normal` `columns`                                | One column of rows, or two side by side                     |
-| `include_all_commits` | `true` `false`                                    | Count commits of all time rather than the counted range     |
-| `from` / `to`         | `2024`, `2024-03`, `2024-03-15`                   | The range commits, reviews and contributions are counted in |
-| `exclude_repo`        | `owner/name` or `name`                            | Repositories to leave out of the totals                     |
-| `scope`               | `owner/name` `owner/*`                            | Where the search-based stats count                          |
-| `affiliation`         | `OWNER` `COLLABORATOR` `ORGANIZATION_MEMBER`      | Which repositories count towards the stars and the rank     |
-| `include_own_repos`   | `true` `false`                                    | Count contributions to your own repositories                |
+<!-- generated options: stats -->
 
 Plus the [common options](../../customization/common-options/).
 

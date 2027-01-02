@@ -22,18 +22,11 @@ security](#token-security).
 
 ## Required
 
-| Option | What it is                                                |
-| ------ | --------------------------------------------------------- |
-| `org`  | The organization's login — the name in `github.com/<org>` |
+<!-- generated required: org -->
 
 ## Options
 
-| Option             | Values                                                      | What it does                                  |
-| ------------------ | ----------------------------------------------------------- | --------------------------------------------- |
-| `show`             | `releases` `commits` `members` `top_language` `created`     | Draw these stats as well                      |
-| `hide`             | `repos` `stars` `forks` `watchers` `open_issues` `open_prs` | Leave these stats out                         |
-| `show_icons`       | `true` `false`                                              | Show an icon beside each stat (on by default) |
-| `hide_description` | `true` `false`                                              | Leave the organization's description out      |
+<!-- generated options: org -->
 
 `show` and `hide` each take any stat the card draws; a stat named in both is left out.
 
