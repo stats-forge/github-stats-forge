@@ -9,7 +9,7 @@
 
 import { existsSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { dirname, resolve } from 'node:path';
+import path from 'node:path';
 
 import type { CardKind } from '@stats-forge/github-stats-forge-catalog';
 import {
@@ -27,7 +27,8 @@ const RESERVED: ReadonlySet<string> = new Set(['version', 'card']);
 /**
  * @returns Whether there is something there to load.
  */
-export const savedCardExists = (path: string): boolean => existsSync(resolve(process.cwd(), path));
+export const savedCardExists = (filePath: string): boolean =>
+  existsSync(path.resolve(process.cwd(), filePath));
 
 /**
  * Reads a card back off disk.
@@ -40,9 +41,9 @@ export const savedCardExists = (path: string): boolean => existsSync(resolve(pro
  * @returns The card it names, and its options.
  */
 export const readSavedCard = async (
-  path: string,
+  filePath: string,
 ): Promise<{ card: CardKind; options: Record<string, string> }> => {
-  const file = resolve(process.cwd(), path);
+  const file = path.resolve(process.cwd(), filePath);
   let parsed: unknown;
   try {
     parsed = JSON.parse(await readFile(file, 'utf8'));
@@ -100,12 +101,12 @@ export const readSavedCard = async (
  * @returns The path written to.
  */
 export const writeSavedCard = async (
-  path: string,
+  filePath: string,
   card: CardKind,
   options: Record<string, string>,
 ): Promise<string> => {
-  const file = resolve(process.cwd(), path);
-  await mkdir(dirname(file), { recursive: true });
+  const file = path.resolve(process.cwd(), filePath);
+  await mkdir(path.dirname(file), { recursive: true });
   await writeFile(file, savedCardText(card, options), 'utf8');
   return file;
 };

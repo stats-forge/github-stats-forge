@@ -1,5 +1,5 @@
 import { globSync } from 'node:fs';
-import { join } from 'node:path';
+import path from 'node:path';
 
 import { AVAILABLE_LOCALES } from '@stats-forge/card-kit';
 import type { LocaleTable } from '@stats-forge/card-kit';
@@ -35,7 +35,7 @@ const tables: Record<string, LocaleTable> = {
 describe('the locale tables', () => {
   it('lists every table', () => {
     // copied into this realm: vmThreads hands back node:fs's own Array, which toStrictEqual rejects
-    const found = [...globSync('**/locales.ts', { cwd: join(import.meta.dirname, '../src') })];
+    const found = [...globSync('**/locales.ts', { cwd: path.join(import.meta.dirname, '../src') })];
     expect(found.toSorted()).toStrictEqual(Object.keys(tables).toSorted());
   });
 

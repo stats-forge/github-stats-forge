@@ -14,7 +14,7 @@ import { spawn } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { basename, join, relative } from 'node:path';
+import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 
@@ -23,10 +23,10 @@ import type { CardMode } from '../src/constants.ts';
 
 const DOCS_DIR = fileURLToPath(new URL('..', import.meta.url));
 const REPO_ROOT = fileURLToPath(new URL('../../../', import.meta.url));
-const CARDS_DIR = join(DOCS_DIR, 'cards');
-const OUT_DIR = join(DOCS_DIR, 'public', 'cards');
-const THEMES_OUT_DIR = join(DOCS_DIR, 'public', THEMES_DIR);
-const CLI = join(REPO_ROOT, 'packages', 'cli', 'build', 'index.js');
+const CARDS_DIR = path.join(DOCS_DIR, 'cards');
+const OUT_DIR = path.join(DOCS_DIR, 'public', 'cards');
+const THEMES_OUT_DIR = path.join(DOCS_DIR, 'public', THEMES_DIR);
+const CLI = path.join(REPO_ROOT, 'packages', 'cli', 'build', 'index.js');
 const FIXTURE_FETCH = fileURLToPath(new URL('fixture-fetch.ts', import.meta.url));
 
 /** A saved card, as the files in `cards/` hold it: every option on the root. */
@@ -73,13 +73,15 @@ const main = async (): Promise<void> => {
   });
 
   if (!existsSync(CLI)) {
-    throw new Error(`No CLI at ${relative(REPO_ROOT, CLI)}. Build it first: pnpm build:packages`);
+    throw new Error(
+      `No CLI at ${path.relative(REPO_ROOT, CLI)}. Build it first: pnpm build:packages`,
+    );
   }
 
   const cardFiles = await readdir(CARDS_DIR);
   const available = cardFiles
     .filter((file) => file.endsWith('.json'))
-    .map((file) => basename(file, '.json'))
+    .map((file) => path.basename(file, '.json'))
     .toSorted();
 
   const unknown = positionals.filter((name) => !available.includes(name));
@@ -90,7 +92,7 @@ const main = async (): Promise<void> => {
   }
   const wanted = positionals.length > 0 ? positionals : available;
 
-  const scratch = await mkdtemp(join(tmpdir(), 'stats-forge-docs-'));
+  const scratch = await mkdtemp(path.join(tmpdir(), 'stats-forge-docs-'));
   const failures: Array<string> = [];
   try {
     /** A failure is collected rather than thrown, so one bad card does not stop the rest. */
@@ -101,11 +103,11 @@ const main = async (): Promise<void> => {
       label: string,
     ): Promise<void> => {
       const slug = label.replaceAll(/\W/g, '-');
-      const config = join(scratch, `${slug}.json`);
+      const config = path.join(scratch, `${slug}.json`);
       await writeFile(config, JSON.stringify({ ...saved, theme }), 'utf8');
 
       // under --check the card is drawn beside the committed one and compared, never written over it
-      const target = values.check ? join(scratch, `${slug}.svg`) : out;
+      const target = values.check ? path.join(scratch, `${slug}.svg`) : out;
       const error = await render(config, target, values.check);
       if (error !== undefined) {
         failures.push(`${label}: ${error}`);
@@ -115,20 +117,25 @@ const main = async (): Promise<void> => {
       if (values.check) {
         const committed = await readFile(out, 'utf8').catch(() => '');
         if (committed !== (await readFile(target, 'utf8'))) {
-          failures.push(`${label}: ${relative(DOCS_DIR, out)} is out of date`);
+          failures.push(`${label}: ${path.relative(DOCS_DIR, out)} is out of date`);
         }
       }
     };
 
     /** @returns The saved card that file holds. */
     const readCard = async (name: string): Promise<SavedCard> =>
-      JSON.parse(await readFile(join(CARDS_DIR, `${name}.json`), 'utf8')) as SavedCard;
+      JSON.parse(await readFile(path.join(CARDS_DIR, `${name}.json`), 'utf8')) as SavedCard;
 
     for (const name of wanted) {
       const saved = await readCard(name);
 
       for (const [mode, theme] of Object.entries(CARD_THEMES) as Array<[CardMode, string]>) {
-        await renderThemed(saved, theme, join(OUT_DIR, `${name}-${mode}.svg`), `${name} (${mode})`);
+        await renderThemed(
+          saved,
+          theme,
+          path.join(OUT_DIR, `${name}-${mode}.svg`),
+          `${name} (${mode})`,
+        );
       }
     }
 
@@ -136,7 +143,12 @@ const main = async (): Promise<void> => {
     if (wanted.includes(SAMPLE_CARD)) {
       const saved = await readCard(SAMPLE_CARD);
       for (const [file, theme] of Object.entries(SAMPLE_THEMES)) {
-        await renderThemed(saved, theme, join(THEMES_OUT_DIR, `${file}.svg`), `theme ${theme}`);
+        await renderThemed(
+          saved,
+          theme,
+          path.join(THEMES_OUT_DIR, `${file}.svg`),
+          `theme ${theme}`,
+        );
       }
     }
   } finally {

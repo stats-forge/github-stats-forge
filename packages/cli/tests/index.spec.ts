@@ -1,7 +1,7 @@
 import { existsSync } from 'node:fs';
 import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import path from 'node:path';
 
 import type { CardKind } from '@stats-forge/github-stats-forge-catalog';
 import { cards, findCard } from '@stats-forge/github-stats-forge-catalog';
@@ -88,7 +88,7 @@ let stdinTTY: PropertyDescriptor | undefined;
 const run = async (
   ...args: Array<string>
 ): Promise<{ out: string; err: string; code: typeof process.exitCode }> => {
-  process.argv = ['node', 'github-stats-forge', '--env-file', join(dir, 'empty.env'), ...args];
+  process.argv = ['node', 'github-stats-forge', '--env-file', path.join(dir, 'empty.env'), ...args];
   // the entry runs on import, so each run needs a fresh copy
   vi.resetModules();
   await import('../src/index.ts');
@@ -118,14 +118,14 @@ const saveCard = async (id: string, options: Record<string, string>): Promise<st
   if (!card) {
     throw new Error(`the catalog has no ${id} card`);
   }
-  const path = join(dir, `${id}.json`);
-  await writeSavedCard(path, card, options);
-  return path;
+  const file = path.join(dir, `${id}.json`);
+  await writeSavedCard(file, card, options);
+  return file;
 };
 
 beforeEach(async () => {
-  dir = await mkdtemp(join(tmpdir(), 'cli-entry-'));
-  await writeFile(join(dir, 'empty.env'), '');
+  dir = await mkdtemp(path.join(tmpdir(), 'cli-entry-'));
+  await writeFile(path.join(dir, 'empty.env'), '');
   savedGist = await saveCard('gist', { id: 'abc', theme: 'ember_dark' });
 
   ({ argv } = process);
@@ -222,7 +222,7 @@ describe('the command line', () => {
 
   it('renders a saved card to --out and stops', async () => {
     render.mockResolvedValue(DRAWN);
-    const out = join(dir, 'card.svg');
+    const out = path.join(dir, 'card.svg');
 
     const result = await run('--config', savedGist, '--generate', '--pat', 'ghp_x', '--out', out);
 
@@ -238,7 +238,7 @@ describe('the command line', () => {
     expect(stderr).toHaveBeenLastCalledWith('PAT_1 Failed due to rate limiting\n');
     // core's own advice assumes no host, so the CLI names where its token comes from
     expect(config?.hints.tokens_missing).toBe(
-      `Pass --pat, or put PAT_1 in the environment or ${join(dir, 'empty.env')}`,
+      `Pass --pat, or put PAT_1 in the environment or ${path.join(dir, 'empty.env')}`,
     );
     expect(prompts.navigateOptions).not.toHaveBeenCalled();
   });
@@ -247,7 +247,15 @@ describe('the command line', () => {
     vi.stubEnv('GITHUB_API_URL', 'https://ghe.example.com/api/v3');
     render.mockResolvedValue(DRAWN);
 
-    await run('--config', savedGist, '--generate', '--pat', 'ghp_x', '--out', join(dir, 'a.svg'));
+    await run(
+      '--config',
+      savedGist,
+      '--generate',
+      '--pat',
+      'ghp_x',
+      '--out',
+      path.join(dir, 'a.svg'),
+    );
 
     expect(render.mock.calls[0]?.[1].githubApiUrl).toBe('https://ghe.example.com/api/v3');
   });
@@ -256,7 +264,7 @@ describe('the command line', () => {
     let envFile: string;
 
     beforeEach(async () => {
-      envFile = join(dir, '.env');
+      envFile = path.join(dir, '.env');
       await writeFile(envFile, 'GITHUB_API_URL=https://ghe.example.com/api/v3\n');
       vi.spyOn(process, 'cwd').mockReturnValue(dir);
       render.mockResolvedValue(DRAWN);
@@ -300,7 +308,15 @@ describe('the command line', () => {
     vi.stubEnv('WAKATIME_HOSTS', value);
     render.mockResolvedValue(DRAWN);
 
-    await run('--config', savedGist, '--generate', '--pat', 'ghp_x', '--out', join(dir, 'a.svg'));
+    await run(
+      '--config',
+      savedGist,
+      '--generate',
+      '--pat',
+      'ghp_x',
+      '--out',
+      path.join(dir, 'a.svg'),
+    );
 
     expect(render.mock.calls[0]?.[1].wakatimeHosts).toStrictEqual(hosts);
   });
@@ -317,7 +333,7 @@ describe('the command line', () => {
     async (id, flags, included) => {
       render.mockResolvedValue(DRAWN);
       const config = await saveCard(id, { username: 'octocat' });
-      const out = join(dir, 'a.svg');
+      const out = path.join(dir, 'a.svg');
 
       await run('--config', config, '--generate', '--pat', 'ghp_x', '--out', out, ...flags);
 
@@ -349,7 +365,7 @@ describe('the command line', () => {
 
   it("creates --out's folders when they are not there yet", async () => {
     render.mockResolvedValue(DRAWN);
-    const out = join(dir, 'cards', 'dark', 'card.svg');
+    const out = path.join(dir, 'cards', 'dark', 'card.svg');
 
     const result = await run('--config', savedGist, '--generate', '--pat', 'ghp_x', '--out', out);
 
@@ -359,7 +375,7 @@ describe('the command line', () => {
 
   it('reports a render that failed, writes nothing, and exits 1', async () => {
     render.mockResolvedValue(REFUSED);
-    const out = join(dir, 'card.svg');
+    const out = path.join(dir, 'card.svg');
 
     const result = await run('--config', savedGist, '--generate', '--pat', 'ghp_x', '--out', out);
 
@@ -373,7 +389,7 @@ describe('the command line', () => {
 
   it('exits 75 when the failure may pass on a retry, as a rate limit may', async () => {
     render.mockResolvedValue(RATE_LIMITED);
-    const out = join(dir, 'card.svg');
+    const out = path.join(dir, 'card.svg');
 
     const result = await run('--config', savedGist, '--generate', '--pat', 'ghp_x', '--out', out);
 
@@ -385,7 +401,7 @@ describe('the command line', () => {
   describe('--check', () => {
     it('passes when the file holds exactly this render, and leaves it alone', async () => {
       render.mockResolvedValue(DRAWN);
-      const out = join(dir, 'card.svg');
+      const out = path.join(dir, 'card.svg');
       await writeFile(out, DRAWN.content);
 
       const result = await run('--config', savedGist, '--check', '--pat', 'ghp_x', '--out', out);
@@ -400,7 +416,7 @@ describe('the command line', () => {
       { what: 'is missing', held: undefined, says: 'does not exist' },
     ])('fails when the file $what, and writes nothing', async ({ held, says }) => {
       render.mockResolvedValue(DRAWN);
-      const out = join(dir, 'card.svg');
+      const out = path.join(dir, 'card.svg');
       if (held !== undefined) {
         await writeFile(out, held);
       }
@@ -414,7 +430,7 @@ describe('the command line', () => {
 
     it('fails when the card cannot be rendered', async () => {
       render.mockResolvedValue(REFUSED);
-      const out = join(dir, 'card.svg');
+      const out = path.join(dir, 'card.svg');
       await writeFile(out, DRAWN.content);
 
       const result = await run('--config', savedGist, '--check', '--pat', 'ghp_x', '--out', out);
@@ -425,7 +441,7 @@ describe('the command line', () => {
 
     it('exits 75 when the render may pass on a retry', async () => {
       render.mockResolvedValue(RATE_LIMITED);
-      const out = join(dir, 'card.svg');
+      const out = path.join(dir, 'card.svg');
       await writeFile(out, DRAWN.content);
 
       const result = await run('--config', savedGist, '--check', '--pat', 'ghp_x', '--out', out);
@@ -467,7 +483,7 @@ describe('the menu', () => {
     render.mockResolvedValue(DRAWN);
     choose('generate');
 
-    await run('--card', 'gist', '--out', join(dir, 'card.svg'));
+    await run('--card', 'gist', '--out', path.join(dir, 'card.svg'));
 
     expect(render.mock.calls[0]?.[1].pats).toStrictEqual([
       { name: 'The token you typed', value: 'ghp_typed' },
@@ -476,8 +492,8 @@ describe('the menu', () => {
 
   it('prints, saves and generates, staying open until it is quit', async () => {
     render.mockResolvedValue(DRAWN);
-    const config = join(dir, 'new.json');
-    const out = join(dir, 'card.svg');
+    const config = path.join(dir, 'new.json');
+    const out = path.join(dir, 'card.svg');
     choose('print', 'save', 'generate');
 
     const result = await run('--card', 'gist', '--pat', 'ghp_x', '--config', config, '--out', out);
@@ -496,14 +512,14 @@ describe('the menu', () => {
   });
 
   it('asks where to save when no --config said', async () => {
-    const path = join(dir, 'asked.json');
-    prompts.askSavePath.mockResolvedValue(path);
+    const file = path.join(dir, 'asked.json');
+    prompts.askSavePath.mockResolvedValue(file);
     choose('save');
 
     await run('--card', 'gist', '--pat', 'ghp_x');
 
     expect(prompts.askSavePath).toHaveBeenCalledWith('abc-gist-config.json');
-    await expect(readSavedCard(path)).resolves.toMatchObject({ options: { id: 'abc' } });
+    await expect(readSavedCard(file)).resolves.toMatchObject({ options: { id: 'abc' } });
   });
 
   it('seeds the required options from a saved card and --options', async () => {
@@ -524,7 +540,14 @@ describe('the menu', () => {
     render.mockResolvedValue(REFUSED);
     choose('generate');
 
-    const { code } = await run('--card', 'gist', '--pat', 'ghp_x', '--out', join(dir, 'card.svg'));
+    const { code } = await run(
+      '--card',
+      'gist',
+      '--pat',
+      'ghp_x',
+      '--out',
+      path.join(dir, 'card.svg'),
+    );
 
     expect(statuses()[1]).toBe('not_found — fix it and generate again');
     expect(code).toBe(1);
@@ -534,7 +557,14 @@ describe('the menu', () => {
     render.mockResolvedValue(RATE_LIMITED);
     choose('generate');
 
-    const { code } = await run('--card', 'gist', '--pat', 'ghp_x', '--out', join(dir, 'card.svg'));
+    const { code } = await run(
+      '--card',
+      'gist',
+      '--pat',
+      'ghp_x',
+      '--out',
+      path.join(dir, 'card.svg'),
+    );
 
     expect(code).toBe(75);
   });
@@ -543,7 +573,14 @@ describe('the menu', () => {
     render.mockResolvedValueOnce(REFUSED).mockResolvedValueOnce(DRAWN);
     choose('generate', 'generate');
 
-    const { code } = await run('--card', 'gist', '--pat', 'ghp_x', '--out', join(dir, 'card.svg'));
+    const { code } = await run(
+      '--card',
+      'gist',
+      '--pat',
+      'ghp_x',
+      '--out',
+      path.join(dir, 'card.svg'),
+    );
 
     expect(code).toBeUndefined();
   });

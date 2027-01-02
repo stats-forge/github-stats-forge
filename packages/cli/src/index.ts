@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { existsSync } from 'node:fs';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { dirname, relative, resolve } from 'node:path';
+import path from 'node:path';
 import { formatWithOptions, parseArgs } from 'node:util';
 
 import type { CardKind } from '@stats-forge/github-stats-forge-catalog';
@@ -142,7 +142,7 @@ const renderCard = async (
 
 /** @returns Where a card is written, absolute, named after the card unless `out` says. */
 const outFile = (card: CardKind, query: Record<string, string>, out: string | undefined): string =>
-  resolve(process.cwd(), out ?? `${cardFileStem(card, query)}.svg`);
+  path.resolve(process.cwd(), out ?? `${cardFileStem(card, query)}.svg`);
 
 /**
  * Renders a card and writes it next to wherever the run was started.
@@ -161,9 +161,9 @@ const renderAndWrite = async (
   }
 
   const file = outFile(card, query, out);
-  await mkdir(dirname(file), { recursive: true });
+  await mkdir(path.dirname(file), { recursive: true });
   await writeFile(file, rendered.content, 'utf8');
-  const written = relative(process.cwd(), file);
+  const written = path.relative(process.cwd(), file);
   process.stdout.write(`Wrote ${written}\n`);
   return { written };
 };
@@ -185,7 +185,7 @@ const renderAndCompare = async (
   }
 
   const file = outFile(card, query, out);
-  const shown = relative(process.cwd(), file);
+  const shown = path.relative(process.cwd(), file);
   const current = existsSync(file) ? await readFile(file, 'utf8') : undefined;
   if (current !== rendered.content) {
     process.stderr.write(
@@ -372,11 +372,11 @@ const main = async (): Promise<void> => {
     }
 
     if (action === 'save') {
-      const path = savePath ?? (await askSavePath(`${cardFileStem(card, query)}-config.json`));
-      if (path) {
-        savePath = path;
-        const written = await writeSavedCard(path, card, query);
-        status = `saved ${relative(process.cwd(), written)} — load it again with --config`;
+      const target = savePath ?? (await askSavePath(`${cardFileStem(card, query)}-config.json`));
+      if (target) {
+        savePath = target;
+        const written = await writeSavedCard(target, card, query);
+        status = `saved ${path.relative(process.cwd(), written)} — load it again with --config`;
       }
       continue;
     }

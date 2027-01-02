@@ -10,7 +10,7 @@
  * ones configured on the processor, so the validator collects links after this has rewritten them.
  */
 
-import { relative } from 'node:path';
+import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import type { RemarkPlugin } from '@astrojs/markdown-remark';
@@ -29,12 +29,13 @@ const isRelative = (url: string): boolean =>
  *
  * @returns The route, or nothing when the file is not a docs page.
  */
-const routeOf = (path: string | undefined): string | undefined => {
-  if (!path?.startsWith(CONTENT_DIR)) {
+const routeOf = (filePath: string | undefined): string | undefined => {
+  if (!filePath?.startsWith(CONTENT_DIR)) {
     return undefined;
   }
   // An `index` page is served at its directory, at any depth.
-  const slug = relative(CONTENT_DIR, path)
+  const slug = path
+    .relative(CONTENT_DIR, filePath)
     .replace(/\.mdx?$/, '')
     .replace(/(?:^|\/)index$/, '');
   return slug === '' ? `${BASE}/` : `${BASE}/${slug}/`;

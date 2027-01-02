@@ -7,7 +7,7 @@
  */
 
 import { existsSync, readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import path from 'node:path';
 import { parseEnv } from 'node:util';
 
 import type { PersonalAccessToken } from '@stats-forge/github-stats-forge-core/api';
@@ -29,8 +29,8 @@ const FOUND_FILE_NAMES = /^(?:PAT_\d+|GH_TOKEN|GITHUB_TOKEN|GITHUB_API_URL|WAKAT
  *
  * @returns Whether there was a file.
  */
-export const loadEnvFile = (path: string, named: boolean): boolean => {
-  const absolute = resolve(process.cwd(), path);
+export const loadEnvFile = (filePath: string, named: boolean): boolean => {
+  const absolute = path.resolve(process.cwd(), filePath);
   if (!existsSync(absolute)) {
     if (named) {
       throw new Error(`No env file at ${absolute}`);

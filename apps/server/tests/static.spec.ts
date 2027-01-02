@@ -1,6 +1,6 @@
 import { chmod, mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import path from 'node:path';
 
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
@@ -17,18 +17,18 @@ let site: (pathname: string) => Promise<Response | undefined>;
 
 beforeAll(async () => {
   // a fresh directory: one left by an earlier run holds a file this cannot write over
-  root = await mkdtemp(join(tmpdir(), 'stats-forge-site-'));
-  await mkdir(join(root, '_astro'), { recursive: true });
-  await mkdir(join(root, 'docs'), { recursive: true });
+  root = await mkdtemp(path.join(tmpdir(), 'stats-forge-site-'));
+  await mkdir(path.join(root, '_astro'), { recursive: true });
+  await mkdir(path.join(root, 'docs'), { recursive: true });
 
-  await writeFile(join(root, 'index.html'), '<h1>home</h1>');
-  await writeFile(join(root, 'docs', 'index.html'), '<h1>docs</h1>');
-  await writeFile(join(root, '_astro', 'page.abc123.js'), 'export {};');
-  await writeFile(join(root, 'icon.png'), Buffer.from(PNG_SIGNATURE));
+  await writeFile(path.join(root, 'index.html'), '<h1>home</h1>');
+  await writeFile(path.join(root, 'docs', 'index.html'), '<h1>docs</h1>');
+  await writeFile(path.join(root, '_astro', 'page.abc123.js'), 'export {};');
+  await writeFile(path.join(root, 'icon.png'), Buffer.from(PNG_SIGNATURE));
   // two files the `stat` guard lets through and `readFile` then refuses
-  await mkdir(join(root, 'dir', 'index.html'), { recursive: true });
-  await writeFile(join(root, 'unreadable.txt'), 'x');
-  await chmod(join(root, 'unreadable.txt'), 0o000);
+  await mkdir(path.join(root, 'dir', 'index.html'), { recursive: true });
+  await writeFile(path.join(root, 'unreadable.txt'), 'x');
+  await chmod(path.join(root, 'unreadable.txt'), 0o000);
 
   site = createStaticHandler(root);
 });

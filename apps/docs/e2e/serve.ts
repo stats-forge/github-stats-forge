@@ -12,7 +12,7 @@
 import { createReadStream } from 'node:fs';
 import { stat } from 'node:fs/promises';
 import { createServer } from 'node:http';
-import { extname, join, normalize, resolve } from 'node:path';
+import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { BASE } from '../src/constants.ts';
@@ -45,7 +45,7 @@ const CONTENT_TYPES: Record<string, string> = {
  */
 const resolveFile = async (pathname: string): Promise<string> => {
   const withoutBase = pathname.startsWith(BASE) ? pathname.slice(BASE.length) : pathname;
-  const candidate = resolve(join(ROOT, normalize(decodeURIComponent(withoutBase))));
+  const candidate = path.resolve(path.join(ROOT, path.normalize(decodeURIComponent(withoutBase))));
 
   if (candidate !== ROOT && !candidate.startsWith(`${ROOT}/`)) {
     throw new Error(`${pathname} escapes the build`);
@@ -56,7 +56,7 @@ const resolveFile = async (pathname: string): Promise<string> => {
     return candidate;
   }
 
-  const index = join(candidate, 'index.html');
+  const index = path.join(candidate, 'index.html');
   await stat(index);
   return index;
 };
@@ -77,7 +77,7 @@ const server = createServer((request, response) => {
     }
 
     response.writeHead(200, {
-      'Content-Type': CONTENT_TYPES[extname(file)] ?? 'application/octet-stream',
+      'Content-Type': CONTENT_TYPES[path.extname(file)] ?? 'application/octet-stream',
     });
     createReadStream(file).pipe(response);
   })();
