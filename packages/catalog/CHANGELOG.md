@@ -1,5 +1,17 @@
 # @stats-forge/github-stats-forge-catalog
 
+## 0.9.0
+
+### 💥 Breaking changes
+
+- Say what every option does with `description`, and what it takes with `accepts` ([#678](https://github.com/stats-forge/github-stats-forge/pull/678) by [@marcalexiei](https://github.com/marcalexiei))
+
+  Both are required on `CardOption`, and `description` on `CardField`, for code that builds its own.
+
+### 📦 Dependencies
+
+- [`@stats-forge/github-stats-forge-core@0.22.2`](https://github.com/stats-forge/github-stats-forge/releases/tag/%40stats-forge%2Fgithub-stats-forge-core%400.22.2)
+
 ## 0.8.2
 
 ### 👷 CI

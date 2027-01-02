@@ -1,5 +1,23 @@
 # @stats-forge/github-stats-server
 
+## 0.12.5
+
+### 🐛 Fixes
+
+- Say "Invalid parameter" on an invalid option's error card, and ask for no issue on a refused account ([#685](https://github.com/stats-forge/github-stats-forge/pull/685) by [@marcalexiei](https://github.com/marcalexiei))
+
+### 📝 Docs
+
+- List the common options in one table, naming the cards that lack each ([#678](https://github.com/stats-forge/github-stats-forge/pull/678) by [@marcalexiei](https://github.com/marcalexiei))
+
+- Drop the changelog page from the site; the GitHub releases list what changed ([#678](https://github.com/stats-forge/github-stats-forge/pull/678) by [@marcalexiei](https://github.com/marcalexiei))
+
+- List every `show` value in the option tables of the stats and repository pin pages ([#678](https://github.com/stats-forge/github-stats-forge/pull/678) by [@marcalexiei](https://github.com/marcalexiei))
+
+### 📦 Dependencies
+
+- [`@stats-forge/github-stats-forge-core@0.22.2`](https://github.com/stats-forge/github-stats-forge/releases/tag/%40stats-forge%2Fgithub-stats-forge-core%400.22.2)
+
 ## 0.12.4
 
 ### 🐛 Fixes
