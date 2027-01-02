@@ -892,11 +892,8 @@ describe('Test fetchStats', () => {
       repositoryContributions: { nodes: [] },
     };
 
-    let requestCount = 0;
-
     mock.reset();
     mock.onPost(GRAPHQL).reply((cfg) => {
-      requestCount += 1;
       const req = graphqlBody(cfg);
 
       if (req.query.includes('userReposContributedTo')) {
@@ -914,7 +911,7 @@ describe('Test fetchStats', () => {
 
     expect(stats.allTimeContributedTo).toBe(100);
     // rounds past MAX_RANGES_PER_REQUEST ranges take more than one request each
-    expect(requestCount).toBe(12);
+    expect(mock.history.post).toHaveLength(12);
   });
 });
 

@@ -178,9 +178,7 @@ describe(retryer, () => {
 
   it('keeps the PAT through a transient error and switches it on a rate limit', async () => {
     vi.useFakeTimers();
-    const tokens: Array<string> = [];
-    const fetcher = vi.fn<Fetcher>(async (_variables, token, { retries }) => {
-      tokens.push(token);
+    const fetcher = vi.fn<Fetcher>(async (_variables, _token, { retries }) => {
       if (retries === 0) {
         return Promise.resolve(RATE_LIMITED);
       }
@@ -199,6 +197,7 @@ describe(retryer, () => {
 
     await expect(result).resolves.toStrictEqual(OK);
     expect(fetcher).toHaveBeenCalledTimes(3);
+    const tokens = fetcher.mock.calls.map(([, token]) => token);
     expect(tokens[1]).not.toBe(tokens[0]);
     expect(tokens[2]).toBe(tokens[1]);
   });

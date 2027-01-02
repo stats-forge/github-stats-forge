@@ -346,7 +346,7 @@ describe('a pinned instance', () => {
     expect(response.headers.get('card-status')).toBe('error');
     expect(response.headers.get('card-error-code')).toBe('not_allowed');
     expect(response.headers.get('card-error-param')).toBe('username');
-    expect(github.calls).toHaveLength(0);
+    expect(github).not.toHaveBeenCalled();
   });
 
   it('is a 403 under STRICT_HTTP_STATUS, the query being fine and the instance pinned', async () => {
@@ -377,7 +377,10 @@ describe('a pinned instance', () => {
     );
 
     expect(response.headers.get('card-error-code')).toBe('upstream');
-    expect(github.calls).not.toHaveLength(0);
+    expect(github).toHaveBeenCalledWith(
+      expect.stringContaining('/users/someone-else/stats'),
+      expect.anything(),
+    );
   });
 });
 
@@ -419,7 +422,7 @@ describe('the in-process cache', () => {
     const second = await get(GIST_URL, options);
     const drawn = await first.text();
 
-    expect(github.calls).toHaveLength(1);
+    expect(github).toHaveBeenCalledTimes(1);
     expect(first.headers.get('card-cache')).toBe('miss');
     expect(second.headers.get('card-cache')).toBe('hit');
     await expect(second.text()).resolves.toBe(drawn);
@@ -431,7 +434,7 @@ describe('the in-process cache', () => {
     await get(GIST_URL, options);
     const second = await get(`${GIST_URL}&cache_seconds=20000`, options);
 
-    expect(github.calls).toHaveLength(1);
+    expect(github).toHaveBeenCalledTimes(1);
     expect(second.headers.get('cache-control')).toContain('max-age=20000');
   });
 
@@ -441,7 +444,7 @@ describe('the in-process cache', () => {
     await get(GIST_URL, options);
     await get(`${GIST_URL}&theme=ember_dark`, options);
 
-    expect(github.calls).toHaveLength(2);
+    expect(github).toHaveBeenCalledTimes(2);
   });
 
   it('is skipped by cache_seconds=0, so a no-store answer is never a held one', async () => {
@@ -450,7 +453,7 @@ describe('the in-process cache', () => {
     await get(GIST_URL, options);
     const second = await get(`${GIST_URL}&cache_seconds=0`, options);
 
-    expect(github.calls).toHaveLength(2);
+    expect(github).toHaveBeenCalledTimes(2);
     expect(second.headers.get('card-cache')).toBe('miss');
     expect(second.headers.get('cache-control')).toBe('no-store');
   });
@@ -463,7 +466,7 @@ describe('the in-process cache', () => {
     vi.advanceTimersByTime((MIN_CACHE_SECONDS + 60) * 1000);
     const later = await get(GIST_URL, options);
 
-    expect(github.calls).toHaveLength(1);
+    expect(github).toHaveBeenCalledTimes(1);
     expect(later.headers.get('card-cache')).toBe('hit');
   });
 
@@ -477,7 +480,7 @@ describe('the in-process cache', () => {
       handler(new Request(GIST_URL)),
     ]);
 
-    expect(github.calls).toHaveLength(1);
+    expect(github).toHaveBeenCalledTimes(1);
     expect(first.headers.get('card-cache')).toBe('miss');
     expect(second.headers.get('card-cache')).toBe('miss');
     await expect(second.text()).resolves.toBe(await first.text());
