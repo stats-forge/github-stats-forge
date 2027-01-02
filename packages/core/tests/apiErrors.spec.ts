@@ -130,7 +130,7 @@ describe('api errors', () => {
     const result = await statsApi({ username: 'anuraghazra', from: '12' }, config);
 
     expect(result.status).toBe('error');
-    expect(result.status === 'error' && result.error.message).toBe('Something went wrong');
+    expect(result.status === 'error' && result.error.message).toBe('Invalid parameter');
     // the error card html-escapes the quotes around the parameter name
     expect(result.content).toContain('Invalid date input for parameter &#34;from&#34;');
   });
