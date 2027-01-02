@@ -17,7 +17,7 @@ import { cardHandler } from './handler.ts';
 import { hostnameParam, wakatimeUsernameParam } from './params.ts';
 
 /** What the wakatime endpoint accepts, on top of the shared color params. */
-const wakatimeQuery = z.object({
+const wakatimeQuerySchema = z.object({
   username: wakatimeUsernameParam,
   ...commonParams,
   ...titleParams,
@@ -40,7 +40,7 @@ const wakatimeQuery = z.object({
  * @returns The rendered card, or a rendered error.
  */
 const renderWakatime = cardHandler(
-  wakatimeQuery,
+  wakatimeQuerySchema,
   // no allowlist: `username` is a WakaTime profile, not a GitHub login (see `apps/server/README.md`)
   {},
   async (params, theme, config) => {

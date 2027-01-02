@@ -21,7 +21,7 @@ const STATS = [
 ] as const;
 
 /** What the organization endpoint accepts, on top of the shared color params. */
-const orgQuery = z.object({
+const orgQuerySchema = z.object({
   org: usernameParam,
   ...commonParams,
   ...titleParams,
@@ -37,21 +37,25 @@ const orgQuery = z.object({
  *
  * @returns The rendered card, or a rendered error.
  */
-const renderOrg = cardHandler(orgQuery, { org: 'username' }, async (params, theme, config) => {
-  const { org, show, hide } = params;
-  const drawn = drawnStats({ show, hide });
+const renderOrg = cardHandler(
+  orgQuerySchema,
+  { org: 'username' },
+  async (params, theme, config) => {
+    const { org, show, hide } = params;
+    const drawn = drawnStats({ show, hide });
 
-  const organizationData = await fetchOrganization(
-    {
-      org,
-      include_members: drawn.has('members'),
-      include_releases: drawn.has('releases'),
-      include_commits: drawn.has('commits'),
-    },
-    config,
-  );
-  return renderOrganizationCard(organizationData, { ...params, ...theme });
-});
+    const organizationData = await fetchOrganization(
+      {
+        org,
+        include_members: drawn.has('members'),
+        include_releases: drawn.has('releases'),
+        include_commits: drawn.has('commits'),
+      },
+      config,
+    );
+    return renderOrganizationCard(organizationData, { ...params, ...theme });
+  },
+);
 
 /**
  * The card, and the values each of its options accepts, keyed by the option's own name.

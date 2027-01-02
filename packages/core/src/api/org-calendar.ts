@@ -15,7 +15,7 @@ import { cardHandler } from './handler.ts';
 import { usernameParam } from './params.ts';
 
 /** What the organization calendar endpoint accepts, on top of the shared color params. */
-const orgCalendarQuery = z.object({
+const orgCalendarQuerySchema = z.object({
   org: usernameParam,
   ...commonParams,
   ...titleParams,
@@ -32,7 +32,7 @@ const orgCalendarQuery = z.object({
  * @returns The rendered card, or a rendered error.
  */
 const renderOrgCalendar = cardHandler(
-  orgCalendarQuery,
+  orgCalendarQuerySchema,
   { org: 'username' },
   async (params, theme, config) => {
     const { org, count, weeks } = params;

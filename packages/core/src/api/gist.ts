@@ -7,7 +7,7 @@ import { fetchGist } from '../fetchers/gist/index.ts';
 import { cardHandler } from './handler.ts';
 
 /** What the gist endpoint accepts, on top of the shared color params. */
-const gistQuery = z.object({
+const gistQuerySchema = z.object({
   id: safeParam,
   ...commonParams,
   show_owner: booleanParam,
@@ -18,6 +18,6 @@ const gistQuery = z.object({
  *
  * @returns The rendered card, or a rendered error.
  */
-export const gist = cardHandler(gistQuery, { id: 'gist' }, async (params, theme, config) =>
+export const gist = cardHandler(gistQuerySchema, { id: 'gist' }, async (params, theme, config) =>
   renderGistCard(await fetchGist({ id: params.id }, config), { ...params, ...theme }),
 );

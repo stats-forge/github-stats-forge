@@ -6,12 +6,12 @@
 import * as z from 'zod/mini';
 
 /** GitHub's shortcode preset keyed by hexcode, and the hexcode -> unicode table. */
-const emojibaseTables = z.object({
+const emojibaseTablesSchema = z.object({
   shortcodes: z.record(z.string(), z.union([z.string(), z.array(z.string())])),
   compact: z.array(z.object({ hexcode: z.string(), unicode: z.string() })),
 });
 
-type EmojibaseTables = z.infer<typeof emojibaseTables>;
+type EmojibaseTables = z.infer<typeof emojibaseTablesSchema>;
 
 /** Well under GitHub's set: fewer means the source changed shape. */
 const MIN_SHORTCODES = 1500;
@@ -23,7 +23,7 @@ const MIN_SHORTCODES = 1500;
  * @returns Each shortcode to its emoji, skipping a hexcode the compact table lacks.
  */
 const buildEmojiMap = (tables: unknown): Record<string, string> => {
-  const result = z.safeParse(emojibaseTables, tables);
+  const result = z.safeParse(emojibaseTablesSchema, tables);
   if (!result.success) {
     throw new Error(
       `emojibase's tables are not shaped as expected:\n${z.prettifyError(result.error)}`,

@@ -15,7 +15,7 @@ import { cardHandler } from './handler.ts';
 import { repositoryNameParam, usernameParam } from './params.ts';
 
 /** What the pin endpoint accepts, on top of the shared color params. */
-const pinQuery = z.object({
+const pinQuerySchema = z.object({
   username: usernameParam,
   ...commonParams,
   ...statRowParams,
@@ -31,19 +31,23 @@ const pinQuery = z.object({
  *
  * @returns The rendered card, or a rendered error.
  */
-const renderPin = cardHandler(pinQuery, { username: 'username' }, async (params, theme, config) => {
-  const { username, repo, show } = params;
-  const repoData = await fetchRepo(
-    {
-      username,
-      reponame: repo,
-      searches: REPO_USER_SEARCHES.filter((search) => show.includes(search)),
-      include_topics: show.includes('topics'),
-    },
-    config,
-  );
-  return renderRepoCard(repoData, { ...params, ...theme });
-});
+const renderPin = cardHandler(
+  pinQuerySchema,
+  { username: 'username' },
+  async (params, theme, config) => {
+    const { username, repo, show } = params;
+    const repoData = await fetchRepo(
+      {
+        username,
+        reponame: repo,
+        searches: REPO_USER_SEARCHES.filter((search) => show.includes(search)),
+        include_topics: show.includes('topics'),
+      },
+      config,
+    );
+    return renderRepoCard(repoData, { ...params, ...theme });
+  },
+);
 
 /**
  * The card, and the values each of its options accepts, keyed by the option's own name.

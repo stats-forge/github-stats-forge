@@ -28,7 +28,7 @@ const STATS = [
 ] as const;
 
 /** What the organization activity endpoint accepts, on top of the shared color params. */
-const orgActivityQuery = z
+const orgActivityQuerySchema = z
   .object({
     org: usernameParam,
     ...commonParams,
@@ -51,7 +51,7 @@ const orgActivityQuery = z
  * @returns The rendered card, or a rendered error.
  */
 const renderOrgActivity = cardHandler(
-  orgActivityQuery,
+  orgActivityQuerySchema,
   { org: 'username' },
   async (params, theme, config) => {
     const { org, days, from, to, show, hide } = params;

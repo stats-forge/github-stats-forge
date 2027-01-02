@@ -14,7 +14,7 @@ import { cardHandler } from './handler.ts';
 import { fromParam, ORDERED_RANGE, toParam, usernameParam } from './params.ts';
 
 /** What the contributed-to endpoint accepts, on top of the shared color params. */
-const contributedToQuery = z
+const contributedToQuerySchema = z
   .object({
     username: usernameParam,
     ...commonParams,
@@ -35,7 +35,7 @@ const contributedToQuery = z
  * @returns The rendered card, or a rendered error.
  */
 export const contributedTo = cardHandler(
-  contributedToQuery,
+  contributedToQuerySchema,
   { username: 'username' },
   async (params, theme, config) => {
     const { username, include_own_repos, repos_count, exclude_repo, from, to } = params;
