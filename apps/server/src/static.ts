@@ -8,7 +8,7 @@
  */
 
 import { readFile, stat } from 'node:fs/promises';
-import { extname, join, normalize, relative, resolve } from 'node:path';
+import path from 'node:path';
 
 const CONTENT_TYPES: Record<string, string> = {
   '.css': 'text/css; charset=utf-8',
@@ -42,7 +42,7 @@ const SHORT = 'public, max-age=300';
 const resolveFile = async (root: string, pathname: string): Promise<string | undefined> => {
   let candidate: string;
   try {
-    candidate = resolve(join(root, normalize(decodeURIComponent(pathname))));
+    candidate = path.resolve(path.join(root, path.normalize(decodeURIComponent(pathname))));
   } catch {
     // a percent-encoding that is not valid UTF-8 names no file
     return undefined;
@@ -58,7 +58,7 @@ const resolveFile = async (root: string, pathname: string): Promise<string | und
     if (!found.isDirectory()) {
       return candidate;
     }
-    const index = join(candidate, 'index.html');
+    const index = path.join(candidate, 'index.html');
     await stat(index);
     return index;
   } catch {
@@ -72,7 +72,7 @@ const resolveFile = async (root: string, pathname: string): Promise<string | und
  * @returns The file's response, or `undefined` when the site does not serve that path.
  */
 const createStaticHandler = (root: string) => {
-  const site = resolve(root);
+  const site = path.resolve(root);
 
   return async (pathname: string): Promise<Response | undefined> => {
     const file = await resolveFile(site, pathname);
@@ -83,9 +83,9 @@ const createStaticHandler = (root: string) => {
     try {
       return new Response(await readFile(file), {
         headers: {
-          'content-type': CONTENT_TYPES[extname(file)] ?? 'application/octet-stream',
+          'content-type': CONTENT_TYPES[path.extname(file)] ?? 'application/octet-stream',
           // decided on the file found, not the path asked: `/_astro/..%2Fpage` is not an asset
-          'cache-control': relative(site, file).startsWith(IMMUTABLE_DIR) ? IMMUTABLE : SHORT,
+          'cache-control': path.relative(site, file).startsWith(IMMUTABLE_DIR) ? IMMUTABLE : SHORT,
           'x-content-type-options': 'nosniff',
         },
       });

@@ -7,7 +7,7 @@
  */
 
 import { readdirSync } from 'node:fs';
-import { resolve } from 'node:path';
+import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { API, SignatureKind, SymbolFlags } from 'typescript/sync';
@@ -17,8 +17,8 @@ import { markdownTable } from './markdown-table.ts';
 import { cachedBySources } from './sources.ts';
 
 const REPO_ROOT = fileURLToPath(new URL('../../../../', import.meta.url));
-const CORE_CONFIG = resolve(REPO_ROOT, 'packages/core/tsconfig.json');
-const ENTRY = resolve(REPO_ROOT, 'packages/core/src/fetchers/index.ts');
+const CORE_CONFIG = path.resolve(REPO_ROOT, 'packages/core/tsconfig.json');
+const ENTRY = path.resolve(REPO_ROOT, 'packages/core/src/fetchers/index.ts');
 const PAGES_DIR = fileURLToPath(new URL('../content/docs/docs/fetchers/', import.meta.url));
 
 /** One option a fetcher takes. */

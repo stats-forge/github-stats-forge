@@ -49,12 +49,6 @@ export default defineConfig({
       },
     ],
 
-    // `path` is already the name of what these functions take, so the module is imported by member.
-    'unicorn/import-style': [
-      'error',
-      { extendDefaultStyles: true, styles: { 'node:path': { named: true } } },
-    ],
-
     // A required parameter still has to be passed, so an explicit `undefined` argument is not useless.
     'unicorn/no-useless-undefined': ['error', { checkArguments: false }],
 

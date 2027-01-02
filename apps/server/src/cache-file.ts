@@ -4,7 +4,7 @@
  */
 
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
-import { join } from 'node:path';
+import path from 'node:path';
 
 import type { CardCache, HeldCard } from './cache.ts';
 
@@ -62,7 +62,7 @@ const codeOf = (error: unknown): unknown =>
  */
 const loadCache = async (cache: CardCache, dir: string): Promise<number> => {
   try {
-    return cache.restore(parseCacheFile(await readFile(join(dir, CACHE_FILE), 'utf8')));
+    return cache.restore(parseCacheFile(await readFile(path.join(dir, CACHE_FILE), 'utf8')));
   } catch (error) {
     if (codeOf(error) !== 'ENOENT') {
       process.stderr.write(`Could not read the card cache in ${dir}: ${String(error)}\n`);
@@ -79,7 +79,7 @@ const loadCache = async (cache: CardCache, dir: string): Promise<number> => {
  */
 const saveCache = async (cache: CardCache, dir: string): Promise<number> => {
   const cards = cache.heldCards();
-  const target = join(dir, CACHE_FILE);
+  const target = path.join(dir, CACHE_FILE);
   try {
     await mkdir(dir, { recursive: true });
     await writeFile(`${target}.tmp`, JSON.stringify({ version: CACHE_FILE_VERSION, cards }));

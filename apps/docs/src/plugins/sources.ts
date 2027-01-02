@@ -1,7 +1,7 @@
 /** @file What the `<!-- generated … -->` markers are written from, so an edit there shows. */
 
 import { globSync, statSync } from 'node:fs';
-import { join } from 'node:path';
+import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 /** Core's as well as the catalog's: an option's accepted values are core's. */
@@ -13,7 +13,7 @@ export const SOURCE_DIRS = ['core', 'catalog'].map((name) =>
 const changedAt = (dirs: ReadonlyArray<string>, pattern: string): number =>
   Math.max(
     ...dirs.flatMap((cwd) =>
-      globSync(pattern, { cwd }).map((file) => statSync(join(cwd, file)).mtimeMs),
+      globSync(pattern, { cwd }).map((file) => statSync(path.join(cwd, file)).mtimeMs),
     ),
   );
 

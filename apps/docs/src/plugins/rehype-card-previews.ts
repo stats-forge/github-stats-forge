@@ -7,7 +7,7 @@
  */
 
 import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import path from 'node:path';
 
 import type { RehypePlugin } from '@astrojs/markdown-remark';
 
@@ -32,7 +32,7 @@ const MODES = ['light', 'dark'] as const;
  * @returns The intrinsic size, or nothing when the SVG declares none.
  */
 const readSize = (dir: string, name: string): { width: string; height: string } | undefined => {
-  const file = join(PUBLIC_DIR, dir, `${name}.svg`);
+  const file = path.join(PUBLIC_DIR, dir, `${name}.svg`);
   let svg: string;
   try {
     svg = readFileSync(file, 'utf8');

@@ -4,7 +4,7 @@
 
 import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import path from 'node:path';
 
 import type { CardKind } from '@stats-forge/github-stats-forge-catalog';
 import { findCard } from '@stats-forge/github-stats-forge-catalog';
@@ -22,7 +22,7 @@ const dirs: Array<string> = [];
 
 /** @returns A new temporary directory, removed by {@link removeTempDirs}. */
 const tempDir = (): string => {
-  const made = mkdtempSync(join(tmpdir(), 'stats-forge-cli-'));
+  const made = mkdtempSync(path.join(tmpdir(), 'stats-forge-cli-'));
   dirs.push(made);
   return made;
 };

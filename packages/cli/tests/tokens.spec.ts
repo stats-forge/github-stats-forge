@@ -1,6 +1,6 @@
 import { writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import path from 'node:path';
 
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
@@ -67,7 +67,7 @@ describe(loadEnvFile, () => {
     // unset first, since a file never overrides a variable already set; restored by `afterEach`
     vi.stubEnv('PAT_1', undefined);
     const dir = tempDir();
-    const file = join(dir, '.env');
+    const file = path.join(dir, '.env');
     writeFileSync(file, 'PAT_1=from-file\n');
 
     expect(loadEnvFile(file, true)).toBe(true);
@@ -81,7 +81,7 @@ describe(loadEnvFile, () => {
     vi.stubEnv('NODE_TLS_REJECT_UNAUTHORIZED', undefined);
     vi.stubEnv('PAT_1', undefined);
     vi.stubEnv('PAT_2', 'from-shell');
-    const file = join(tempDir(), '.env');
+    const file = path.join(tempDir(), '.env');
     writeFileSync(file, 'NODE_TLS_REJECT_UNAUTHORIZED=0\nPAT_1=from-file\nPAT_2=from-file\n');
 
     loadEnvFile(file, named);
@@ -92,11 +92,11 @@ describe(loadEnvFile, () => {
   });
 
   it('passes over a default file that is not there', () => {
-    expect(loadEnvFile(join(tmpdir(), 'no-such-dir', '.env'), false)).toBe(false);
+    expect(loadEnvFile(path.join(tmpdir(), 'no-such-dir', '.env'), false)).toBe(false);
   });
 
   it('says so when a named file is not there', () => {
-    expect(() => loadEnvFile(join(tmpdir(), 'no-such-dir', '.env'), true)).toThrow(
+    expect(() => loadEnvFile(path.join(tmpdir(), 'no-such-dir', '.env'), true)).toThrow(
       /No env file at/,
     );
   });
