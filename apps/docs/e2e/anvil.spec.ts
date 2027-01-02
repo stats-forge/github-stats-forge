@@ -58,16 +58,16 @@ const chosen = (saved: SavedCard): Record<string, string> =>
 const dropdown = (page: Page, option: string): Locator =>
   page.locator(`wa-select[data-option="${option}"]`);
 
-/** Unfolds the section holding a control, as a visitor does before reaching a folded option. */
+/** Unfolds a control's section, and waits: a click on a control still moving lands beside it. */
 const unfold = async (page: Page, control: Locator): Promise<void> => {
   await page
     .locator('wa-details.anvil-section')
     .filter({ has: control })
-    .evaluateAll((sections) => {
+    .evaluateAll(async (sections) => {
       // none for a control outside the sections, such as the card picker
-      for (const section of sections) {
-        (section as HTMLElement & { open: boolean }).open = true;
-      }
+      await Promise.all(
+        sections.map(async (section) => (section as HTMLElementTagNameMap['wa-details']).show()),
+      );
     });
 };
 
