@@ -29,7 +29,7 @@ import {
 const STATS = [...renderStatsCard.OPTIONS.hide, ...renderStatsCard.OPTIONS.show] as const;
 
 /** What the stats endpoint accepts, on top of the shared color params. */
-const statsQuery = z
+const statsQuerySchema = z
   .object({
     username: usernameParam,
     ...commonParams,
@@ -66,7 +66,7 @@ const statsQuery = z
  * @returns The rendered card, or a rendered error.
  */
 const renderStats = cardHandler(
-  statsQuery,
+  statsQuerySchema,
   { username: 'username' },
   async (params, theme, config) => {
     const {

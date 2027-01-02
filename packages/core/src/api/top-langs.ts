@@ -20,7 +20,7 @@ import { cardHandler } from './handler.ts';
 import { fromParam, ORDERED_PUSHED_RANGE, toParam, usernameParam } from './params.ts';
 
 /** What the top-languages endpoint accepts, on top of the shared color params. */
-const topLangsQuery = z
+const topLangsQuerySchema = z
   .object({
     username: usernameParam,
     ...commonParams,
@@ -48,7 +48,7 @@ const topLangsQuery = z
  * @returns The rendered card, or a rendered error.
  */
 const renderTopLangs = cardHandler(
-  topLangsQuery,
+  topLangsQuerySchema,
   { username: 'username' },
   async (params, theme, config) => {
     const {

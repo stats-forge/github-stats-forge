@@ -3,6 +3,7 @@ import { domConfig } from '@marcalexiei/oxlint-config/dom';
 import { nodeConfig } from '@marcalexiei/oxlint-config/node';
 import { typescriptConfig } from '@marcalexiei/oxlint-config/typescript';
 import { vitestConfig } from '@marcalexiei/oxlint-config/vitest';
+import zodMini from 'eslint-plugin-zod-mini';
 import { defineConfig } from 'oxlint';
 
 export default defineConfig({
@@ -171,6 +172,12 @@ export default defineConfig({
           },
         ],
       },
+    },
+    {
+      // The one package that depends on zod, and on `zod/mini` alone.
+      files: ['packages/core/**/*.ts'],
+      jsPlugins: ['eslint-plugin-zod-mini'],
+      rules: zodMini.configs.recommended.rules,
     },
     {
       // oxlint parses an `.astro` frontmatter as TypeScript, where `Astro` is injected by the

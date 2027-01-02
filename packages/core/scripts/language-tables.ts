@@ -10,17 +10,17 @@ import * as z from 'zod/mini';
 const COUNTED_TYPES = new Set(['programming', 'markup']);
 
 /** The part of each `languages.yml` entry the tables read; the rest is dropped. */
-const linguistLanguage = z.object({
+const linguistLanguageSchema = z.object({
   type: z.optional(z.string()),
   color: z.optional(z.string()),
   aliases: z.optional(z.array(z.string())),
   interpreters: z.optional(z.array(z.string())),
 });
 
-const linguistLanguages = z.record(z.string(), linguistLanguage);
+const linguistLanguagesSchema = z.record(z.string(), linguistLanguageSchema);
 
 /** Each language name to its entry. */
-type LinguistLanguages = z.infer<typeof linguistLanguages>;
+type LinguistLanguages = z.infer<typeof linguistLanguagesSchema>;
 
 interface LanguageTables {
   /** Each language to its color, `undefined` for one linguist gives none. */
@@ -38,7 +38,7 @@ interface LanguageTables {
  * @returns Each language name to its entry.
  */
 const parseLanguages = (yaml: string): LinguistLanguages => {
-  const result = z.safeParse(linguistLanguages, jsYaml.load(yaml));
+  const result = z.safeParse(linguistLanguagesSchema, jsYaml.load(yaml));
   if (!result.success) {
     throw new Error(`languages.yml is not a table of languages:\n${z.prettifyError(result.error)}`);
   }
