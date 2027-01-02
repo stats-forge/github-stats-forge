@@ -365,8 +365,8 @@ importers:
   packages/core:
     dependencies:
       '@stats-forge/card-kit':
-        specifier: ^0.4.0
-        version: 0.4.0(zod@4.6.7)
+        specifier: ^0.4.1
+        version: 0.4.1(zod@4.6.7)
       zod:
         specifier: ^4.6.7
         version: 4.6.7
@@ -1977,8 +1977,8 @@ packages:
   '@standard-schema/spec@1.1.0':
     resolution: {integrity: sha512-l2aFy5jALhniG5HgqrD6jXLi/rUWrKvqN/qJx6yoJsgKhblVd+iqqU4RCXavm/jPityDo5TCvKMnpjKnOriy0w==}
 
-  '@stats-forge/card-kit@0.4.0':
-    resolution: {integrity: sha512-lk366EaxQfxuf9PrHiGKaaLLX5n3AqUoKZyrjZVTR3JFCp4VGePHl34MWygRHU9eUFDq+tJwP3KYt7Mdv/r5VQ==}
+  '@stats-forge/card-kit@0.4.1':
+    resolution: {integrity: sha512-mN8DwtU/rP4/rFKohpDjLOQ4WwgnJSpKGYU4oTKaoDu4UZdCIj1q4pyzjbhRLeEHkOUF23RabtaxI3dH5kbXwQ==}
     engines: {node: ^24 || >=26}
     peerDependencies:
       zod: ^4.6.7
@@ -5599,7 +5599,7 @@ snapshots:
 
   '@standard-schema/spec@1.1.0': {}
 
-  '@stats-forge/card-kit@0.4.0(zod@4.6.7)':
+  '@stats-forge/card-kit@0.4.1(zod@4.6.7)':
     dependencies:
       zod: 4.6.7
 
