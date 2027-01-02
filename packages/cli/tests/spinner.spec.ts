@@ -1,19 +1,14 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import type { Mock } from 'vitest';
 
 import type { SpinnerStream } from '../src/spinner.ts';
 import { withSpinner } from '../src/spinner.ts';
 
-/**
- * @returns The stream, with everything written to it.
- */
-const fakeStream = (isTTY: boolean): SpinnerStream & { written: Array<string> } => {
-  const written: Array<string> = [];
-  return {
-    isTTY,
-    written,
-    write: (chunk: string) => written.push(chunk),
-  };
-};
+/** @returns A stream recording what is written to it. */
+const fakeStream = (isTTY: boolean): { isTTY: boolean; write: Mock<SpinnerStream['write']> } => ({
+  isTTY,
+  write: vi.fn<SpinnerStream['write']>(),
+});
 
 afterEach(() => {
   vi.useRealTimers();
@@ -33,7 +28,7 @@ describe(withSpinner, () => {
 
     await withSpinner('Rendering', async () => Promise.resolve(1), stream);
 
-    expect(stream.written).toStrictEqual(['Rendering…\n']);
+    expect(stream.write).toHaveBeenCalledExactlyOnceWith('Rendering…\n');
   });
 
   it('hides the cursor and gives it back', async () => {
@@ -41,8 +36,8 @@ describe(withSpinner, () => {
 
     await withSpinner('Rendering', async () => Promise.resolve(1), stream);
 
-    expect(stream.written[0]).toContain('[?25l');
-    expect(stream.written.at(-1)).toContain('[?25h');
+    expect(stream.write).toHaveBeenNthCalledWith(1, expect.stringContaining('[?25l'));
+    expect(stream.write).toHaveBeenLastCalledWith(expect.stringContaining('[?25h'));
   });
 
   it('gives the cursor back when the work throws', async () => {
@@ -52,7 +47,7 @@ describe(withSpinner, () => {
       withSpinner('Rendering', async () => Promise.reject(new Error('nope')), stream),
     ).rejects.toThrow('nope');
 
-    expect(stream.written.at(-1)).toContain('[?25h');
+    expect(stream.write).toHaveBeenLastCalledWith(expect.stringContaining('[?25h'));
   });
 
   it('draws a frame beside the label while it waits', async () => {
@@ -62,7 +57,9 @@ describe(withSpinner, () => {
     const done = withSpinner('Rendering', async () => vi.advanceTimersByTimeAsync(200), stream);
     await done;
 
-    const frames = stream.written.filter((chunk) => chunk.includes('Rendering'));
+    const frames = stream.write.mock.calls
+      .map(([chunk]) => chunk)
+      .filter((chunk) => chunk.includes('Rendering'));
     expect(frames.length).toBeGreaterThan(0);
     expect(frames[0]).toMatch(/[⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏] Rendering$/);
   });
