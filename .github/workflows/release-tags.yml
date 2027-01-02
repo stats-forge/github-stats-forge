@@ -195,7 +195,7 @@ jobs:
           fetch-depth: 0 # the commenter reads the history before the release commit
 
       - name: Comment on shipped PRs and issues
-        uses: marcalexiei/changesets-release-commenter@05af9622283286a660465ac50f552b7f4151377e # v0.4.0
+        uses: marcalexiei/changesets-release-commenter@f4a783faf4bdbd8d2a7ec985c78f6494b846f85d # v0.5.0
         with:
           github-token: ${{ steps.release-helper.outputs.token }}
           published-packages: ${{ needs.tag.outputs.publishedPackages }}
